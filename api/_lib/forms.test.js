@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { processContact, processNewsletter, processApply, deliver, handle, checkRate, _resetRateLimits } from './forms.js';
+import { processContact, processNewsletter, processApply, deliver, handle, checkRate, _resetRateLimits } from './handlers/forms.js';
 
 describe('processContact', () => {
   it('accepts a valid submission', () => {

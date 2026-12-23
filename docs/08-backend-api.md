@@ -289,7 +289,9 @@ Tüm değişkenler **opsiyoneldir** — hiçbiri olmadan site demo modunda çal�
 | `CONTACT_TO` | E-posta alıcısı | Demo ack |
 | `CONTACT_FROM` | E-posta göndericisi | Varsayılan Resend |
 | `VITALS_WEBHOOK_URL` | Vitals webhook URL | Demo ack |
-| `SESSION_SECRET` | HMAC session key | Fallback secret |
+| `SESSION_SECRET` | HMAC session key (≥32 karakter) | Admin girişi kapalı |
+| `ADMIN_EMAIL` | Admin e-postası | Admin girişi kapalı |
+| `ADMIN_PASSWORD` | Admin şifresi (≥12 karakter) | Admin girişi kapalı |
 | `DEPLOY_HOOK_URL` | Vercel deploy hook | Yeniden build tetiklenmez |
 | `LINKEDIN_ACCESS_TOKEN` | LinkedIn UGC Posts API | Demo ack |
 | `LINKEDIN_AUTHOR_URN` | LinkedIn author URN | Demo ack |

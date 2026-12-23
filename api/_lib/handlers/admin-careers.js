@@ -1,11 +1,10 @@
 import { listAll, remove, updateStatus } from '../db/careers.db.js';
-import { readSession } from '../auth/session.js';
+import { requireAdmin } from '../auth/session.js';
 
 const json = (status, body) => ({ status, body });
 
 export async function handleAdminCareers(method, route = '', body = {}, cookieHeader = '', env = process.env) {
-  const session = readSession(cookieHeader, env);
-  if (!session) {
+  if (!requireAdmin(cookieHeader, env)) {
     return json(401, { ok: false, error: 'unauthorized' });
   }
 

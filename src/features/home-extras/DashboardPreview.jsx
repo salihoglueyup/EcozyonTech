@@ -55,7 +55,7 @@ export function DashboardPreview() {
                            <span>{node.load}%</span>
                          </div>
                          <div className="h-1.5 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                            <div className={`h-full ${node.color} animate-pulse`} style={{ width: `${node.load}%`, animationDuration: `${2 + Math.random()}s` }}></div>
+                            <div className={`h-full ${node.color} animate-pulse`} style={{ width: `${node.load}%`, animationDuration: `${2 + node.load / 100}s` }}></div>
                          </div>
                        </div>
                      ))}

@@ -26,6 +26,10 @@
   ],
   "rewrites": [
     {
+      "source": "/api/admin/:path*",
+      "destination": "/api/admin?path=:path*"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

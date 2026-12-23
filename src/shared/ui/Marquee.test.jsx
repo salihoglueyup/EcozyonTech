@@ -7,11 +7,10 @@ describe('Marquee', () => {
     const { container, getAllByText } = render(
       <Marquee><span>logo</span></Marquee>,
     );
-    const track = container.firstChild;
-    expect(track.style.animation).toContain('marquee');
+    expect(container.querySelectorAll('.animate-marquee')).toHaveLength(2);
     // Original + duplicate set.
     expect(getAllByText('logo')).toHaveLength(2);
-    expect(container.querySelector('span[aria-hidden="true"]')).toBeTruthy();
+    expect(container.querySelector('[aria-hidden="true"]')).toBeTruthy();
   });
 
   it('renders one static, non-animated set under reduced motion', () => {
@@ -22,7 +21,7 @@ describe('Marquee', () => {
         <Marquee><span>logo</span></Marquee>,
       );
       expect(getAllByText('logo')).toHaveLength(1);
-      expect(container.firstChild.style.animation).toBe('');
+      expect(container.querySelector('.animate-marquee')).toBeNull();
       expect(container.querySelector('[aria-hidden="true"]')).toBeNull();
       expect(container.firstChild).toHaveClass('flex-wrap');
     } finally {

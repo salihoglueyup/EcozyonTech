@@ -33,7 +33,8 @@ export default function ContactPage() {
   const [greeting, setGreeting] = useState('');
 
   useEffect(() => {
-    setGreeting(getGreeting(lang));
+    // Time of day is only known on the client; set after mount for hydration.
+    setGreeting(getGreeting(lang)); // eslint-disable-line react-hooks/set-state-in-effect
   }, [lang]);
 
   useDocumentMeta(

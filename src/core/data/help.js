@@ -83,7 +83,6 @@ export const HELP = [
     id: 'free-plan',
     category: { tr: 'Fiyatlandırma', en: 'Pricing' },
     featured: true,
-    links: ['pricing'],
     q: { tr: 'Ücretsiz plan ne kadar süreyle geçerli?', en: 'How long is the free plan valid?' },
     a: {
       tr: 'Pilot dönem boyunca bireysel kullanım tamamen ücretsiz. Ek özellikler (takım analitiği, API erişimi) için ücretli planlar mevcuttur.',
@@ -93,7 +92,6 @@ export const HELP = [
   {
     id: 'annual-saving',
     category: { tr: 'Fiyatlandırma', en: 'Pricing' },
-    links: ['pricing'],
     q: { tr: 'Yıllık faturalama ne kadar kazandırır?', en: 'How much does annual billing save?' },
     a: {
       tr: 'Yıllık planda 12 ay yerine 10 ay ödersin — yaklaşık %17 tasarruf.',
@@ -104,7 +102,7 @@ export const HELP = [
     id: 'platforms',
     category: { tr: 'Entegrasyon', en: 'Integration' },
     featured: true,
-    links: ['integrations'],
+    links: ['developers'],
     q: { tr: 'Hangi platformları destekliyorsunuz?', en: 'Which platforms do you support?' },
     a: {
       tr: 'iOS, Android ve web dashboard. Ayrıca REST API ile mevcut kurumsal sistemlere entegrasyon sağlanır.',
@@ -163,7 +161,7 @@ export const HELP = [
     id: 'data-not-syncing',
     category: { tr: 'Sorun giderme', en: 'Troubleshooting' },
     featured: true,
-    links: ['status'],
+    links: ['contact'],
     q: { tr: 'Verilerim senkronize olmuyor, ne yapmalıyım?', en: 'My data isn’t syncing — what should I do?' },
     a: {
       tr: 'Önce Bluetooth’un açık ve uygulamanın güncel olduğundan emin ol. Cihaz çevrimdışıyken ölçümü yerelde tutar ve bağlantı gelince otomatik eşitler.',

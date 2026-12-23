@@ -6,7 +6,6 @@ import { routeByKey, FOOTER_GROUPS, routesInGroup } from '@/core/config/site';
 import { SpotlightCard } from '@/shared/ui/SpotlightCard';
 import { POSTS } from '@/core/data/posts';
 import { CASES } from '@/core/data/cases';
-import { INTEGRATIONS } from '@/core/data/integrations';
 
 const meta = routeByKey('sitemap');
 
@@ -41,7 +40,6 @@ export default function SitemapPage() {
   const dynamicGroups = [
     { id: 'posts', title: s.posts, items: POSTS.map((p) => ({ to: `/blog/${p.slug}`, label: p.title[lang] })) },
     { id: 'cases', title: s.cases, items: CASES.map((c) => ({ to: `/cases/${c.slug}`, label: c.client[lang] })) },
-    { id: 'integrationsGroup', title: s.integrationsGroup, items: INTEGRATIONS.map((i) => ({ to: `/integrations/${i.slug}`, label: i.name })) },
   ];
 
   return (
@@ -67,7 +65,7 @@ export default function SitemapPage() {
           ))}
         </div>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-3">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
           {dynamicGroups.map((g) => (
             <SpotlightCard key={g.id} className="p-6">
               <h2 className="flex items-center gap-2 text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-400 border-b border-slate-900/[.06] dark:border-white/[.06] pb-3 mb-3">
