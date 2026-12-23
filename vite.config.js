@@ -5,12 +5,9 @@ import { handle } from './api/_lib/handlers/forms.js'
 import { handleVitals } from './api/_lib/handlers/vitals.js'
 import { handleEvent } from './api/_lib/handlers/telemetry.js'
 import { handlePosts } from './api/_lib/db/posts.db.js'
-import { handleLogin, handleCallback, handleMe, handleLogout } from './api/_lib/auth/admin.auth.js'
-import { handleAdminPosts, handleAdminPost } from './api/_lib/handlers/admin-posts.js'
-import { handleAdminContacts } from './api/_lib/handlers/admin-contacts.js'
-import { handleAdminCareers } from './api/_lib/handlers/admin-careers.js'
-import { handleAdminNewsletter } from './api/_lib/handlers/admin-newsletter.js'
-import { applyResult, originOf } from './api/admin/_send.js'
+import { handleAdmin } from './api/_lib/handlers/admin-router.js'
+import { handleJobs } from './api/_lib/db/jobs.db.js'
+import { applyResult } from './api/admin/_send.js'
 
 // Shared /api middleware: runs the exact serverless logic locally so forms +
 // vitals work without the Vercel CLI. Mounted on both the dev server and the
@@ -18,32 +15,22 @@ import { applyResult, originOf } from './api/admin/_send.js'
 function apiMiddleware(req, res, next) {
   const route = req.url?.split('?')[0]
 
-  // Admin OAuth routes need real redirects + Set-Cookie, so they bypass the
-  // JSON path below and translate the neutral handler result onto the response.
+  // Admin routes need Set-Cookie, so they bypass the JSON path below and
+  // translate the neutral handler result onto the response.
   if (route?.startsWith('/api/admin/')) {
     let raw = ''
     req.on('data', (c) => (raw += c))
     req.on('end', async () => {
-      const origin = originOf(req)
-      const query = Object.fromEntries(new URLSearchParams(req.url?.split('?')[1] || ''))
-      const cookie = req.headers.cookie || ''
-      let result
       let body = {}
       try { body = raw ? JSON.parse(raw) : {} } catch { body = {} }
-      if (route === '/api/admin/login') result = handleLogin(body, process.env, origin)
-      else if (route === '/api/admin/callback') result = await handleCallback(query, cookie, process.env, origin)
-      else if (route === '/api/admin/me') result = handleMe(cookie, process.env)
-      else if (route === '/api/admin/logout') result = handleLogout()
-      else if (route === '/api/admin/posts') result = await handleAdminPosts(req.method, body, cookie, process.env)
-      else if (route.startsWith('/api/admin/posts/')) result = await handleAdminPost(req.method, route.slice('/api/admin/posts/'.length), body, cookie, process.env)
-      else if (route === '/api/admin/contacts') result = await handleAdminContacts(req.method, '', body, cookie, process.env)
-      else if (route.startsWith('/api/admin/contacts/')) result = await handleAdminContacts(req.method, route.slice('/api/admin/contacts/'.length), body, cookie, process.env)
-      else if (route === '/api/admin/careers') result = await handleAdminCareers(req.method, '', body, cookie, process.env)
-      else if (route.startsWith('/api/admin/careers/')) result = await handleAdminCareers(req.method, route.slice('/api/admin/careers/'.length), body, cookie, process.env)
-      else if (route === '/api/admin/newsletter') result = await handleAdminNewsletter(req.method, '', body, cookie, process.env)
-      else if (route.startsWith('/api/admin/newsletter/')) result = await handleAdminNewsletter(req.method, route.slice('/api/admin/newsletter/'.length), body, cookie, process.env)
-      else return next()
-      applyResult(res, result)
+      applyResult(res, await handleAdmin({
+        method: req.method,
+        path: route.slice('/api/admin/'.length),
+        body,
+        cookie: req.headers.cookie || '',
+        env: process.env,
+        ip: req.socket?.remoteAddress || '',
+      }))
     })
     return
   }
@@ -53,7 +40,8 @@ function apiMiddleware(req, res, next) {
   const isVitals = route === '/api/vitals'
   const isTelemetry = route === '/api/telemetry'
   const isPosts = route === '/api/posts'
-  if (!kind && !isVitals && !isTelemetry && !isPosts) return next()
+  const isJobs = route === '/api/jobs'
+  if (!kind && !isVitals && !isTelemetry && !isPosts && !isJobs) return next()
   let raw = ''
   req.on('data', (c) => (raw += c))
   req.on('end', async () => {
@@ -66,8 +54,10 @@ function apiMiddleware(req, res, next) {
       : isTelemetry
         ? await handleEvent(req.method, body, process.env)
         : isPosts
-          ? await handlePosts(req.method, query, process.env)
-          : await handle(kind, req.method, body, process.env, ip)
+          ? await handlePosts(req.method, query, req.headers.cookie || '', process.env)
+          : isJobs
+            ? await handleJobs(req.method, process.env)
+            : await handle(kind, req.method, body, process.env, ip)
     res.statusCode = status
     if (out == null) { res.end(); return }
     res.setHeader('Content-Type', 'application/json')

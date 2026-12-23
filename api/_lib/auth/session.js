@@ -2,16 +2,18 @@
 //
 // The session payload is `${base64url(json)}.${hmac-sha256}` signed with
 // SESSION_SECRET. No DB row is needed: verify() re-derives the MAC and checks
-// expiry. With no SESSION_SECRET set, sign/verify return null (the admin simply
-// can't be authenticated) so the public site is unaffected.
-import { createHmac, timingSafeEqual, randomBytes } from 'node:crypto';
+// expiry. There is deliberately NO fallback secret: with SESSION_SECRET unset
+// or too short, sign/verify return null (nobody can be authenticated) and the
+// public site is unaffected.
+import { createHmac, timingSafeEqual } from 'node:crypto';
 
 export const COOKIE_NAME = 'eco_admin';
-export const STATE_COOKIE_NAME = 'eco_oauth_state';
 export const MAX_AGE = 60 * 60 * 8; // 8 hours, in seconds
+export const MIN_SECRET_LENGTH = 32;
 
 const b64url = (input) => Buffer.from(input).toString('base64url');
-const secretOf = (env) => env.SESSION_SECRET || 'ecozyon-local-dev-secret';
+const secretOf = (env) =>
+  env.SESSION_SECRET?.length >= MIN_SECRET_LENGTH ? env.SESSION_SECRET : null;
 
 /** Sign a JSON-serializable payload → `body.mac`, or null if no secret. */
 export function sign(payload, env = process.env) {
@@ -51,7 +53,11 @@ export function parseCookies(header = '') {
     if (i < 0) continue;
     const k = part.slice(0, i).trim();
     if (!k) continue;
-    out[k] = decodeURIComponent(part.slice(i + 1).trim());
+    try {
+      out[k] = decodeURIComponent(part.slice(i + 1).trim());
+    } catch {
+      // malformed percent-encoding: ignore this cookie rather than throwing
+    }
   }
   return out;
 }
@@ -70,17 +76,10 @@ export function serializeCookie(name, value, opts = {}) {
 /** A Set-Cookie that immediately clears `name`. */
 export const clearCookie = (name) => serializeCookie(name, '', { maxAge: 0 });
 
-/** A random, URL-safe OAuth `state` / CSRF token. */
-export const randomState = () => randomBytes(16).toString('hex');
-
-/** Is `login` allowed? For local manual auth, we just check if login is 'Ecozyon Admin' */
+/** Is `login` the configured admin (ADMIN_EMAIL)? False when it is unset. */
 export function isAllowed(login, env = process.env) {
-  if (login === 'Ecozyon Admin') return true;
-  const list = String(env.ADMIN_GITHUB_LOGINS || '')
-    .split(',')
-    .map((s) => s.trim().toLowerCase())
-    .filter(Boolean);
-  return Boolean(login) && list.includes(String(login).toLowerCase());
+  const admin = String(env.ADMIN_EMAIL || '').trim().toLowerCase();
+  return Boolean(admin) && String(login || '').toLowerCase() === admin;
 }
 
 /** Build a signed session token for an authenticated admin login. */
@@ -95,8 +94,8 @@ export function readSession(cookieHeader = '', env = process.env) {
 }
 
 /**
- * Gate for write endpoints: returns the session payload only when the cookie is
- * valid AND its login is still on the allowlist; otherwise null.
+ * The gate for every admin endpoint: returns the session payload only when the
+ * cookie is valid AND its login is still the configured admin; otherwise null.
  */
 export function requireAdmin(cookieHeader = '', env = process.env) {
   const session = readSession(cookieHeader, env);

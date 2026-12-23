@@ -86,9 +86,9 @@ export default function PressPage() {
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                         {lang === 'tr' ? 'Öne Çıkan' : 'Featured'}
                       </div>
-                      <h3 className="font-display text-[28px] lg:text-[36px] tracking-tight text-slate-900 dark:text-slate-100 leading-tight group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                      <h2 className="font-display text-[28px] lg:text-[36px] tracking-tight text-slate-900 dark:text-slate-100 leading-tight group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
                         {latestPress.title[lang]}
-                      </h3>
+                      </h2>
                       <p className="mt-4 text-[15px] text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
                         {latestPress.excerpt[lang]}
                       </p>
@@ -127,7 +127,7 @@ export default function PressPage() {
             {/* Quick Contact Bento */}
             <Reveal delay={200}>
               <div className="rounded-3xl p-6 ring-1 ring-cyan-500/20 text-white" style={{ backgroundImage: GRADIENTS.panel }}>
-                <h3 className="font-display text-[18px] tracking-tight mb-2">{p.contactTitle}</h3>
+                <h2 className="font-display text-[18px] tracking-tight mb-2">{p.contactTitle}</h2>
                 <p className="text-[13px] text-white/80 leading-relaxed mb-4">{p.contactText}</p>
                 <Link
                   to="/contact?from=press"

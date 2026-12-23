@@ -149,7 +149,7 @@ export default function RoiPage() {
             </div>
           </div>
           <Link
-            to={`/pricing?plan=${planId}`}
+            to={`/contact?plan=${planId}`}
             className="eco-press inline-flex items-center gap-2 rounded-full bg-slate-900 dark:bg-white px-5 py-2.5 text-[13.5px] font-medium text-white dark:text-slate-900 hover:opacity-90 transition"
           >
             {r.recommendCta}

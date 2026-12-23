@@ -66,19 +66,19 @@ describe('searchJobs', () => {
   });
 
   it('matches title case-insensitively in the active language', () => {
-    const hits = searchJobs(JOBS, 'frontend', 'en');
-    expect(hits.some((j) => j.id === 'senior-frontend')).toBe(true);
+    const hits = searchJobs(JOBS, 'BACKEND', 'en');
+    expect(hits.some((j) => j.id === 'senior-cloud-engineer')).toBe(true);
   });
 
   it('matches location and level too', () => {
-    expect(searchJobs(JOBS, 'berlin', 'en').some((j) => j.id === 'ml-engineer')).toBe(true);
+    expect(searchJobs(JOBS, 'berlin', 'en').some((j) => j.id === 'ml-ai-engineer')).toBe(true);
     expect(searchJobs(JOBS, 'remote', 'en').length).toBeGreaterThan(0);
   });
 
   it('composes with filterByTeam (AND semantics)', () => {
-    const scoped = searchJobs(filterByTeam(JOBS, 'Product'), 'react', 'en');
+    const scoped = searchJobs(filterByTeam(JOBS, 'Product'), 'growth', 'en');
     expect(scoped.every((j) => j.team.en === 'Product')).toBe(true);
-    expect(scoped.some((j) => j.id === 'senior-frontend')).toBe(true);
+    expect(scoped.some((j) => j.id === 'growth-ai-pm')).toBe(true);
   });
 
   it('returns nothing for a query that matches no job', () => {
@@ -88,7 +88,7 @@ describe('searchJobs', () => {
 
 describe('jobById', () => {
   it('resolves a known id and returns undefined for an unknown one', () => {
-    expect(jobById('ml-engineer')?.team.en).toBe('AI');
+    expect(jobById('ml-ai-engineer')?.team.en).toBe('AI');
     expect(jobById('nope')).toBeUndefined();
   });
 });

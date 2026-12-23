@@ -1,5 +1,8 @@
+import { useId } from 'react';
+
 export function GridPattern({ className = '', width = 40, height = 40, strokeDasharray = 0 }) {
-  const id = `grid-pattern-${Math.random().toString(36).slice(2, 6)}`;
+  // Stable across server and client render, unlike a random id.
+  const id = `grid-pattern-${useId()}`;
   return (
     <svg className={`absolute inset-0 h-full w-full text-slate-900/[0.04] dark:text-white/[0.04] ${className}`} aria-hidden="true">
       <defs>

@@ -46,15 +46,15 @@ describe('CommandPalette', () => {
     setup();
     act(() => { window.dispatchEvent(new Event('ecozyon:cmdk')); });
 
-    await user.type(await screen.findByRole('combobox'), 'fiyat'); // tr: Fiyatlandırma
-    // Full-content search may surface several hits; the Pricing page (a title
+    await user.type(await screen.findByRole('combobox'), 'hizmet'); // tr: Hizmetler
+    // Full-content search may surface several hits; the Services page (a title
     // match) ranks first. Choosing it navigates and closes the palette.
     const options = screen.getAllByRole('option');
     expect(options.length).toBeGreaterThanOrEqual(1);
-    expect(options[0]).toHaveTextContent(/fiyat/i);
+    expect(options[0]).toHaveTextContent(/hizmet/i);
     await user.click(options[0]);
 
-    expect(screen.getByTestId('loc')).toHaveTextContent('/pricing');
+    expect(screen.getByTestId('loc')).toHaveTextContent('/services');
     expect(screen.queryByRole('dialog')).toBeNull(); // closes after navigating
   });
 

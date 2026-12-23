@@ -148,3 +148,20 @@ export async function remove(id, env = process.env, injected) {
   const rows = await sql`DELETE FROM jobs WHERE id = ${id} RETURNING id`;
   return rows.length > 0;
 }
+
+/**
+ * Public read-only jobs API. With no DB, or if it cannot be read, returns an
+ * empty list so the site stays on its static JOBS.
+ */
+export async function handleJobs(method, env = process.env) {
+  if (method !== 'GET') {
+    return { status: 405, body: { ok: false, error: 'method_not_allowed' } };
+  }
+  try {
+    await ensureSchema(env);
+    return { status: 200, body: { ok: true, jobs: await listPublished(env) } };
+  } catch (err) {
+    console.error('[jobs] read error', err);
+    return { status: 200, body: { ok: true, jobs: [] } };
+  }
+}

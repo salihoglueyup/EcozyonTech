@@ -21,6 +21,7 @@ const WINDOWS = {
   contact:    { ms: 60_000, max: 5 },
   newsletter: { ms: 60_000, max: 3 },
   apply:      { ms: 60_000, max: 3 },
+  login:      { ms: 15 * 60_000, max: 5 }, // admin sign-in attempts
 };
 const HITS = new Map(); // key: `${kind}:${ip}` → array of timestamps
 
