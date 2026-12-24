@@ -10,7 +10,9 @@ describe('Typewriter', () => {
       const { container } = render(<Typewriter text="Hello world" />);
       const outer = container.firstChild;
       // Full sentence exposed once to screen readers…
-      expect(outer).toHaveAttribute('aria-label', 'Hello world');
+      // aria-label is prohibited on a role-less span, so the text is real content.
+      expect(outer).not.toHaveAttribute('aria-label');
+      expect(outer.querySelector('.sr-only')).toHaveTextContent('Hello world');
       // …while the visible (animated) text is hidden from the a11y tree.
       const inner = outer.querySelector('[aria-hidden="true"]');
       expect(inner).toHaveTextContent('Hello world');

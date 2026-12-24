@@ -147,6 +147,10 @@ prerender**: `npm run build` = client build → SSR build of
   `StaticRouter > AppShell`. `AppShell` = providers + routes (router-agnostic).
 - `main.jsx`: `hydrateRoot` if `#root` has children (prod), else `createRoot`
   (dev).
+- The CSP blocks inline scripts, so `entry-server.jsx` sets
+  `progressiveChunkSize: Infinity` (React would otherwise emit swap scripts).
+  A component's **first render must not read browser-only state** (window,
+  navigator, matchMedia); decide in an effect, or hydration fails.
 - Hydration safety: `AppProvider` starts from `DEFAULTS`, then applies saved
   prefs in a one-time mount effect (eslint-disabled `set-state-in-effect` on
   that line, intentional) so server HTML == client first render.

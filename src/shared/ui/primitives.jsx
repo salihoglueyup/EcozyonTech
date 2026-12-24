@@ -259,7 +259,7 @@ export function RelatedRoutes({ title, routeKeys, lang, className = 'mt-14' }) {
   if (routes.length === 0) return null;
   return (
     <div className={className}>
-      <h2 className="mb-4 text-[12px] uppercase tracking-[.14em] font-semibold text-slate-400">{title}</h2>
+      <h2 className="mb-4 text-[12px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400">{title}</h2>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {routes.map((route, i) => (
           <Reveal key={route.key} delay={i * 50}>

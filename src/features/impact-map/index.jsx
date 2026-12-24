@@ -67,10 +67,12 @@ function ImpactMap({ t }) {
   const liveCo2 = (liveTick * co2Rate).toFixed(2);
 
   // Nearest pilot — fake, picks closest by hash of locale
-  const nearest = useMemo(() => {
-    const navLang = typeof navigator !== "undefined" ? navigator.language : "en-US";
-    const lang_country = (navLang || "en-US").split("-")[1] || "DE";
-    return cities.find((c) => c.country === lang_country) || cities.find((c) => c.country === "TR") || cities[0];
+  // Picked after mount: the browser locale is unknown to the prerender.
+  const [nearest, setNearest] = useState(null);
+  useEffect(() => {
+    const lang_country = (navigator.language || "en-US").split("-")[1] || "DE";
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setNearest(cities.find((c) => c.country === lang_country) || cities.find((c) => c.country === "TR") || cities[0]);
   }, [cities]);
 
   function toggle(key) {
@@ -105,10 +107,10 @@ function ImpactMap({ t }) {
         <Reveal delay={100} className="eco-card relative overflow-hidden rounded-3xl shadow-[0_50px_120px_-50px_rgba(15,23,42,.45)]">
           {/* Header strip with stats */}
           <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-900/[.06] border-b border-slate-900/[.06] bg-white/40">
-            <StatPill label={m.stats.cities} value={activeCities.length} accent="#10B981" trend={trends.cities} />
-            <StatPill label={m.stats.countries} value={totalCountries} accent="#0EA5E9" trend={trends.countries} />
+            <StatPill label={m.stats.cities} value={activeCities.length} accent="#059669" trend={trends.cities} />
+            <StatPill label={m.stats.countries} value={totalCountries} accent="#0284C7" trend={trends.countries} />
             <StatPill label={m.stats.partners} value={totalPartners} accent="#7C3AED" trend={trends.partners} />
-            <StatPill label={m.stats.co2live} value={`${liveCo2} kg`} accent="#F59E0B" live trend={trends.co2} />
+            <StatPill label={m.stats.co2live} value={`${liveCo2} kg`} accent="#B45309" live trend={trends.co2} />
           </div>
 
           {/* Main map area */}

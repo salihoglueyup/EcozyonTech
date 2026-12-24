@@ -308,8 +308,8 @@ function ThemeToggle({ theme, setTheme, t }) {
 function LangSwitch({ lang, setLang }) {
   return (
     <div className="relative inline-flex items-center rounded-full bg-slate-900/[.05] dark:bg-white/[.08] p-[3px] text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-      <button onClick={() => { setLang('tr'); track('lang_switch', { lang: 'tr' }); }} aria-label="Türkçe" className={`relative z-10 px-2.5 py-1 rounded-full transition ${lang === 'tr' ? 'text-slate-900 dark:text-white' : ''}`}>TR</button>
-      <button onClick={() => { setLang('en'); track('lang_switch', { lang: 'en' }); }} aria-label="English" className={`relative z-10 px-2.5 py-1 rounded-full transition ${lang === 'en' ? 'text-slate-900 dark:text-white' : ''}`}>EN</button>
+      <button onClick={() => { setLang('tr'); track('lang_switch', { lang: 'tr' }); }} aria-label="TR · Türkçe" className={`relative z-10 px-2.5 py-1 rounded-full transition ${lang === 'tr' ? 'text-slate-900 dark:text-white' : ''}`}>TR</button>
+      <button onClick={() => { setLang('en'); track('lang_switch', { lang: 'en' }); }} aria-label="EN · English" className={`relative z-10 px-2.5 py-1 rounded-full transition ${lang === 'en' ? 'text-slate-900 dark:text-white' : ''}`}>EN</button>
       <span
         className="absolute top-[3px] bottom-[3px] w-[34px] rounded-full bg-white dark:bg-slate-700 shadow-sm transition-all"
         style={{ left: lang === 'tr' ? 3 : 37 }}

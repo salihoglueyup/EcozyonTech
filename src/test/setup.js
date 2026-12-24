@@ -4,7 +4,7 @@ import { cleanup } from '@testing-library/react';
 
 afterEach(() => {
   cleanup();
-  localStorage.clear();
+  if (typeof window !== 'undefined') localStorage.clear();
 });
 
 // jsdom doesn't implement these — components rely on them at render time.
@@ -19,7 +19,8 @@ class MockObserver {
 globalThis.IntersectionObserver = MockObserver;
 globalThis.ResizeObserver = MockObserver;
 
-if (!window.matchMedia) {
+// Server-render tests run in the node environment, which has no window.
+if (typeof window !== 'undefined' && !window.matchMedia) {
   window.matchMedia = vi.fn().mockImplementation((query) => ({
     matches: false,
     media: query,
@@ -32,4 +33,4 @@ if (!window.matchMedia) {
   }));
 }
 
-window.scrollTo = () => {};
+if (typeof window !== 'undefined') window.scrollTo = () => {};

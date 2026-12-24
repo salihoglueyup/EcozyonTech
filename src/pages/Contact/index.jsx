@@ -55,7 +55,7 @@ export default function ContactPage() {
       {/* Hero Section */}
       <div className="relative z-10 pt-32 pb-16 px-6 text-center max-w-4xl mx-auto">
         <Reveal>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-[11px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400 mb-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-[11px] font-bold uppercase tracking-widest text-emerald-700 dark:text-emerald-400 mb-6">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>

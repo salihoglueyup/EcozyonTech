@@ -17,10 +17,13 @@ function streamToString(stream) {
 // markup is complete and indexable. Effects (Three.js, scroll) don't run
 // during prerender — only on the hydrated client.
 export async function render(url) {
+  // React "outlines" Suspense content above this size: it ships hidden and an
+  // inline script swaps it in. Our CSP blocks inline scripts, so keep it inline.
   const { prelude } = await prerenderToNodeStream(
     <StaticRouter location={url}>
       <AppShell />
     </StaticRouter>,
+    { progressiveChunkSize: Number.POSITIVE_INFINITY },
   );
   return streamToString(prelude);
 }
