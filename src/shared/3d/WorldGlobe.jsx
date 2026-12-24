@@ -14,7 +14,7 @@ import * as THREE from 'three';
 //   compact:  boolean — smaller dots, used in dashboard
 import { CITIES } from '@/core/data/cities';
 import { isLand, latLonToXYZ, cityFacingRotation, shortestYawDelta } from '@/core/data/geo';
-import BORDERS from '@/core/data/borders.json';
+import { BORDER_RINGS } from '@/core/data/borders';
 import CAPITALS from '@/core/data/capitals.json';
 import React, { useEffect, useRef } from 'react';
 
@@ -213,7 +213,7 @@ import React, { useEffect, useRef } from 'react';
     {
       const seg = [];
       const RB = R * 1.003;
-      for (const ring of BORDERS.rings) {
+      for (const ring of BORDER_RINGS) {
         const M = ring.length / 2;
         if (M < 2) continue;
         for (let i = 0; i < M; i++) {

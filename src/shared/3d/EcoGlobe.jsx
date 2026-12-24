@@ -4,7 +4,7 @@ import * as THREE from 'three';
 // Exposes EcoGlobe — React component that mounts a Three.js scene
 // into its container. Sphere of points + faint wireframe + glowing AI nodes.
 import React, { useEffect, useRef } from 'react';
-import BORDERS from '@/core/data/borders.json';
+import { BORDER_RINGS } from '@/core/data/borders';
 import CAPITALS from '@/core/data/capitals.json';
 import { latLonToXYZ } from '@/core/data/geo';
 
@@ -51,7 +51,7 @@ function makeGlobe(container, opts) {
   // ── Country borders ─────────────────────────────────────────────────────
   const seg = [];
   const RB = R * 1.003; // strictly above surface
-  for (const ring of BORDERS.rings) {
+  for (const ring of BORDER_RINGS) {
     const M = ring.length / 2;
     if (M < 2) continue;
     for (let i = 0; i < M; i++) {
