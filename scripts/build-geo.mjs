@@ -86,7 +86,14 @@ for (const r of rings) {
   }
   if (flat.length >= 8) outRings.push(flat);
 }
-await writeFile(join(outDir, 'borders.json'), JSON.stringify({ rings: outRings }));
+// Stored as integers + deltas (decoded by src/core/data/borders.js): gzips to
+// under half the size of absolute decimals, with no loss.
+const SCALE = 5; // matches the 0.2° quantization above
+const encoded = outRings.map((r) => {
+  const units = r.map((v) => Math.round(v * SCALE));
+  return units.map((v, i) => v - (i < 2 ? 0 : units[i - 2]));
+});
+await writeFile(join(outDir, 'borders.json'), JSON.stringify({ scale: SCALE, rings: encoded }));
 
 // ── Capitals from Natural Earth populated places ────────────────────────────
 const places = JSON.parse(await readFile(join(root, 'data-src', 'capitals.geojson'), 'utf8'));

@@ -234,7 +234,8 @@ Outputs in `src/core/data/`:
   re-exports `latLonToXYZ`. The globe dot field uses this (not the old
   `ECO_GEO` ellipses) so dots align with borders. `atob` decode runs at
   module load (Node has `atob`, so prerender's lazy resolve is fine).
-- `borders.json` — 226 rings, 0.2° quantized → one merged `LineSegments`
+- `borders.json` — 226 rings, 0.2° quantized, stored as integer deltas
+  (decoded by `borders.js` → `BORDER_RINGS`) → one merged `LineSegments`
   (`borders` opt). ~30 KB gz; whole WorldGlobe lazy chunk ≈ 42 KB gz.
 - `capitals.json` — 215 Admin-0 capitals → dim shared-geo/mat dots
   (`capitals` opt). Hover reuses the raycaster but capitals are **not
