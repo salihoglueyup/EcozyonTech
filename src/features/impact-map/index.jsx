@@ -93,6 +93,7 @@ function ImpactMap({ t }) {
       <div className="mx-auto max-w-7xl px-6">
         <Reveal className="max-w-3xl mb-10">
           <SectionHeader
+            as="h1"
             color="emerald"
             eyebrow={`03 · ${m.eyebrow}`}
             title={m.title}
@@ -182,7 +183,7 @@ function ImpactMap({ t }) {
                   </div>
                   <input
                     type="range" min="2024" max="2026" step="1" value={timeYear}
-                    onChange={(e) => setTimeYear(parseInt(e.target.value))}
+                    onChange={(e) => setTimeYear(parseInt(e.target.value))} aria-label={m.timeLabel}
                     className="w-full accent-emerald-500"
                   />
                 </div>
