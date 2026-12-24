@@ -20,10 +20,9 @@ npm test         # Vitest (run once)
 npm run test:watch
 ```
 
-Lint, test and build must stay green; CI enforces them
-(`.github/workflows/quality.yml`; coverage and bundle budget are report-only for
-now). The same workflow runs the Playwright
-e2e job. Vercel is the live deployment; `.github/workflows/ci.yml` builds the
+Lint, test, build, coverage thresholds and the bundle budget must stay green; CI
+enforces them (`.github/workflows/quality.yml`). The same workflow runs the
+Playwright e2e job. Vercel is the live deployment; `.github/workflows/ci.yml` builds the
 WordPress.com theme and is manual-only (`/api` does not run there).
 
 ## Architecture (FSD)
