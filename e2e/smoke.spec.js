@@ -11,11 +11,11 @@ test.describe('smoke', () => {
 
   test('navigates from the navbar mega-menu to a route', async ({ page }) => {
     await page.goto('/');
-    // Pricing lives in the "Solutions" mega-menu — open it, then click through.
+    // The impact map lives in the "Solutions" mega-menu: hover opens it.
     await page.getByRole('button', { name: /Çözümler|Solutions/ }).hover();
-    await page.getByRole('link', { name: /Fiyatlandırma|Pricing/ }).first().click();
-    await expect(page).toHaveURL(/\/pricing$/);
-    await expect(page.getByRole('heading', { name: /Fiyat|Pricing/i }).first()).toBeVisible();
+    await page.locator('[role="menuitem"][href="/impact"]').click();
+    await expect(page).toHaveURL(/\/impact$/);
+    await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
   });
 
   test('deep-links into a prerendered content route', async ({ page }) => {

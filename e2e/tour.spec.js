@@ -11,9 +11,12 @@ test.describe('onboarding tour', () => {
 
   test('opens via the event and steps through to finish', async ({ page }) => {
     await page.goto('/');
-    await page.evaluate(() => window.dispatchEvent(new Event('ecozyon:tour')));
+    // The tour is mounted once the page is idle: re-send the event until it opens.
     const dialog = page.getByRole('dialog');
-    await expect(dialog).toBeVisible();
+    await expect(async () => {
+      await page.evaluate(() => window.dispatchEvent(new Event('ecozyon:tour')));
+      await expect(dialog).toBeVisible({ timeout: 1000 });
+    }).toPass();
 
     // Walk Next until the final step's Start button, then it closes.
     for (let i = 0; i < 3; i++) {

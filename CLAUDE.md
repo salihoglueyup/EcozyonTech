@@ -22,7 +22,9 @@ npm run test:watch
 
 Lint, test and build must stay green; CI enforces them
 (`.github/workflows/quality.yml`; coverage and bundle budget are report-only for
-now). `.github/workflows/ci.yml` is the WordPress.com deployment, not CI.
+now). The same workflow runs the Playwright
+e2e job. Vercel is the live deployment; `.github/workflows/ci.yml` builds the
+WordPress.com theme and is manual-only (`/api` does not run there).
 
 ## Architecture (FSD)
 

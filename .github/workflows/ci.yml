@@ -1,8 +1,7 @@
 name: Deploy to WordPress.com
+# Vercel is the live deployment. This WordPress.com theme build is manual only:
+# /api does not run there, so it must not replace the site on every push.
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
 
 jobs:

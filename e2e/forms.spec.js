@@ -3,26 +3,30 @@ import { test, expect } from './fixtures';
 // Forms run against the real serverless logic — the dev-api middleware is now
 // mounted on the preview server too, in demo mode (no secrets).
 test.describe('contact form', () => {
-  test('keeps submit disabled until the email is valid', async ({ page }) => {
+  const fill = async (page, email) => {
+    const main = page.locator('main#main');
+    await main.getByRole('textbox', { name: 'İsim' }).fill('Ada Lovelace');
+    await main.getByRole('textbox', { name: 'Şirket' }).fill('Acme Co');
+    await main.getByRole('textbox', { name: 'E-posta' }).fill(email);
+    await main.getByRole('textbox', { name: 'Mesaj' }).fill('Pilot program hakkında bilgi almak istiyoruz.');
+    return main;
+  };
+
+  test('does not send when a field is missing', async ({ page }) => {
     await page.goto('/contact');
-    await page.getByPlaceholder('[isim]').fill('Ada');
-    await page.getByPlaceholder('[şirket/kurum]').fill('Acme');
-    const submit = page.getByRole('button', { name: 'Mesajını gönder' });
-    // Passes native type=email but fails the stricter regex (no TLD) → disabled.
-    await page.locator('main input[type="email"]').fill('ada@acme');
-    await expect(submit).toBeDisabled();
-    // A valid address enables it.
-    await page.locator('main input[type="email"]').fill('ada@acme.co');
-    await expect(submit).toBeEnabled();
+    const posts = [];
+    page.on('request', (r) => r.url().includes('/api/contact') && posts.push(r));
+    const main = await fill(page, '');
+    await main.getByRole('button', { name: 'Gönder' }).click();
+    await expect(main.getByRole('button', { name: 'Gönder' })).toBeEnabled();
+    expect(posts).toHaveLength(0);
   });
 
   test('submits successfully with valid input', async ({ page }) => {
     await page.goto('/contact');
-    await page.getByPlaceholder('[isim]').fill('Ada Lovelace');
-    await page.getByPlaceholder('[şirket/kurum]').fill('Acme Co');
-    await page.locator('main input[type="email"]').fill('ada@acme.co');
-    await page.getByRole('button', { name: 'Mesajını gönder' }).click();
-    await expect(page.getByText(/Teşekkürler! Mesajın alındı/)).toBeVisible();
+    const main = await fill(page, 'ada@acme.co');
+    await main.getByRole('button', { name: 'Gönder' }).click();
+    await expect(main.getByText('Teşekkürler! Mesajını aldık.')).toBeVisible();
   });
 });
 
