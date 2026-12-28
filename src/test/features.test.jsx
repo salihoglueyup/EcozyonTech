@@ -1,3 +1,6 @@
+import { vi } from 'vitest';
+// jsdom has no WebGL: stub the lazy globes so a resolved chunk cannot crash a section.
+vi.mock('@/shared/3d/LazyGlobes', () => ({ EcoGlobe: () => null, WorldGlobe: () => null }));
 import { describe, it, expect } from 'vitest';
 import { render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';

@@ -5,7 +5,7 @@ import { Reveal, RevealGroup, Parallax } from '@/shared/ui/useReveal';
 import { TiltCard } from '@/shared/ui/TiltCard';
 import { AnimatedNumber } from '@/shared/ui/AnimatedNumber';
 import { useInView } from '@/shared/ui/useInView';
-import { WorldGlobe } from '@/shared/3d/WorldGlobe';
+import { WorldGlobe } from '@/shared/3d/LazyGlobes';
 import { Link } from 'react-router-dom';
 import { useApp } from '@/app/providers/AppProvider';
 import { Modal } from '@/shared/ui/Modal';
@@ -119,7 +119,7 @@ export function AboutBento({ t, lang }) {
         <div className="mb-24">
           <div className="text-center mb-10">
             <div className="text-[11px] uppercase tracking-[.15em] font-semibold text-emerald-600 dark:text-emerald-400 mb-2">{b.values.tag}</div>
-            <h3 className="font-display text-2xl lg:text-3xl text-slate-900 dark:text-white">{lang === "tr" ? "Prensiplerimiz" : "Principles we stand by"}</h3>
+            <h2 className="font-display text-2xl lg:text-3xl text-slate-900 dark:text-white">{lang === "tr" ? "Prensiplerimiz" : "Principles we stand by"}</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {b.values.items.map((v, i) => (
@@ -131,7 +131,7 @@ export function AboutBento({ t, lang }) {
                      {i === 2 && <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>}
                      {i === 3 && <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>}
                   </div>
-                  <h4 className="font-display text-[17px] font-semibold text-slate-900 dark:text-slate-100 mb-2">{v.label}</h4>
+                  <h3 className="font-display text-[17px] font-semibold text-slate-900 dark:text-slate-100 mb-2">{v.label}</h3>
                   <p className="text-[13px] text-slate-600 dark:text-slate-400 leading-relaxed">{v.desc}</p>
                 </SpotlightCard>
               </Reveal>

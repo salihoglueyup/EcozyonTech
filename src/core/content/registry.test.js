@@ -29,6 +29,6 @@ describe('content registry', () => {
 
   it('covers the expected content types', () => {
     const types = COLLECTIONS.map((c) => c.type).sort();
-    expect(types).toEqual(['case', 'changelog', 'help', 'integration', 'job', 'post', 'term']);
+    expect(types).toEqual(['case', 'changelog', 'help', 'job', 'post', 'term']);
   });
 });

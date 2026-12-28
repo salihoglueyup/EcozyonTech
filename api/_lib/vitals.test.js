@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { processVitals, forwardVitals, handleVitals } from './vitals.js';
+import { processVitals, forwardVitals, handleVitals } from './handlers/vitals.js';
 
 afterEach(() => vi.restoreAllMocks());
 

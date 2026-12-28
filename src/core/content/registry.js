@@ -9,7 +9,6 @@ import { HELP } from '@/core/data/help';
 import { CASES } from '@/core/data/cases';
 import { CHANGELOG } from '@/core/data/changelog';
 import { JOBS } from '@/core/data/jobs';
-import { INTEGRATIONS } from '@/core/data/integrations';
 import { GLOSSARY } from '@/core/data/glossary';
 
 export const COLLECTIONS = [
@@ -55,17 +54,6 @@ export const COLLECTIONS = [
       hint: c.city,
       body: `${pick(c.sector)} ${[pick(c.summary), ...((c.challenge?.[lang]) || []), ...((c.approach?.[lang]) || [])].join(' ')}`,
       to: `/cases/${c.slug}`,
-    }),
-  },
-  {
-    type: 'integration',
-    items: INTEGRATIONS,
-    toDoc: (i, pick, lang) => ({
-      id: `integration:${i.slug}`,
-      title: i.name,
-      hint: pick(i.category),
-      body: [pick(i.tagline), ...((i.description?.[lang]) || []), ...((i.features?.[lang]) || [])].join(' '),
-      to: `/integrations/${i.slug}`,
     }),
   },
   {

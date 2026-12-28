@@ -1,13 +1,11 @@
 // Admin Contacts handler (GET/DELETE)
 import { listAll, remove, updateStatus } from '../db/contacts.db.js';
-import { readSession, isAllowed } from '../auth/session.js';
+import { requireAdmin } from '../auth/session.js';
 
 const json = (status, body) => ({ status, body });
 
 export async function handleAdminContacts(method, route = '', body = {}, cookieHeader = '', env = process.env) {
-  // Simple check
-  const session = readSession(cookieHeader, env);
-  if (!session) {
+  if (!requireAdmin(cookieHeader, env)) {
     return json(401, { ok: false, error: 'unauthorized' });
   }
 

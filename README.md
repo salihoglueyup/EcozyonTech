@@ -5,7 +5,7 @@
 > backend, an interactive 3D globe driven by real-world geography, and a
 > green CI pipeline.
 
-[![CI](https://github.com/salihoglueyup/EcozyonTech/actions/workflows/ci.yml/badge.svg)](https://github.com/salihoglueyup/EcozyonTech/actions/workflows/ci.yml)
+[![CI](https://github.com/salihoglueyup/EcozyonTech/actions/workflows/quality.yml/badge.svg)](https://github.com/salihoglueyup/EcozyonTech/actions/workflows/quality.yml)
 ![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
 ![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![Tailwind 3](https://img.shields.io/badge/Tailwind-3-06B6D4?logo=tailwindcss&logoColor=white)
@@ -35,7 +35,7 @@
 - **a11y baseline:** skip link, `prefers-reduced-motion` handling, labelled
   inputs, keyboard-rotatable globe.
 - **Feature-Sliced Design**, clean separation, every layer testable.
-- **CI** (`.github/workflows/ci.yml`) blocks any red lint, test, or build.
+- **CI** (`.github/workflows/quality.yml`) blocks any red lint, test, or build.
 
 ## Quick start
 

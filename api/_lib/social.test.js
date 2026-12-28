@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { linkedinConfigured, postUrl, shareText, publishToLinkedIn, publishPost } from './social.js';
+import { linkedinConfigured, postUrl, shareText, publishToLinkedIn, publishPost } from './handlers/social.js';
 
 const post = {
   slug: 'hello-world',

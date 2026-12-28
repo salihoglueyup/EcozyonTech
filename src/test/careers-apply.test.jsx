@@ -47,7 +47,8 @@ describe('Careers apply modal', () => {
 
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/alındı/i));
     expect(fetchMock).toHaveBeenCalledWith('/api/apply', expect.objectContaining({ method: 'POST' }));
-    const sent = JSON.parse(fetchMock.mock.calls[0][1].body);
+    // The page also fetches /api/jobs, so pick the application request itself.
+    const sent = JSON.parse(fetchMock.mock.calls.find(([url]) => url === '/api/apply')[1].body);
     expect(sent.role).toBe(JOBS[0].title.en); // canonical English role
     expect(sent.name).toBe('Grace Hopper');
   });

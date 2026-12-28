@@ -3,7 +3,7 @@
 // Run manually after provisioning the DB, like `npm run build:geo`:
 //   DATABASE_URL=… node scripts/seed-posts.mjs
 import { POSTS } from '../src/core/data/posts.js';
-import { ensureSchema, create, getBySlug, validatePost, isConfigured } from '../api/_lib/posts-db.js';
+import { ensureSchema, create, getBySlug, validatePost, isConfigured } from '../api/_lib/db/posts.db.js';
 
 if (!isConfigured()) {
   console.error('No DATABASE_URL is set — nothing to seed. Set it and re-run.');

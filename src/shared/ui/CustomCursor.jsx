@@ -12,9 +12,8 @@ export function CustomCursor() {
     // Disable on touch devices
     if (window.matchMedia('(pointer: coarse)').matches) return;
     
-    setHidden(false);
-
     const updatePosition = (e) => {
+      setHidden(false); // appear once the pointer is actually known
       setPosition({ x: e.clientX, y: e.clientY });
     };
 
@@ -57,7 +56,7 @@ export function CustomCursor() {
 
   // Reset hover state on route change
   useEffect(() => {
-    setIsHovering(false);
+    setIsHovering(false); // eslint-disable-line react-hooks/set-state-in-effect
   }, [location.pathname]);
 
   if (hidden) return null;

@@ -8,12 +8,11 @@ describe('findLoader', () => {
 
   it('resolves static routes', () => {
     expect(typeof findLoader('/services')).toBe('function');
-    expect(typeof findLoader('/pricing')).toBe('function');
+    expect(typeof findLoader('/contact')).toBe('function');
   });
 
   it('resolves dynamic :param routes', () => {
     expect(typeof findLoader('/cases/acme')).toBe('function');
-    expect(typeof findLoader('/integrations/slack')).toBe('function');
     expect(typeof findLoader('/blog/some-post')).toBe('function');
   });
 

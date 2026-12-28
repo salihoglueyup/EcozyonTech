@@ -188,7 +188,9 @@ Tümü opsiyoneldir — yoksa demo modunda çalışır:
 | `RESEND_API_KEY` | E-posta gönderimi | Log + demo ack |
 | `CONTACT_TO` | E-posta alıcısı | Demo ack |
 | `CONTACT_FROM` | E-posta göndericisi | Varsayılan Resend adresi |
-| `SESSION_SECRET` | HMAC oturum imzası | Fallback secret |
+| `SESSION_SECRET` | HMAC oturum imzası (≥32 karakter) | Admin girişi kapalı |
+| `ADMIN_EMAIL` | Admin e-postası | Admin girişi kapalı |
+| `ADMIN_PASSWORD` | Admin şifresi (≥12 karakter) | Admin girişi kapalı |
 | `VITALS_WEBHOOK_URL` | Web Vitals forwarding | Demo ack |
 | `DEPLOY_HOOK_URL` | Post publish → rebuild | Rebuild tetiklenmez |
 | `LINKEDIN_ACCESS_TOKEN` | LinkedIn paylaşımı | Demo ack |

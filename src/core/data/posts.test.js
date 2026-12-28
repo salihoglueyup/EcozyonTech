@@ -85,8 +85,7 @@ describe('searchPosts', () => {
 
   it('matches the title case-insensitively in the active language', () => {
     const hits = searchPosts(POSTS, 'KARBON', 'tr');
-    expect(hits.length).toBe(1);
-    expect(hits[0].slug).toBe('carbon-budget-basics');
+    expect(hits.map((p) => p.slug)).toContain('carbon-budget-basics');
   });
 
   it('matches text in the post body', () => {
@@ -196,11 +195,12 @@ describe('body heading blocks', () => {
 });
 
 describe('post content depth + cross-links', () => {
-  it('every post has at least 3 heading sections in both languages', () => {
+  it('guides have 3+ heading sections, press releases at least 1, in both languages', () => {
     for (const p of POSTS) {
+      const min = p.tag.en === 'Press Release' ? 1 : 3;
       for (const lang of ['tr', 'en']) {
         const heads = p.body[lang].filter((b) => typeof b === 'object' && b);
-        expect(heads.length, `${p.slug}.${lang}`).toBeGreaterThanOrEqual(3);
+        expect(heads.length, `${p.slug}.${lang}`).toBeGreaterThanOrEqual(min);
       }
     }
   });

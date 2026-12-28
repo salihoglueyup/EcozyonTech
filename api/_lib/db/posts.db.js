@@ -14,7 +14,7 @@
 // hatch for raw HTML — safe under the strict `script-src 'self'` CSP.
 
 const clamp = (v, max) => String(v ?? '').trim().slice(0, max);
-import { readSession } from '../auth/session.js';
+import { requireAdmin } from '../auth/session.js';
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -252,7 +252,7 @@ export async function handlePosts(method, query = {}, cookieHeader = '', env = p
     return { status: 405, body: { ok: false, error: 'method_not_allowed' } };
   }
   
-  const isPreview = query.preview === 'true' && Boolean(readSession(cookieHeader, env));
+  const isPreview = query.preview === 'true' && Boolean(requireAdmin(cookieHeader, env));
   const slug = query.slug;
 
   if (slug) {

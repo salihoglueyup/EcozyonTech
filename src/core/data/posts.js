@@ -4,7 +4,7 @@ export const POSTS = [
     date: '2026-06-20',
     author: { name: 'Ecozyon Tech', role: { tr: 'Vizyon', en: 'Vision' } },
     tag: { tr: 'Basın Bülteni', en: 'Press Release' },
-    terms: ['data', 'sustainability', 'ai-engine', 'ai'],
+    terms: [],
     title: { 
       tr: 'Gerçeklik veridedir: Sürdürülebilirliği somutlaştırıyoruz', 
       en: 'Reality lies within data: Making sustainability measurable' 
@@ -35,7 +35,7 @@ export const POSTS = [
     date: '2026-06-17',
     author: { name: 'Ecozyon Tech', role: { tr: 'Basın Odası', en: 'Newsroom' } },
     tag: { tr: 'Basın Bülteni', en: 'Press Release' },
-    terms: ['unesco', 'nestle', 'paris', 'youth-impact'],
+    terms: [],
     title: { 
       tr: 'Ecozyon Tech Paris\'te | UNESCO × Nestlé Küresel Gençlik Hibe Programı Kapanış Etkinliği', 
       en: 'Ecozyon Tech in Paris | UNESCO × Nestlé Global Youth Grant Program Closing Event' 
@@ -70,7 +70,7 @@ export const POSTS = [
     date: '2026-05-24',
     author: { name: 'Ecozyon Tech', role: { tr: 'Basın Odası', en: 'Newsroom' } },
     tag: { tr: 'Basın Bülteni', en: 'Press Release' },
-    terms: ['belgian-mission', 'women-leadership', 'networking'],
+    terms: [],
     title: { 
       tr: 'Belçika Ekonomik Misyonu Etkinliği\'ne Katılım Sağladık', 
       en: 'Participation in the Belgian Economic Mission Event' 
@@ -97,7 +97,7 @@ export const POSTS = [
     date: '2026-05-20',
     author: { name: 'Ecozyon Tech', role: { tr: 'Basın Odası', en: 'Newsroom' } },
     tag: { tr: 'Basın Bülteni', en: 'Press Release' },
-    terms: ['unesco', 'nestle', 'top-20', 'climate-cardinals'],
+    terms: [],
     title: { 
       tr: 'UNESCO x Nestlé Programında İlk 20 Girişim Arasındayız', 
       en: 'Advanced to Top 20 in the UNESCO x Nestlé Programme' 
@@ -128,7 +128,7 @@ export const POSTS = [
     date: '2026-04-10',
     author: { name: 'Ecozyon Tech', role: { tr: 'Basın Odası', en: 'Newsroom' } },
     tag: { tr: 'Basın Bülteni', en: 'Press Release' },
-    terms: ['unesco', 'nestle', 'youth-grant', 'turkiye'],
+    terms: [],
     title: { 
       tr: 'Türkiye\'yi Temsil Eden Tek Girişim: UNESCO ve Nestlé Küresel Gençlik Hibe Programına Seçildik', 
       en: 'The Only Startup Representing Türkiye: Selected for UNESCO and Nestlé Global Youth Grant Scheme' 
@@ -159,7 +159,7 @@ export const POSTS = [
     date: '2026-03-15',
     author: { name: 'Ecozyon Tech', role: { tr: 'Basın Odası', en: 'Newsroom' } },
     tag: { tr: 'Basın Bülteni', en: 'Press Release' },
-    terms: ['halkbank', 'women-in-tech', 'award'],
+    terms: [],
     title: { 
       tr: '5. Halkbank Üreten Kadınlar Yarışması Ödül Töreni', 
       en: '5th Halkbank Producing Women Competition Award Ceremony' 
@@ -190,7 +190,7 @@ export const POSTS = [
     date: '2026-05-20',
     author: { name: 'Ecozyon Tech', role: { tr: 'Basın Odası', en: 'Newsroom' } },
     tag: { tr: 'Basın Bülteni', en: 'Press Release' },
-    terms: ['series-a', 'funding', 'growth', 'sustainability'],
+    terms: [],
     title: { tr: 'Ecozyon Tech, sürdürülebilirlik teknolojisini ölçeklemek için A serisi yatırım aldı', en: 'Ecozyon Tech raises Series A to scale sustainability technology' },
     excerpt: {
       tr: 'Yapay zekâ destekli iklim platformumuz için A serisi turunu tamamladık.',
@@ -214,7 +214,7 @@ export const POSTS = [
     date: '2026-04-02',
     author: { name: 'Ecozyon Tech', role: { tr: 'Basın Odası', en: 'Newsroom' } },
     tag: { tr: 'Basın Bülteni', en: 'Press Release' },
-    terms: ['impact-report', '2026', 'carbon-savings', 'data'],
+    terms: [],
     title: { tr: '2026 Etki Raporu: 59 şehirde ölçülen karbon tasarrufu', en: '2026 Impact Report: measured carbon savings across 59 cities' },
     excerpt: {
       tr: '2026 etki raporumuz yayınlandı. 59 şehirdeki karbon ayak izi tasarruf verileri.',
@@ -238,10 +238,10 @@ export const POSTS = [
     date: '2026-02-11',
     author: { name: 'Ecozyon Tech', role: { tr: 'Basın Odası', en: 'Newsroom' } },
     tag: { tr: 'Basın Bülteni', en: 'Press Release' },
-    terms: ['ai-engine', 'software', 'launch', 'product'],
-    title: { tr: 'Yeni nesil Ecozyon yapay zeka modeliı tanıtıldı', en: 'Next-generation Ecozyon ai-engine unveiled' },
+    terms: ['wearable'],
+    title: { tr: 'Yeni nesil Ecozyon yapay zeka modeli tanıtıldı', en: 'Next-generation Ecozyon ai-engine unveiled' },
     excerpt: {
-      tr: 'Daha düşük güç tüketimi ve yeni sensörlerle güncellenen Ecozyon yapay zeka modeliı.',
+      tr: 'Daha düşük güç tüketimi ve yeni sensörlerle güncellenen Ecozyon yapay zeka modeli.',
       en: 'Ecozyon ai-engine updated with lower power consumption and new sensors.'
     },
     body: {
@@ -307,9 +307,9 @@ export const POSTS = [
     date: '2026-03-30',
     author: { name: 'Mert Koç', role: { tr: 'Yapay Zeka', en: 'software' } },
     tag: { tr: 'Yapay Zeka', en: 'software' },
-    terms: ['ai-engine', 'met', 'on-device', 'embodied-carbon', 'renewable', 'energy-efficiency'],
+    terms: ['wearable', 'met', 'on-device', 'embodied-carbon', 'renewable', 'energy-efficiency'],
     title: {
-      tr: 'yapay zeka modeliı 0.4W altında tutmanın notları',
+      tr: 'Yapay zeka modelini 0.4W altında tutmanın notları',
       en: 'Notes on keeping the ai-engine under 0.4W',
     },
     excerpt: {
@@ -475,7 +475,7 @@ export const POSTS = [
     date: '2026-04-08',
     author: { name: 'Mert Koç', role: { tr: 'Yapay Zeka', en: 'software' } },
     tag: { tr: 'Gizlilik', en: 'Privacy' },
-    terms: ['on-device', 'ai-engine', 'met', 'energy-efficiency'],
+    terms: ['on-device', 'wearable', 'met', 'energy-efficiency'],
     title: {
       tr: 'Cihaz-içi işleme neden gizlilik için kritik?',
       en: 'Why on-device processing is critical for privacy',
@@ -553,13 +553,13 @@ export const POSTS = [
     date: '2026-01-08',
     author: { name: 'Mert Koç', role: { tr: 'Yapay Zeka', en: 'software' } },
     tag: { tr: 'Yapay Zeka', en: 'software' },
-    terms: ['renewable', 'energy-efficiency', 'embodied-carbon', 'ai-engine'],
+    terms: ['renewable', 'energy-efficiency', 'embodied-carbon', 'wearable'],
     title: {
       tr: 'Güneşle şarj: küçük bir hücre ne kadar fark yaratır',
       en: 'Solar charging: how much a tiny cell really helps',
     },
     excerpt: {
-      tr: 'Bir mikro güneş hücresi, yapay zeka modeliın enerji ayak izini nasıl değiştiriyor?',
+      tr: 'Bir mikro güneş hücresi, yapay zeka modelinin enerji ayak izini nasıl değiştiriyor?',
       en: "How a micro solar cell changes a ai-engine's energy footprint.",
     },
     body: {

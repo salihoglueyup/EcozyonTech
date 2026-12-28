@@ -12,7 +12,7 @@ import {
   create,
   update,
   remove,
-} from './posts-db.js';
+} from './db/posts.db.js';
 
 // A minimal fake of the neon tagged-template client: records the last call and
 // returns the queued rows. Lets us exercise the query-shaping + mapRow path

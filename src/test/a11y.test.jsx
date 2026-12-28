@@ -1,19 +1,17 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+// jsdom has no WebGL: stub the lazy globes so a resolved chunk cannot crash a page.
+vi.mock('@/shared/3d/LazyGlobes', () => ({ EcoGlobe: () => null, WorldGlobe: () => null }));
 import { render } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { MemoryRouter } from 'react-router-dom';
 import { AppProvider } from '@/app/providers/AppProvider';
 
 import HelpPage from '@/pages/Help';
-import PricingPage from '@/pages/Pricing';
-import StatusPage from '@/pages/Status';
 import SearchPage from '@/pages/Search';
 import ChangelogPage from '@/pages/Changelog';
 import PressPage from '@/pages/Press';
 import StyleguidePage from '@/pages/Styleguide';
 import NotFoundPage from '@/pages/NotFound';
-import ComparePage from '@/pages/Compare';
-import LeaderboardPage from '@/pages/Leaderboard';
 import SitemapPage from '@/pages/Sitemap';
 import AccessibilityPage from '@/pages/Accessibility';
 import DevelopersPage from '@/pages/Developers';
@@ -23,9 +21,7 @@ import BlogPage from '@/pages/Blog';
 import CasesPage from '@/pages/Cases';
 import CareersPage from '@/pages/Careers';
 import ContactPage from '@/pages/Contact';
-import ResourcesPage from '@/pages/Resources';
 import RoiPage from '@/pages/Roi';
-import IntegrationsPage from '@/pages/Integrations';
 import LegalPage from '@/pages/Legal';
 import AssessmentPage from '@/pages/Assessment';
 import AdminPage from '@/pages/Admin';
@@ -37,15 +33,11 @@ expect.extend(toHaveNoViolations);
 // and the globe is decorative + aria-hidden anyway.)
 const PAGES = [
   ['Help', <HelpPage />],
-  ['Pricing', <PricingPage />],
-  ['Status', <StatusPage />],
   ['Search', <SearchPage />],
   ['Changelog', <ChangelogPage />],
   ['Press', <PressPage />],
   ['Styleguide', <StyleguidePage />],
   ['NotFound', <NotFoundPage />],
-  ['Compare', <ComparePage />],
-  ['Leaderboard', <LeaderboardPage />],
   ['Sitemap', <SitemapPage />],
   ['Accessibility', <AccessibilityPage />],
   ['Developers', <DevelopersPage />],
@@ -55,9 +47,7 @@ const PAGES = [
   ['Cases', <CasesPage />],
   ['Careers', <CareersPage />],
   ['Contact', <ContactPage />],
-  ['Resources', <ResourcesPage />],
   ['Roi', <RoiPage />],
-  ['Integrations', <IntegrationsPage />],
   ['Legal', <LegalPage />],
   ['Assessment', <AssessmentPage />],
   ['Admin', <AdminPage />],

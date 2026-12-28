@@ -151,6 +151,8 @@ export default function AdminPage() {
                 body: JSON.stringify(Object.fromEntries(fd))
               });
               if (res.ok) window.location.reload();
+              else if (res.status === 429) alert('Çok fazla deneme. 15 dakika sonra tekrar deneyin.');
+              else if (res.status === 503) alert('Admin girişi yapılandırılmamış.');
               else alert('Hatalı giriş');
             }} 
             className="space-y-4 max-w-sm"
@@ -217,7 +219,9 @@ function Dashboard({ a, login, onLogout }) {
     try {
       await fetch(`/api/admin/${type}/${id}`, { method: 'PUT' });
       refreshData();
-    } catch {}
+    } catch {
+      /* network error: the list keeps showing the real state */
+    }
   };
 
   const updateStatus = async (id, type, status) => {
@@ -228,18 +232,21 @@ function Dashboard({ a, login, onLogout }) {
         body: JSON.stringify({ status })
       });
       refreshData();
-    } catch {}
+    } catch {
+      /* network error: the list keeps showing the real state */
+    }
   };
 
   const handleReply = async (id, email) => {
     const message = prompt(`Reply to ${email}:`);
     if (!message) return;
     try {
-      await fetch(`/api/admin/contacts/${id}/reply`, { 
+      const res = await fetch(`/api/admin/contacts/${id}/reply`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, message })
       });
+      if (!res.ok) throw new Error('reply_failed');
       alert('Reply sent successfully!');
       refreshData();
     } catch {

@@ -78,9 +78,9 @@ export default function Navbar() {
             <ThemeToggle theme={theme} setTheme={setTheme} t={t} />
             <LangSwitch lang={lang} setLang={setLang} />
             <NavLink
-              to="/pricing"
+              to="/contact"
               viewTransition
-              onClick={() => track('cta_click', { to: '/pricing', source: 'navbar' })}
+              onClick={() => track('cta_click', { to: '/contact', source: 'navbar' })}
               className="eco-press hidden sm:inline-flex relative items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium text-white shadow-[0_6px_18px_-6px_rgba(14,165,233,.6)] hover:shadow-[0_10px_28px_-8px_rgba(16,185,129,.55)] transition-shadow"
               style={{ backgroundImage: GRADIENTS.cta }}
             >
@@ -131,9 +131,9 @@ export default function Navbar() {
               ))}
             </nav>
             <NavLink
-              to="/pricing"
+              to="/contact"
               viewTransition
-              onClick={() => { track('cta_click', { to: '/pricing', source: 'mobile' }); setMobileOpen(false); }}
+              onClick={() => { track('cta_click', { to: '/contact', source: 'mobile' }); setMobileOpen(false); }}
               className="eco-press mt-5 w-full inline-flex justify-center items-center gap-1.5 rounded-full px-3.5 py-3 text-[13px] font-medium text-white"
               style={{ backgroundImage: GRADIENTS.cta }}
             >

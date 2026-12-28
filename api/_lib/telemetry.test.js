@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { processEvent, forwardEvent, handleEvent } from './telemetry.js';
+import { processEvent, forwardEvent, handleEvent } from './handlers/telemetry.js';
 
 afterEach(() => vi.restoreAllMocks());
 

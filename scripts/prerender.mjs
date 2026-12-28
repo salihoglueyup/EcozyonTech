@@ -8,7 +8,6 @@ import { ROUTES, SITE, routeByKey } from '../src/core/config/site.js';
 import { POSTS, postTags, tagSlug } from '../src/core/data/posts.js';
 import { listPublished, dedupBySlug } from '../api/_lib/db/posts.db.js';
 import { CASES } from '../src/core/data/cases.js';
-import { INTEGRATIONS } from '../src/core/data/integrations.js';
 import { HELP } from '../src/core/data/help.js';
 import { TIERS, PRICING_FAQ } from '../src/core/data/pricing.js';
 import { buildFeed } from '../src/core/lib/feed.js';
@@ -65,7 +64,7 @@ const postOgSvg = (post) =>
   });
 
 // Index pages echo their detail-card motif so the section reads consistently.
-const ROUTE_VARIANT = { blog: 'post', cases: 'case', integrations: 'integration' };
+const ROUTE_VARIANT = { blog: 'post', cases: 'case' };
 const routeOgSvg = (route) =>
   ogCardSvg({
     eyebrow: 'Ecozyon Tech',
@@ -84,16 +83,6 @@ const caseOgSvg = (cs) =>
     footerLeft: 'ECOZYON.TECH/CASES',
     footerRight: String(cs.year),
     variant: 'case',
-  });
-
-const integrationOgSvg = (it) =>
-  ogCardSvg({
-    eyebrow: 'Ecozyon Tech · Integrations',
-    title: it.name,
-    subtitle: it.tagline.tr,
-    footerLeft: 'ECOZYON.TECH/INTEGRATIONS',
-    footerRight: it.category.tr,
-    variant: 'integration',
   });
 
 // Build the list of concrete URLs to prerender.
@@ -132,15 +121,6 @@ for (const cs of CASES) {
     caseStudy: cs, // carry the case so we can emit Article JSON-LD + OG card
   });
 }
-for (const it of INTEGRATIONS) {
-  routes.push({
-    path: `/integrations/${it.slug}`,
-    title: `${it.name} — Ecozyon Tech`,
-    desc: it.tagline.tr,
-    lastmod: today,
-    integration: it, // carry the integration for its own OG card
-  });
-}
 
 // Bilingual nav label for a parent section (used in breadcrumb trails).
 const sectionName = (key) => routeByKey(key)?.nav.tr || key;
@@ -168,9 +148,6 @@ function structuredData(route, url) {
     const c = route.caseStudy;
     nodes.push(article({ headline: c.client.tr, description: c.summary.tr, url, site: SITE, image: `${SITE.url}/og/case-${c.slug}.png`, lang: 'tr' }));
     nodes.push(breadcrumbList([HOME_CRUMB, { name: sectionName('cases'), path: '/cases' }, { name: c.client.tr }], SITE));
-  } else if (route.integration) {
-    const it = route.integration;
-    nodes.push(breadcrumbList([HOME_CRUMB, { name: sectionName('integrations'), path: '/integrations' }, { name: it.name }], SITE));
   } else if (route.tag) {
     nodes.push(breadcrumbList([HOME_CRUMB, { name: sectionName('blog'), path: '/blog' }, { name: route.tag.label.tr }], SITE));
   } else if (route.key) {
@@ -185,8 +162,6 @@ function structuredData(route, url) {
       nodes.push(collectionPage({ name: route.navTitle, description: route.desc, url, items: BLOG_POSTS.map((p) => ({ name: p.title.tr, path: `/blog/${p.slug}` })), site: SITE, lang: 'tr' }));
     } else if (route.key === 'cases') {
       nodes.push(collectionPage({ name: route.navTitle, description: route.desc, url, items: CASES.map((c) => ({ name: c.client.tr, path: `/cases/${c.slug}` })), site: SITE, lang: 'tr' }));
-    } else if (route.key === 'integrations') {
-      nodes.push(collectionPage({ name: route.navTitle, description: route.desc, url, items: INTEGRATIONS.map((it) => ({ name: it.name, path: `/integrations/${it.slug}` })), site: SITE, lang: 'tr' }));
     }
     nodes.push(breadcrumbList([HOME_CRUMB, { name: route.navTitle }], SITE));
   }
@@ -212,11 +187,9 @@ function headFor(route) {
     ? `${SITE.url}/og/${route.post.slug}.png`
     : route.caseStudy
       ? `${SITE.url}/og/case-${route.caseStudy.slug}.png`
-      : route.integration
-        ? `${SITE.url}/og/integration-${route.integration.slug}.png`
-        : route.key
-          ? `${SITE.url}/og/route-${route.key}.png`
-          : null;
+      : route.key
+        ? `${SITE.url}/og/route-${route.key}.png`
+        : null;
   const tags = [
     `<link rel="canonical" href="${esc(url)}" />`,
     `<meta property="og:title" content="${esc(route.title)}" />`,
@@ -251,10 +224,6 @@ for (const p of BLOG_POSTS) {
 }
 for (const cs of CASES) {
   await writeFile(join(distDir, 'og', `case-${cs.slug}.png`), svgToPng(caseOgSvg(cs)));
-  ogCount++;
-}
-for (const it of INTEGRATIONS) {
-  await writeFile(join(distDir, 'og', `integration-${it.slug}.png`), svgToPng(integrationOgSvg(it)));
   ogCount++;
 }
 for (const route of routes) {

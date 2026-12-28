@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { SpotlightCard } from '@/shared/ui/SpotlightCard';
 import { TiltCard } from '@/shared/ui/TiltCard';
 import { ArrowRight } from '@/shared/ui/primitives';
@@ -11,8 +12,22 @@ export function BentoForm({ t, lang }) {
   const [formData, setFormData] = useState({ name: '', company: '', email: '', message: '' });
   const [topic, setTopic] = useState('sales');
   const [shake, setShake] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const [error, setError] = useState('');
+  const [searchParams] = useSearchParams();
 
   const isTr = lang === 'tr';
+
+  // Arriving from a plan CTA (?plan=team): prefill a message naming the plan.
+  // After mount, so the prerendered HTML matches the first client render.
+  useEffect(() => {
+    const planName = t.contact.planNames?.[searchParams.get('plan')];
+    if (!planName) return;
+    const message = t.contact.fromPlan
+      .replace('{plan}', planName)
+      .replace('{billing}', t.contact.planMonthly);
+    setFormData((d) => (d.message ? d : { ...d, message })); // eslint-disable-line react-hooks/set-state-in-effect
+  }, [searchParams, t]);
 
   const getSpotlightColor = () => {
     switch(topic) {
@@ -33,21 +48,39 @@ export function BentoForm({ t, lang }) {
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
+    if (!formData.name || !formData.company || !formData.email || !formData.message) {
       setShake(true);
       setTimeout(() => setShake(false), 500);
       return;
     }
     if (status === 'loading') return;
     setStatus('loading');
-    
-    setTimeout(() => {
-      setStatus('success');
-      setTimeout(() => {
+    setError('');
+
+    const purpose = { sales: isTr ? 'Satış' : 'Sales', support: isTr ? 'Destek' : 'Support', press: isTr ? 'Basın' : 'Press' }[topic];
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, purpose, company_website: honeypot }),
+      });
+      if (res.status === 429) {
+        const { retryAfterMs = 60000 } = await res.json().catch(() => ({}));
+        setError(t.contact.rateLimited.replace('{s}', Math.ceil(retryAfterMs / 1000)));
         setStatus('idle');
-        setFormData({ name: '', company: '', email: '', message: '' });
-      }, 5000);
-    }, 1500);
+        return;
+      }
+      if (!res.ok) throw new Error('send_failed');
+    } catch {
+      setError(t.contact.sendError);
+      setStatus('idle');
+      return;
+    }
+    setStatus('success');
+    setTimeout(() => {
+      setStatus('idle');
+      setFormData({ name: '', company: '', email: '', message: '' });
+    }, 5000);
   };
 
   return (
@@ -72,9 +105,20 @@ export function BentoForm({ t, lang }) {
         </div>
 
         <form onSubmit={onSubmit} className="flex-1 flex flex-col gap-4">
+          {/* Honeypot: hidden from people, filled in by bots. */}
+          <input type="text" name="company_website" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
           <div className="grid grid-cols-2 gap-4">
             <input
               type="text"
+              aria-label={isTr ? 'Şirket' : 'Company'}
+              placeholder={isTr ? 'Şirket' : 'Company'}
+              value={formData.company}
+              onChange={(e) => setFormData(d => ({...d, company: e.target.value}))}
+              className="col-span-2 w-full bg-white/50 dark:bg-slate-900/50 backdrop-blur-md border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-[14px] text-slate-900 dark:text-white focus:border-emerald-500 outline-none transition-colors"
+            />
+            <input
+              type="text"
+              aria-label={isTr ? 'İsim' : 'Name'}
               placeholder={isTr ? 'İsim' : 'Name'}
               value={formData.name}
               onChange={(e) => setFormData(d => ({...d, name: e.target.value}))}
@@ -82,6 +126,7 @@ export function BentoForm({ t, lang }) {
             />
             <input
               type="email"
+              aria-label={isTr ? 'E-posta' : 'Email'}
               placeholder={isTr ? 'E-posta' : 'Email'}
               value={formData.email}
               onChange={(e) => setFormData(d => ({...d, email: e.target.value}))}
@@ -91,6 +136,8 @@ export function BentoForm({ t, lang }) {
           <div className="relative flex-1 flex flex-col">
             <textarea
               rows={4}
+              maxLength={500}
+              aria-label={isTr ? 'Mesaj' : 'Message'}
               placeholder={isTr ? 'Nasıl yardımcı olabiliriz?' : 'How can we help?'}
               value={formData.message}
               onChange={(e) => setFormData(d => ({...d, message: e.target.value}))}
@@ -120,6 +167,9 @@ export function BentoForm({ t, lang }) {
             {status === 'success' && <SuccessCheck className="h-4 w-4" />}
             {status === 'idle' && <ArrowRight className="h-4 w-4" />}
           </button>
+          <p role="status" aria-live="polite" className={`text-[12.5px] ${error ? 'text-rose-600' : 'text-emerald-600'}`}>
+            {error || (status === 'success' ? (isTr ? 'Teşekkürler! Mesajını aldık.' : 'Thanks! We got your message.') : '')}
+          </p>
         </form>
       </SpotlightCard>
     </TiltCard>

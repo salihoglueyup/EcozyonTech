@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest';
-import { handleAdminPosts, handleAdminPost, firePublishSideEffects } from './admin-posts.js';
-import { createSession, COOKIE_NAME } from './session.js';
+import { handleAdminPosts, handleAdminPost, firePublishSideEffects } from './handlers/admin-posts.js';
+import { createSession, COOKIE_NAME } from './auth/session.js';
 
-const env = { SESSION_SECRET: 'k', ADMIN_GITHUB_LOGINS: 'ada' };
+const env = { SESSION_SECRET: 'test-only-session-secret-0123456789abcdef', ADMIN_EMAIL: 'ada' };
 const adminCookie = `${COOKIE_NAME}=${createSession('ada', env)}`;
 
 const validPost = {

@@ -37,7 +37,7 @@ describe('buildSearchDocs (registry-driven)', () => {
   it('produces well-formed deep-links per type', () => {
     expect(docs.find((d) => d.type === 'help').to).toMatch(/^\/help#/);
     expect(docs.find((d) => d.type === 'case').to).toMatch(/^\/cases\//);
-    expect(docs.find((d) => d.type === 'integration').to).toMatch(/^\/integrations\//);
+    expect(docs.some((d) => d.type === 'integration')).toBe(false); // no such page
     expect(docs.find((d) => d.type === 'term').to).toMatch(/^\/glossary#/);
     expect(docs.find((d) => d.type === 'job').to).toMatch(/^\/careers\?job=/);
   });

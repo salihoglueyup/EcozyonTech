@@ -2425,7 +2425,9 @@ Tüm değişkenler **opsiyoneldir** — hiçbiri olmadan site demo modunda çal�
 | `CONTACT_TO` | E-posta alıcısı | Demo ack |
 | `CONTACT_FROM` | E-posta göndericisi | Varsayılan Resend |
 | `VITALS_WEBHOOK_URL` | Vitals webhook URL | Demo ack |
-| `SESSION_SECRET` | HMAC session key | Fallback secret |
+| `SESSION_SECRET` | HMAC session key (≥32 karakter) | Admin girişi kapalı |
+| `ADMIN_EMAIL` | Admin e-postası | Admin girişi kapalı |
+| `ADMIN_PASSWORD` | Admin şifresi (≥12 karakter) | Admin girişi kapalı |
 | `DEPLOY_HOOK_URL` | Vercel deploy hook | Yeniden build tetiklenmez |
 | `LINKEDIN_ACCESS_TOKEN` | LinkedIn UGC Posts API | Demo ack |
 | `LINKEDIN_AUTHOR_URN` | LinkedIn author URN | Demo ack |
@@ -2614,50 +2616,27 @@ tetiklenir → yeni post statik HTML'e bake edilir.
 
 HMAC-signed httpOnly cookie tabanlı oturum:
 
-```javascript
-// Cookie oluşturma
-export function createSession(login, env) {
-  const payload = JSON.stringify({ login, ts: Date.now() });
-  const signature = hmacSign(payload, env.SESSION_SECRET || FALLBACK);
-  return `${payload}.${signature}`;
-}
-
-// Cookie doğrulama
-export function readSession(cookieHeader, env) {
-  const token = parseCookies(cookieHeader)[COOKIE_NAME];
-  if (!token) return null;
-  const [payload, sig] = token.split('.');
-  if (hmacSign(payload, secret) !== sig) return null;  // Geçersiz imza
-  return JSON.parse(payload);
-}
-```
-
 **Özellikler:**
 - `httpOnly` — JavaScript erişemez
 - HMAC imza — cookie tampering tespiti
 - JWT bağımlılığı **yok** — saf crypto
-- `SESSION_SECRET` yoksa fallback secret kullanılır (demo mode)
+- Yedek anahtar **yok** — `SESSION_SECRET` tanımsız veya 32 karakterden kısaysa kimse giriş yapamaz
 
 ### Admin Auth
 
 **Dosya:** `api/_lib/auth/admin.auth.js`
 
-Basit e-posta/şifre tabanlı giriş:
+Tek yöneticili e-posta/şifre girişi. Bilgiler yalnızca ortam değişkenlerinden
+okunur, repoda tutulmaz:
 
-```javascript
-const ADMIN_EMAIL = 'admin@ecozyon.com';
-const ADMIN_PASS = 'ecozyon2026';
+| Değişken | Kural |
+|----------|-------|
+| `ADMIN_EMAIL` | Zorunlu |
+| `ADMIN_PASSWORD` | En az 12 karakter |
+| `SESSION_SECRET` | En az 32 karakter, rastgele |
 
-export function handleLogin(body, env, origin) {
-  if (body.email === ADMIN_EMAIL && body.password === ADMIN_PASS) {
-    const session = createSession('Ecozyon Admin', env);
-    return json(200, { ok: true }, {
-      'Set-Cookie': serializeCookie(COOKIE_NAME, session, { maxAge: MAX_AGE })
-    });
-  }
-  return json(401, { ok: false, error: 'invalid_credentials' });
-}
-```
+Biri eksik veya zayıfsa giriş kapalıdır (503). IP başına 15 dakikada 5 deneme
+sınırı vardır (429).
 
 ## Admin Paneli
 
@@ -2676,7 +2655,7 @@ Admin paneli özellikleri:
 - ROUTES'ta yok → prerender edilmez → SEO'da görünmez
 - `robots.txt`'de `Disallow: /admin`
 - httpOnly cookie session
-- Her admin endpoint `readSession` ile korunur
+- Her admin endpoint `requireAdmin` ile korunur
 
 ## Sosyal Medya Paylaşımı
 
@@ -3531,7 +3510,9 @@ Tümü opsiyoneldir — yoksa demo modunda çalışır:
 | `RESEND_API_KEY` | E-posta gönderimi | Log + demo ack |
 | `CONTACT_TO` | E-posta alıcısı | Demo ack |
 | `CONTACT_FROM` | E-posta göndericisi | Varsayılan Resend adresi |
-| `SESSION_SECRET` | HMAC oturum imzası | Fallback secret |
+| `SESSION_SECRET` | HMAC oturum imzası (≥32 karakter) | Admin girişi kapalı |
+| `ADMIN_EMAIL` | Admin e-postası | Admin girişi kapalı |
+| `ADMIN_PASSWORD` | Admin şifresi (≥12 karakter) | Admin girişi kapalı |
 | `VITALS_WEBHOOK_URL` | Web Vitals forwarding | Demo ack |
 | `DEPLOY_HOOK_URL` | Post publish → rebuild | Rebuild tetiklenmez |
 | `LINKEDIN_ACCESS_TOKEN` | LinkedIn paylaşımı | Demo ack |

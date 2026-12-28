@@ -55,9 +55,9 @@ describe('navigation grouping', () => {
     expect(NAV_ITEMS.every((r) => r.place !== 'none')).toBe(true);
   });
 
-  it('the CTA target (pricing) exists and is nav-placed', () => {
-    const pricing = routeByKey('pricing');
-    expect(pricing.path).toBe('/pricing');
-    expect(pricing.place).toBe('nav');
+  it('the CTA target (contact) exists and is nav-placed', () => {
+    const contact = routeByKey('contact');
+    expect(contact.path).toBe('/contact');
+    expect(contact.place).toBe('nav');
   });
 });
