@@ -26,7 +26,7 @@ export default {
     "onMap": "Haritada gör",
     "howTitle": "Sıralama nasıl çalışır",
     "how": [
-      { "t": "Ölçülen veri", "d": "Sıralama beyana değil; giyilebilir ve entegrasyon verisinden türetilen gerçek tasarrufa dayanır." },
+      { "t": "Ölçülen veri", "d": "Sıralama beyana değil, giyilebilir ve entegrasyon verisinden hesaplanan tasarrufa dayanacak. Buradaki veriler örnektir." },
       { "t": "Adil ligler", "d": "Şehirler benzer baseline ve büyüklüğe göre gruplanır; küçük bir şehir de zirveye oynayabilir." },
       { "t": "Günlük güncelleme", "d": "Değerler her gün yenilenir; kişi başı verim metriği büyüklük avantajını dengeler." }
     ]
@@ -56,7 +56,7 @@ export default {
     "onMap": "See on map",
     "howTitle": "How the ranking works",
     "how": [
-      { "t": "Measured data", "d": "Rankings come from real savings derived from wearable and integration data — not self-reported claims." },
+      { "t": "Measured data", "d": "Rankings will come from savings calculated from wearable and integration data, not self-reported claims. The data here is a sample." },
       { "t": "Fair leagues", "d": "Cities are grouped by similar baseline and size, so a small city can still compete for the top." },
       { "t": "Daily updates", "d": "Figures refresh every day; the per-user efficiency metric offsets the advantage of size." }
     ]

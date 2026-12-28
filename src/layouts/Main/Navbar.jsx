@@ -41,7 +41,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="fixed top-3 inset-x-0 z-50 flex justify-center px-3 pointer-events-none">
+      <header className="fixed top-10 inset-x-0 z-50 flex justify-center px-3 pointer-events-none">
         <div
           className={`pointer-events-auto flex items-center gap-2 rounded-full pl-3 sm:pl-4 pr-2 py-2 transition-all duration-300 border ${
             scrolled

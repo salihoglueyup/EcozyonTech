@@ -268,10 +268,6 @@ export function BentoStats({ t, lang }) {
       <SpotlightCard className="h-full rounded-3xl bg-white/60 dark:bg-[#0b1220]/60 backdrop-blur-3xl border border-white/50 dark:border-white/10 p-8 flex flex-col justify-between" color="rgba(16,185,129,0.1)">
         <div className="flex items-center justify-between mb-8">
           <div className="text-[12px] font-bold text-slate-400 uppercase tracking-widest">{t.contact.presence.title}</div>
-          <span className="relative flex h-3 w-3">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
-          </span>
         </div>
         
         <div className="grid grid-cols-2 gap-6">

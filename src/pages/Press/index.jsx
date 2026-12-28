@@ -110,7 +110,7 @@ export default function PressPage() {
             <Reveal delay={100} className="flex-1">
               <div className="rounded-3xl eco-card p-6 h-full flex flex-col justify-center text-center ring-1 ring-emerald-500/10 bg-gradient-to-b from-transparent to-emerald-500/5">
                 <div className="text-[11px] uppercase tracking-[.2em] font-semibold text-slate-400 mb-2">
-                  {lang === 'tr' ? 'Aktif Şehir' : 'Active Cities'}
+                  {lang === 'tr' ? 'Örnek şehir' : 'Sample cities'}
                 </div>
                 <div className="font-display text-[48px] tracking-tight text-emerald-600 dark:text-emerald-400 leading-none mb-4">
                   <AnimatedNumber value={59} play={playStats} />

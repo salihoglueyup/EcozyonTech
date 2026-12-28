@@ -70,9 +70,7 @@ export default function CareersPage() {
   );
   useDocumentMeta(
     meta.title[lang],
-    tr
-      ? 'Ecozyon Tech ekibine katıl — mühendis arıyoruz.'
-      : 'Join the Ecozyon Tech team — we are hiring engineers.',
+    meta.description[lang],
   );
 
   const perks = tr

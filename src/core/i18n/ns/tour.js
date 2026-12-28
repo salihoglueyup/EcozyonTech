@@ -22,7 +22,7 @@ export default {
       },
       {
         "title": "Veriyi keşfet",
-        "body": "3D etki haritası ve liderlik tablosuyla ağın gerçek verisini incele."
+        "body": "3D etki haritası ve liderlik tablosuyla örnek ağ verisini incele."
       }
     ]
   },
@@ -47,7 +47,7 @@ export default {
       },
       {
         "title": "Explore the data",
-        "body": "Dive into the network's real data with the 3D impact map and the leaderboard."
+        "body": "Explore the sample network data with the 3D impact map and the leaderboard."
       }
     ]
   }
