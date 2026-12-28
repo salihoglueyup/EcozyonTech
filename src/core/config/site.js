@@ -280,7 +280,7 @@ export const routesInGroup = (groupId, places) =>
 export const NAV_GROUPS = [
   { id: 'product', label: { tr: 'Çözümler', en: 'Solutions' } },
   { id: 'resources', label: { tr: 'Kaynaklar', en: 'Resources' } },
-  { id: 'company', label: { tr: 'Şirket', en: 'Company' } },
+  { id: 'company', label: { tr: 'Ekip', en: 'Team' } },
 ];
 
 // Footer columns = the nav groups + a legal/utility column.
