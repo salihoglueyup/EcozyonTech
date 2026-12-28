@@ -27,7 +27,6 @@ export default {
     "submit": "Başvuruyu gönder",
     "sending": "Gönderiliyor…",
     "sent": "Başvurun alındı, teşekkürler!",
-    "sendError": "Gönderilemedi. Alanları kontrol edip tekrar dene.",
     "close": "Kapat"
   },
   "en": {
@@ -56,7 +55,6 @@ export default {
     "submit": "Send application",
     "sending": "Sending…",
     "sent": "Application received, thank you!",
-    "sendError": "Couldn't send. Check the fields and try again.",
     "close": "Close"
   }
 };

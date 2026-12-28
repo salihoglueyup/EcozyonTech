@@ -12,6 +12,7 @@ import { routeByKey, SITE } from '@/core/config/site';
 import { JOBS, jobTeams, filterByTeam, searchJobs, jobById } from '@/core/data/jobs';
 import { useAllJobs } from '@/core/hooks/useAllJobs';
 import { CultureGrid } from '@/features/culture-grid';
+import { formError } from '@/core/lib/formError';
 
 const meta = routeByKey('careers');
 const TEAMS = jobTeams(JOBS);
@@ -212,12 +213,25 @@ function ApplyModal({ job, lang, t, onClose, onShare }) {
   const [email, setEmail] = useState('');
   const [note, setNote] = useState('');
   const [hp, setHp] = useState('');
-  const [status, setStatus] = useState('idle'); // idle | sending | success | error | limited
-  const [retryAfterSec, setRetryAfterSec] = useState(0);
+  const [status, setStatus] = useState('idle'); // idle | sending | success | error
+  const [failure, setFailure] = useState(null); // { code, data } of the last failed try
+  const badEmail = Boolean(failure?.data.errors?.email); // the server rejected the address
+
+  const fail = (code, data = {}) => {
+    setFailure({ code, data });
+    setStatus('error');
+  };
+
+  const clearError = () => {
+    if (status !== 'error') return;
+    setFailure(null);
+    setStatus('idle');
+  };
 
   const onSubmit = async (e) => {
     e.preventDefault();
     if (status === 'sending') return;
+    setFailure(null);
     setStatus('sending');
     try {
       const res = await fetch('/api/apply', {
@@ -228,18 +242,13 @@ function ApplyModal({ job, lang, t, onClose, onShare }) {
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         setStatus('success');
-      } else if (res.status === 429) {
-        setRetryAfterSec(Math.ceil((data.retryAfterMs || 60_000) / 1000));
-        setStatus('limited');
       } else {
-        setStatus('error');
+        fail(res.status, data);
       }
     } catch {
-      setStatus('error');
+      fail(0);
     }
   };
-
-  const invalid = status === 'error' || status === 'limited';
 
   return (
     <Modal
@@ -323,7 +332,7 @@ function ApplyModal({ job, lang, t, onClose, onShare }) {
                 <label htmlFor="apply-name" className="block text-[12px] font-medium text-slate-700 dark:text-slate-300 mb-1">{c.nameLabel}</label>
                 <input
                   id="apply-name" type="text" required value={name}
-                  onChange={(e) => { setName(e.target.value); if (invalid) setStatus('idle'); }}
+                  onChange={(e) => { setName(e.target.value); clearError(); }}
                   placeholder={c.nameP}
                   className="w-full rounded-xl bg-white dark:bg-white/[.04] border border-slate-900/[.12] dark:border-white/[.1] px-3.5 py-2.5 text-[13.5px] text-slate-800 dark:text-slate-200 outline-none focus:border-cyan-500/50 placeholder:text-slate-400"
                 />
@@ -332,17 +341,17 @@ function ApplyModal({ job, lang, t, onClose, onShare }) {
                 <label htmlFor="apply-email" className="block text-[12px] font-medium text-slate-700 dark:text-slate-300 mb-1">{c.emailLabel}</label>
                 <input
                   id="apply-email" type="email" required value={email}
-                  onChange={(e) => { setEmail(e.target.value); if (invalid) setStatus('idle'); }}
+                  onChange={(e) => { setEmail(e.target.value); clearError(); }}
                   placeholder={c.emailP}
-                  aria-invalid={invalid}
-                  aria-describedby={status === 'limited' ? 'apply-msg' : undefined}
-                  className={`w-full rounded-xl bg-white dark:bg-white/[.04] border px-3.5 py-2.5 text-[13.5px] text-slate-800 dark:text-slate-200 outline-none placeholder:text-slate-400 ${invalid ? 'border-rose-500/50' : 'border-slate-900/[.12] dark:border-white/[.1] focus:border-cyan-500/50'}`}
+                  aria-invalid={badEmail}
+                  aria-describedby={badEmail ? 'apply-msg' : undefined}
+                  className={`w-full rounded-xl bg-white dark:bg-white/[.04] border px-3.5 py-2.5 text-[13.5px] text-slate-800 dark:text-slate-200 outline-none placeholder:text-slate-400 ${badEmail ? 'border-rose-500/50' : 'border-slate-900/[.12] dark:border-white/[.1] focus:border-cyan-500/50'}`}
                 />
               </div>
               <div>
                 <label htmlFor="apply-note" className="block text-[12px] font-medium text-slate-700 dark:text-slate-300 mb-1">{c.noteLabel}</label>
                 <textarea
-                  id="apply-note" rows={3} value={note}
+                  id="apply-note" rows={3} maxLength={2000} value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder={c.noteP}
                   className="w-full resize-none rounded-xl bg-white dark:bg-white/[.04] border border-slate-900/[.12] dark:border-white/[.1] px-3.5 py-2.5 text-[13.5px] text-slate-800 dark:text-slate-200 outline-none focus:border-cyan-500/50 placeholder:text-slate-400"
@@ -359,13 +368,8 @@ function ApplyModal({ job, lang, t, onClose, onShare }) {
                 {status === 'sending' ? c.sending : c.submit}
               </button>
 
-              {status === 'error' && (
-                <p role="alert" className="text-[12.5px] text-rose-600">{c.sendError}</p>
-              )}
-              {status === 'limited' && (
-                <p id="apply-msg" role="status" aria-live="polite" className="text-[12.5px] text-rose-600">
-                  {t.contact.rateLimited.replace('{s}', retryAfterSec)}
-                </p>
+              {failure && (
+                <p id="apply-msg" role="alert" className="text-[12.5px] text-rose-700 dark:text-rose-300">{formError(t, failure.code, failure.data)}</p>
               )}
             </form>
           </>

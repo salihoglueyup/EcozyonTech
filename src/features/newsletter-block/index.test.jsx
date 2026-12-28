@@ -26,9 +26,20 @@ describe('NewsletterBlock', () => {
   it('says so when the server fails instead of confirming, and keeps the address', async () => {
     mockFetch(async () => ({ ok: false, status: 500, json: async () => ({}) }));
     submit();
-    expect(await screen.findByRole('alert')).toHaveTextContent(/could not save/i);
+    expect(await screen.findByRole('alert')).toHaveTextContent('hello@ecozyon.tech');
     expect(screen.queryByText(/Subscribed/)).not.toBeInTheDocument();
     expect(screen.getByLabelText('Email')).toHaveValue('a@b.com');
+  });
+
+  it('points at the address when the server rejects it, until it is edited', async () => {
+    mockFetch(async () => ({ ok: false, status: 422, json: async () => ({ errors: { email: 'invalid' } }) }));
+    submit();
+    expect(await screen.findByRole('alert')).toHaveTextContent(/does not look valid/i);
+    const input = screen.getByLabelText('Email');
+    expect(input).toHaveAttribute('aria-invalid', 'true');
+    fireEvent.change(input, { target: { value: 'new@b.com' } });
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    expect(input).toHaveAttribute('aria-invalid', 'false');
   });
 
   it('shows how long to wait on a 429', async () => {

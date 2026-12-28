@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useId, useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SpotlightCard } from '@/shared/ui/SpotlightCard';
 import { TiltCard } from '@/shared/ui/TiltCard';
@@ -6,6 +6,7 @@ import { ArrowRight } from '@/shared/ui/primitives';
 import { SuccessCheck } from '@/shared/ui/SuccessCheck';
 import { AnimatedNumber } from '@/shared/ui/AnimatedNumber';
 import { STATS } from '@/pages/Contact';
+import { formError } from '@/core/lib/formError';
 
 export function BentoForm({ t, lang }) {
   const [status, setStatus] = useState('idle');
@@ -13,7 +14,14 @@ export function BentoForm({ t, lang }) {
   const [topic, setTopic] = useState('sales');
   const [shake, setShake] = useState(false);
   const [honeypot, setHoneypot] = useState('');
-  const [error, setError] = useState('');
+  const [failure, setFailure] = useState(null); // { code, data } of the last failed try
+  const badEmail = Boolean(failure?.data?.errors?.email); // the server rejected the address
+  const msgId = useId();
+
+  const edit = (field) => (e) => {
+    setFormData((d) => ({ ...d, [field]: e.target.value }));
+    setFailure(null);
+  };
   const [searchParams] = useSearchParams();
 
   const isTr = lang === 'tr';
@@ -55,7 +63,7 @@ export function BentoForm({ t, lang }) {
     }
     if (status === 'loading') return;
     setStatus('loading');
-    setError('');
+    setFailure(null);
 
     const purpose = { sales: isTr ? 'Satış' : 'Sales', support: isTr ? 'Destek' : 'Support', press: isTr ? 'Basın' : 'Press' }[topic];
     try {
@@ -64,23 +72,21 @@ export function BentoForm({ t, lang }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...formData, purpose, company_website: honeypot }),
       });
-      if (res.status === 429) {
-        const { retryAfterMs = 60000 } = await res.json().catch(() => ({}));
-        setError(t.contact.rateLimited.replace('{s}', Math.ceil(retryAfterMs / 1000)));
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        setFailure({ code: res.status, data });
         setStatus('idle');
         return;
       }
-      if (!res.ok) throw new Error('send_failed');
     } catch {
-      setError(t.contact.sendError);
+      setFailure({ code: 0 });
       setStatus('idle');
       return;
     }
     setStatus('success');
-    setTimeout(() => {
-      setStatus('idle');
-      setFormData({ name: '', company: '', email: '', message: '' });
-    }, 5000);
+    // Empty the fields now: doing it later would wipe whatever is typed meanwhile.
+    setFormData({ name: '', company: '', email: '', message: '' });
+    setTimeout(() => setStatus('idle'), 5000);
   };
 
   return (
@@ -113,7 +119,7 @@ export function BentoForm({ t, lang }) {
               aria-label={isTr ? 'Şirket' : 'Company'}
               placeholder={isTr ? 'Şirket' : 'Company'}
               value={formData.company}
-              onChange={(e) => setFormData(d => ({...d, company: e.target.value}))}
+              onChange={edit('company')}
               className="col-span-2 w-full bg-white/50 dark:bg-slate-900/50 backdrop-blur-md border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-[14px] text-slate-900 dark:text-white focus:border-emerald-500 outline-none transition-colors"
             />
             <input
@@ -121,7 +127,7 @@ export function BentoForm({ t, lang }) {
               aria-label={isTr ? 'İsim' : 'Name'}
               placeholder={isTr ? 'İsim' : 'Name'}
               value={formData.name}
-              onChange={(e) => setFormData(d => ({...d, name: e.target.value}))}
+              onChange={edit('name')}
               className="w-full bg-white/50 dark:bg-slate-900/50 backdrop-blur-md border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-[14px] text-slate-900 dark:text-white focus:border-emerald-500 outline-none transition-colors"
             />
             <input
@@ -129,7 +135,9 @@ export function BentoForm({ t, lang }) {
               aria-label={isTr ? 'E-posta' : 'Email'}
               placeholder={isTr ? 'E-posta' : 'Email'}
               value={formData.email}
-              onChange={(e) => setFormData(d => ({...d, email: e.target.value}))}
+              onChange={edit('email')}
+              aria-invalid={badEmail}
+              aria-describedby={badEmail ? msgId : undefined}
               className="w-full bg-white/50 dark:bg-slate-900/50 backdrop-blur-md border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-[14px] text-slate-900 dark:text-white focus:border-emerald-500 outline-none transition-colors"
             />
           </div>
@@ -140,7 +148,7 @@ export function BentoForm({ t, lang }) {
               aria-label={isTr ? 'Mesaj' : 'Message'}
               placeholder={isTr ? 'Nasıl yardımcı olabiliriz?' : 'How can we help?'}
               value={formData.message}
-              onChange={(e) => setFormData(d => ({...d, message: e.target.value}))}
+              onChange={edit('message')}
               className="w-full flex-1 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-[14px] text-slate-900 dark:text-white focus:border-emerald-500 outline-none transition-colors resize-none mb-1"
             />
             <div className="absolute bottom-4 left-4 right-4 flex justify-between items-center pointer-events-none">
@@ -167,8 +175,8 @@ export function BentoForm({ t, lang }) {
             {status === 'success' && <SuccessCheck className="h-4 w-4" />}
             {status === 'idle' && <ArrowRight className="h-4 w-4" />}
           </button>
-          <p role="status" aria-live="polite" className={`text-[12.5px] ${error ? 'text-rose-600' : 'text-emerald-600'}`}>
-            {error || (status === 'success' ? (isTr ? 'Teşekkürler! Mesajını aldık.' : 'Thanks! We got your message.') : '')}
+          <p id={msgId} role="status" aria-live="polite" className={`text-[12.5px] ${failure ? 'text-rose-700 dark:text-rose-300' : 'text-emerald-700 dark:text-emerald-300'}`}>
+            {failure ? formError(t, failure.code, failure.data) : (status === 'success' ? (isTr ? 'Teşekkürler! Mesajını aldık.' : 'Thanks! We got your message.') : '')}
           </p>
         </form>
       </SpotlightCard>

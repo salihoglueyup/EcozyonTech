@@ -56,6 +56,7 @@ describe('Careers apply modal', () => {
   it('shows an error message when the API rejects', async () => {
     vi.spyOn(globalThis, 'fetch').mockResolvedValue({
       ok: false,
+      status: 422,
       json: async () => ({ ok: false, errors: { email: 'invalid' } }),
     });
     const user = userEvent.setup();
@@ -66,6 +67,26 @@ describe('Careers apply modal', () => {
     await user.type(screen.getByPlaceholderText(c.emailP), 'ada@x.co');
     await user.click(screen.getByRole('button', { name: new RegExp(c.submit, 'i') }));
 
-    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(/gönderilemedi/i));
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(t.contact.emailError));
+    expect(screen.getByPlaceholderText(c.emailP)).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('does not claim the application arrived when nothing was saved', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      ok: false,
+      status: 503,
+      json: async () => ({ ok: false, error: 'not_saved' }),
+    });
+    const user = userEvent.setup();
+    setup();
+
+    await user.click(screen.getAllByRole('button', { name: c.apply })[0]);
+    await user.type(screen.getByPlaceholderText(c.nameP), 'Ada');
+    await user.type(screen.getByPlaceholderText(c.emailP), 'ada@x.co');
+    await user.click(screen.getByRole('button', { name: new RegExp(c.submit, 'i') }));
+
+    await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(t.contact.sendError));
+    expect(screen.queryByText(c.sent)).not.toBeInTheDocument();
+    expect(screen.getByPlaceholderText(c.nameP)).toHaveValue('Ada');
   });
 });
