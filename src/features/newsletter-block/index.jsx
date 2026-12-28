@@ -8,10 +8,9 @@ import { useApp } from '@/app/providers/AppProvider';
 export function NewsletterBlock() {
   const { lang } = useApp();
   const tr = lang === 'tr';
-  const { email, setEmail, hp, setHp, status, retryAfterSec, onSubmit, reset } = useNewsletter();
+  const { email, setEmail, hp, setHp, status, error, invalid, onSubmit, reset } = useNewsletter(ECO_I18N[lang]);
   const fieldId = useId();
   const msgId = useId();
-  const failed = status === 'error' || status === 'limited';
 
   return (
     <Reveal>
@@ -71,8 +70,8 @@ export function NewsletterBlock() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={tr ? 'E-posta adresin' : 'Your email address'}
-                      aria-invalid={failed}
-                      aria-describedby={failed ? msgId : undefined}
+                      aria-invalid={invalid}
+                      aria-describedby={status === 'error' ? msgId : undefined}
                       className="w-full px-4 py-3 rounded-xl bg-slate-900/50 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent transition-all"
                     />
                   </div>
@@ -98,13 +97,9 @@ export function NewsletterBlock() {
                     onChange={(e) => setHp(e.target.value)}
                     className="hidden"
                   />
-                  {failed && (
+                  {status === 'error' && (
                     <p id={msgId} role="alert" className="text-center text-[13px] text-rose-300">
-                      {status === 'limited'
-                        ? ECO_I18N[lang].contact.rateLimited.replace('{s}', retryAfterSec)
-                        : tr
-                          ? 'Kaydedemedik. Biraz sonra tekrar dene.'
-                          : 'We could not save it. Please try again shortly.'}
+                      {error}
                     </p>
                   )}
                   <p className="text-center text-[12px] text-slate-300 mt-1">

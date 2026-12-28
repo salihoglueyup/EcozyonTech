@@ -19,24 +19,24 @@ describe('NewsletterForm', () => {
     expect(await screen.findByText(/Subscribed/i)).toBeInTheDocument();
   });
 
-  it('marks the field invalid on a server error', async () => {
+  it('says it was not saved on a server error, without blaming the address', async () => {
     mockFetch(async () => ({ ok: false, status: 500, json: async () => ({}) }));
     render(<NewsletterForm lang="en" placeholder="Email" />);
     submit();
-    await waitFor(() => expect(screen.getByLabelText('Email')).toHaveAttribute('aria-invalid', 'true'));
+    expect(await screen.findByRole('alert')).toHaveTextContent('hello@ecozyon.tech');
+    expect(screen.getByLabelText('Email')).toHaveAttribute('aria-invalid', 'false');
   });
 
   it('surfaces a rate-limit message on a 429', async () => {
     mockFetch(async () => ({ ok: false, status: 429, json: async () => ({ retryAfterMs: 30000 }) }));
     render(<NewsletterForm lang="en" placeholder="Email" />);
     submit();
-    // The limited branch wires the input to a live rate-limit message.
     await waitFor(() => expect(screen.getByLabelText('Email')).toHaveAttribute('aria-describedby'));
-    expect(screen.getByRole('status')).toBeInTheDocument();
+    expect(screen.getByRole('alert')).toHaveTextContent('30');
   });
 
   it('recovers to idle when the user edits after an error', async () => {
-    mockFetch(async () => ({ ok: false, status: 500, json: async () => ({}) }));
+    mockFetch(async () => ({ ok: false, status: 422, json: async () => ({ errors: { email: 'invalid' } }) }));
     render(<NewsletterForm lang="en" placeholder="Email" />);
     submit();
     const input = screen.getByLabelText('Email');

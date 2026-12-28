@@ -32,17 +32,13 @@ export async function addSubscriber(email, env = process.env) {
   
   await ensureSchema(env);
 
-  try {
-    const rows = await sql`
-      INSERT INTO newsletter_subscribers (email)
-      VALUES (${email})
-      ON CONFLICT (email) DO NOTHING
-      RETURNING id`;
-    return rows[0];
-  } catch (err) {
-    console.error('Newsletter insert error:', err);
-    return null;
-  }
+  const rows = await sql`
+    INSERT INTO newsletter_subscribers (email)
+    VALUES (${email})
+    ON CONFLICT (email) DO NOTHING
+    RETURNING id`;
+  // No row back means the address was already on the list, which is still saved.
+  return rows[0] ?? { existing: true };
 }
 
 export async function listAll(env = process.env) {

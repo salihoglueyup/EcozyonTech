@@ -38,7 +38,7 @@ graph TD
 
     C --> G["Admin 'unconfigured' gösterir"]
     C --> H["Blog static POSTS'tan okunur"]
-    C --> I["Form demo-ack döner"]
+    C --> I["Form: e-posta ayarlıysa e-postayla gider, değilse 503"]
 ```
 
 ## DB-Optional Mimari
