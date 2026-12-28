@@ -62,7 +62,7 @@ export default {
       "press": { "t": "Basın & medya", "d": "Basın bültenleri ve marka kaynakları." }
     },
     "presence": {
-      "title": "Katılacağın ağ",
+      "title": "Örnek ağ verisi",
       "cities": "şehir",
       "countries": "ülke",
       "members": "aktif üye",
@@ -172,7 +172,7 @@ export default {
       "press": { "t": "Press & media", "d": "Press releases and brand resources." }
     },
     "presence": {
-      "title": "The network you'd join",
+      "title": "Sample network data",
       "cities": "cities",
       "countries": "countries",
       "members": "active members",

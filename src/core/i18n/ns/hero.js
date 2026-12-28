@@ -17,14 +17,11 @@ export default {
       "Saat 14:00'te güneş enerjisi pikinde cihazlarını şarj et."
     ],
     "scroll": "Aşağı kaydır",
-    "partnersTag": "Pilot ortakları & destek",
+    "partnersTag": "Destek ve programlar",
     "partners": [
       "UNESCO",
       "Nestlé",
-      "NASA",
-      "IBM",
-      "FLO Group",
-      "Kodluyoruz"
+      "NASA"
     ],
     "videoTitle": "60 saniyede Ecozyon",
     "videoSub": "Cihaz, AI ve toplulukla nasıl çalışır?",
@@ -58,14 +55,11 @@ export default {
       "Charge your devices at 2 PM during the solar peak."
     ],
     "scroll": "Scroll",
-    "partnersTag": "Pilot partners & backers",
+    "partnersTag": "Support & programmes",
     "partners": [
       "UNESCO",
       "Nestlé",
-      "NASA",
-      "IBM",
-      "FLO Group",
-      "Kodluyoruz"
+      "NASA"
     ],
     "videoTitle": "Ecozyon in 60 seconds",
     "videoSub": "How device, AI and community work together.",

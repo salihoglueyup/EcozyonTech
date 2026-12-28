@@ -57,8 +57,8 @@ export const ROUTES = [
     nav: { tr: 'Etki Haritası', en: 'Impact Map' },
     title: { tr: 'Etki Haritası — Ecozyon Tech', en: 'Impact Map — Ecozyon Tech' },
     description: {
-      tr: 'Şehir şehir gerçek etki: kullanıcılar, önlenen CO₂ ve yenilenebilir kullanımı interaktif 3B dünya üzerinde.',
-      en: 'Real impact city by city: users, CO₂ avoided and renewable use on an interactive 3D globe.',
+      tr: 'Şehir şehir örnek veri: kullanıcılar, önlenen CO₂ ve yenilenebilir kullanımı interaktif 3B dünya üzerinde.',
+      en: 'Sample data city by city: users, CO₂ avoided and renewable use on an interactive 3D globe.',
     },
   },
   {
@@ -105,8 +105,8 @@ export const ROUTES = [
     nav: { tr: 'Vaka Çalışmaları', en: 'Case Studies' },
     title: { tr: 'Vaka Çalışmaları — Ecozyon Tech', en: 'Case Studies — Ecozyon Tech' },
     description: {
-      tr: 'Gerçek kurumların ölçülen sonuçları: önlenen emisyon, tasarruf ve davranış değişimi vaka çalışmalarıyla.',
-      en: 'Measured results from real organizations: emissions avoided, savings and behavior change, case by case.',
+      tr: 'Örnek vaka çalışmaları: önlenen emisyon, tasarruf ve davranış değişimi nasıl anlatılır.',
+      en: 'Sample case studies: how avoided emissions, savings and behavior change would be presented.',
     },
   },
   {
@@ -178,8 +178,8 @@ export const ROUTES = [
     nav: { tr: 'Kariyer', en: 'Careers' },
     title: { tr: 'Kariyer — Ecozyon Tech', en: 'Careers — Ecozyon Tech' },
     description: {
-      tr: 'Sürdürülebilir bir geleceği inşa eden ekibe katılın. Açık pozisyonları görün ve başvurun.',
-      en: 'Join the team building a sustainable future. See open roles and apply.',
+      tr: 'Kariyer sayfası örneği: ilanlar tanıtım için yazıldı, açık pozisyon değildir.',
+      en: 'A sample careers page: the job ads were written for the demo and are not open positions.',
     },
   },
   {
