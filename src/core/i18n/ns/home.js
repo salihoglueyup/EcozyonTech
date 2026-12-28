@@ -15,7 +15,7 @@ export default {
     "why": [
       {
         "title": "Bulut ve Edge AI",
-        "desc": "Verileriniz güvenli bulut altyapısı ve yerel modellerle işlenir; tam gizlilik sağlanır."
+        "desc": "Hedef, verilerin bulutta ve mümkün oldukça cihaz üstündeki modellerle işlenmesi."
       },
       {
         "title": "Oyunlaştırılmış alışkanlık",
@@ -45,7 +45,7 @@ export default {
     "why": [
       {
         "title": "Cloud & Edge AI",
-        "desc": "Your data is processed via secure cloud infrastructure and local models, ensuring full privacy."
+        "desc": "The aim is to process data in the cloud and, where possible, with models on the device."
       },
       {
         "title": "Gamified habit",

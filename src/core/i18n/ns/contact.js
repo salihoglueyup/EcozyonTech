@@ -85,7 +85,7 @@ export default {
         { "q": "Ücretsiz pilot var mı?", "a": "Evet — kurumlar için 30 günlük ücretsiz pilot sunuyoruz, kredi kartı gerekmez." },
         { "q": "Onboarding ne kadar sürer?", "a": "Tipik kurulum bir haftadır; cihaz dağıtımı ve panel kurulumu dahil." },
         { "q": "Hangi saatlerde destek alıyorum?", "a": "Avrupa, ABD ve MENA çalışma saatlerinde; ortalama yanıt 8 saat." },
-        { "q": "Verilerim nasıl işleniyor?", "a": "Veriler şifreli saklanır ve KVKK/GDPR uyumludur. Ayrıntılar Yasal sayfasında." }
+        { "q": "Verilerim nasıl işleniyor?", "a": "Formlara yazdıkların sana dönüş yapmak, abone olduysan bülten göndermek için saklanır; satılmaz, reklam için kullanılmaz. Siteyle bağlantın HTTPS ile şifrelenir. Ayrıntılar Yasal sayfasında." }
       ],
       "legalCta": "Gizlilik & şartlar",
       "helpCta": "Tüm yardım merkezi"
@@ -195,7 +195,7 @@ export default {
         { "q": "Is there a free pilot?", "a": "Yes — we offer a 30-day free pilot for organizations, no credit card required." },
         { "q": "How long does onboarding take?", "a": "Typical setup is one week, including device rollout and dashboard configuration." },
         { "q": "Which hours do you support?", "a": "Across EU, US and MENA business hours; average response time is 8 hours." },
-        { "q": "How is my data handled?", "a": "Data is stored encrypted and is KVKK/GDPR compliant. Details are on the Legal page." }
+        { "q": "How is my data handled?", "a": "What you type into the forms is kept so the team can reply, or send you the newsletter if you subscribed; it is not sold or used for advertising. Your connection to the site is encrypted with HTTPS. Details are on the Legal page." }
       ],
       "legalCta": "Privacy & terms",
       "helpCta": "Full help center"

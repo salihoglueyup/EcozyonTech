@@ -55,8 +55,8 @@ export const HELP = [
     links: ['legal'],
     q: { tr: 'Verilerim güvende mi?', en: 'Is my data safe?' },
     a: {
-      tr: 'Evet. Tüm veriler uçtan uca şifrelenir, KVKK ve GDPR uyumludur. Ham verileri üçüncü taraflarla paylaşmıyoruz.',
-      en: 'Yes. All data is end-to-end encrypted and compliant with KVKK and GDPR. We never share raw data with third parties.',
+      tr: 'Formlara yazdıkların sana dönüş yapmak, abone olduysan bülten göndermek için saklanır; satılmaz, reklam için kullanılmaz. Siteyle bağlantın HTTPS ile şifrelenir. Ayrıntılar Yasal sayfasında.',
+      en: 'What you type into the forms is kept so the team can reply, or send you the newsletter if you subscribed; it is not sold or used for advertising. Your connection to the site is encrypted with HTTPS. Details are on the Legal page.',
     },
   },
   {
@@ -65,8 +65,8 @@ export const HELP = [
     links: ['legal'],
     q: { tr: 'Veriler cihazda mı işleniyor?', en: 'Is data processed on-device?' },
     a: {
-      tr: 'Öneri modelleri mümkün olduğunca cihaz üstünde çalışır; yalnızca toplulaştırılmış sinyaller paylaşılır. Bu, gizliliği bozmadan ölçüm yapmamızı sağlar.',
-      en: 'Recommendation models run on-device where possible; only aggregated signals are shared. That lets us measure without compromising privacy.',
+      tr: 'Tasarımdaki hedef, öneri modellerinin mümkün olduğunca cihaz üstünde çalışması. Bu sitenin bugün hangi bilgileri aldığı Yasal sayfasında yazıyor.',
+      en: 'The design aims to run recommendation models on the device where possible. The Legal page explains what this site collects today.',
     },
   },
   {
