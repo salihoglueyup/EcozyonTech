@@ -123,18 +123,19 @@ ekran okuyucu denenmedi. Bu yüzden "tüm hatalar" garantisi yoktur; Faz 16 yeni
   `POSTS` slug'ı DB'de taslaksa sitede hâlâ görünür mü? Testle, istenen davranışı belirle.
 
 ## Faz 6 — Admin paneli (`src/pages/Admin/index.jsx`, 837 satır)
-- [ ] **F6.1** 🟡 [K] Giriş ve işlemlerde `alert()`; mevcut `Toast` + form hata satırı kullanılır.
-- [ ] **F6.2** 🟡 [K] TR/EN panelde sabit metin karışık ("Reply sent successfully!", "Hatalı giriş") →
+- [x] **F6.1** 🟡 [K] Giriş ve işlemlerde `alert()`; mevcut `Toast` + form hata satırı kullanılır.
+- [x] **F6.2** 🟡 [K] TR/EN panelde sabit metin karışık ("Reply sent successfully!", "Hatalı giriş") →
   `core/i18n/ns/admin.js`.
-- [ ] **F6.3** 🟡 [K] Listeler hata/401'de sessizce **boş** görünüyor (`r.ok ? r.json() : {}`): "veri yok"
+- [x] **F6.3** 🟡 [K] Listeler hata/401'de sessizce **boş** görünüyor (`r.ok ? r.json() : {}`): "veri yok"
   ile "yüklenemedi / oturum bitti" ayrılmalı; 401'de giriş ekranı.
-- [ ] **F6.4** 🟡 [K] `markAsRead` yanıtı kontrol etmiyor; hata kullanıcıya görünmüyor.
-- [ ] **F6.5** 🟠 [K] Bülten gönderimi: tekrar basma/yeniden deneme koruması yok, konu/metin uzunluk
+- [x] **F6.4** 🟡 [K] `markAsRead` yanıtı kontrol etmiyor; hata kullanıcıya görünmüyor.
+- [x] **F6.5** 🟠 [K] Bülten gönderimi: tekrar basma/yeniden deneme koruması yok, konu/metin uzunluk
   sınırı yok, Resend hız sınırında yarım kalabilir. Gönderim kimliği + düğmeyi kilitle + 429'da bekle +
   başarısız adresleri raporla.
-- [ ] **F6.6** ⚪ [?] Form alanlarının etiketleri: 15 alan, ~8 `htmlFor/aria-label`. Admin sayfasında axe.
-- [ ] **F6.7** ⚪ 837 satırlık dosyayı sekme başına bileşene böl (davranış aynı; önce test).
+- [x] **F6.6** ⚪ [?] Form alanlarının etiketleri: 15 alan, ~8 `htmlFor/aria-label`. Admin sayfasında axe.
+- [x] **F6.7** ⚪ 837 satırlık dosyayı sekme başına bileşene böl (davranış aynı; önce test).
 - [ ] **F6.8** ⚪ Uzun listeler için sayfalama (API `limit/offset`).
+  Not: liste sayfa sayfa (20'şer) gösteriliyor; API `limit/offset` henüz yok, kutu bu yüzden açık.
 
 ## Faz 7 — Güvenlik sıkılaştırma
 - [ ] **F7.1** 🟡 [D] CodeQL yok → `.github/workflows/codeql.yml` (PR, main, haftalık).

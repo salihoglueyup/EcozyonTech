@@ -1,9 +1,6 @@
-import { useState, useEffect } from 'react';
-import { useApp } from '@/app/providers/AppProvider';
+import { useState } from 'react';
 import { useToast } from '@/shared/ui/Toast';
-
-const inputCls = 'w-full rounded-lg bg-white/70 dark:bg-white/[.05] ring-1 ring-slate-900/[.1] dark:ring-white/[.1] px-3 py-2 text-[13.5px] text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-cyan-500/50';
-const labelCls = 'block text-[12px] font-medium text-slate-500 dark:text-slate-400 mb-1';
+import { Field, inputCls, labelCls } from './ui';
 
 const blankJob = () => ({
   id: null,
@@ -23,6 +20,8 @@ export function JobEditor({ a, initial, onCancel, onSaved }) {
   const toast = useToast();
   const [form, setForm] = useState(initial || blankJob());
   const [saving, setSaving] = useState(false);
+  const j = a.jobEditor;
+  const e = a.editor;
 
   const set = (patch) => setForm(f => ({ ...f, ...patch }));
   
@@ -35,11 +34,16 @@ export function JobEditor({ a, initial, onCancel, onSaved }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form)
       });
-      if (!res.ok) throw new Error();
-      toast({ message: 'Başarıyla kaydedildi.', type: 'success' });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        const why = data.error === 'slug_taken' ? e.slugTaken : data.errors ? e.fixErrors : j.saveError;
+        toast({ message: why, type: 'error' });
+        return;
+      }
+      toast({ message: j.saved, type: 'success' });
       onSaved();
     } catch {
-      toast({ message: 'Kaydedilirken hata oluştu.', type: 'error' });
+      toast({ message: j.saveError, type: 'error' });
     } finally {
       setSaving(false);
     }
@@ -47,33 +51,31 @@ export function JobEditor({ a, initial, onCancel, onSaved }) {
 
   return (
     <div className="rounded-2xl eco-card p-6">
-      <h2 className="mb-5 font-display text-[18px] tracking-tight text-slate-900 dark:text-slate-100">İlan {form.id ? 'Düzenle' : 'Oluştur'}</h2>
+      <h2 className="mb-5 font-display text-[18px] tracking-tight text-slate-900 dark:text-slate-100">{form.id ? j.editTitle : j.createTitle}</h2>
       <div className="grid gap-4 sm:grid-cols-2">
-        <div>
-          <label className={labelCls}>Slug</label>
-          <input className={inputCls} value={form.slug} onChange={e => set({ slug: e.target.value })} />
-        </div>
-        <div>
-          <label className={labelCls}>Durum</label>
-          <select className={inputCls} value={form.status} onChange={e => set({ status: e.target.value })}>
-            <option value="draft">Taslak</option>
-            <option value="published">Yayında</option>
+        <Field id="j-slug" label={e.slug}>
+          <input id="j-slug" className={inputCls} value={form.slug} onChange={(ev) => set({ slug: ev.target.value })} />
+        </Field>
+        <Field id="j-status" label={e.status}>
+          <select id="j-status" className={inputCls} value={form.status} onChange={(ev) => set({ status: ev.target.value })}>
+            <option value="draft">{e.statusDraft}</option>
+            <option value="published">{e.statusPublished}</option>
           </select>
-        </div>
+        </Field>
       </div>
-      <BilingualField label="Başlık" value={form.title} onChange={v => set({ title: v })} />
-      <BilingualField label="Açıklama" value={form.desc} onChange={v => set({ desc: v })} textarea />
+      <BilingualField label={j.title} value={form.title} onChange={v => set({ title: v })} />
+      <BilingualField label={j.desc} value={form.desc} onChange={v => set({ desc: v })} textarea />
       <div className="grid gap-4 sm:grid-cols-2">
-        <BilingualField label="Takım" value={form.team} onChange={v => set({ team: v })} />
-        <BilingualField label="Tip" value={form.type} onChange={v => set({ type: v })} />
-        <BilingualField label="Konum" value={form.location} onChange={v => set({ location: v })} />
-        <BilingualField label="Seviye" value={form.level} onChange={v => set({ level: v })} />
+        <BilingualField label={j.team} value={form.team} onChange={v => set({ team: v })} />
+        <BilingualField label={j.type} value={form.type} onChange={v => set({ type: v })} />
+        <BilingualField label={j.location} value={form.location} onChange={v => set({ location: v })} />
+        <BilingualField label={j.level} value={form.level} onChange={v => set({ level: v })} />
       </div>
       
       <div className="mt-6 flex justify-end gap-3">
-        <button type="button" onClick={onCancel} className="rounded-full px-4 py-2 text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-900/[.05] dark:hover:bg-white/[.06]">İptal</button>
+        <button type="button" onClick={onCancel} className="rounded-full px-4 py-2 text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-900/[.05] dark:hover:bg-white/[.06]">{e.cancel}</button>
         <button type="button" onClick={save} disabled={saving} className="rounded-full bg-slate-900 dark:bg-white px-5 py-2 text-[13px] font-medium text-white dark:text-slate-900 hover:opacity-90 disabled:opacity-60 transition">
-          {saving ? 'Kaydediliyor...' : 'Kaydet'}
+          {saving ? e.saving : e.save}
         </button>
       </div>
     </div>
@@ -88,9 +90,9 @@ function BilingualField({ label, value, onChange, textarea }) {
         {['tr', 'en'].map(l => (
           <div key={l}>
             {textarea ? (
-              <textarea rows={2} className={inputCls} value={value[l]} onChange={e => onChange({...value, [l]: e.target.value})} placeholder={l.toUpperCase()} />
+              <textarea aria-label={`${label} (${l.toUpperCase()})`} rows={2} className={inputCls} value={value[l]} onChange={e => onChange({...value, [l]: e.target.value})} placeholder={l.toUpperCase()} />
             ) : (
-              <input className={inputCls} value={value[l]} onChange={e => onChange({...value, [l]: e.target.value})} placeholder={l.toUpperCase()} />
+              <input aria-label={`${label} (${l.toUpperCase()})`} className={inputCls} value={value[l]} onChange={e => onChange({...value, [l]: e.target.value})} placeholder={l.toUpperCase()} />
             )}
           </div>
         ))}

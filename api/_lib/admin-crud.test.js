@@ -313,7 +313,12 @@ describe('newsletter delivery and unsubscribe', () => {
   it('counts only the accepted batches', async () => {
     db.rows = subscribers(51);
     fetchMock.mockResolvedValueOnce({ ok: true }).mockRejectedValueOnce(new Error('network'));
-    expect((await broadcast(mailEnv)).body).toEqual({ ok: true, count: 50, failed: 1 });
+    expect((await broadcast(mailEnv)).body).toEqual({
+      ok: true,
+      count: 50,
+      failed: 1,
+      failedAddresses: ['s50@example.test'],
+    });
   });
 
   it('gives every recipient their own unsubscribe link', async () => {
