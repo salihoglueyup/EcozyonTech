@@ -1,0 +1,5 @@
+Contact: https://github.com/salihoglueyup/EcozyonTech/security/advisories/new
+Contact: mailto:hello@ecozyon.tech
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: tr, en
+Canonical: https://ecozyon-tech.vercel.app/.well-known/security.txt

@@ -138,15 +138,16 @@ ekran okuyucu denenmedi. Bu yüzden "tüm hatalar" garantisi yoktur; Faz 16 yeni
   Not: liste sayfa sayfa (20'şer) gösteriliyor; API `limit/offset` henüz yok, kutu bu yüzden açık.
 
 ## Faz 7 — Güvenlik sıkılaştırma
-- [ ] **F7.1** 🟡 [D] CodeQL yok → `.github/workflows/codeql.yml` (PR, main, haftalık).
-- [ ] **F7.2** 🟡 [K] Actions sürüm etiketine bağlı → commit SHA (sürüm yorumda).
-- [ ] **F7.3** 🟡 [D] `/.well-known/security.txt` yok (uygulama sayfası dönüyor) →
+- [x] **F7.1** 🟡 [D] CodeQL yok → `.github/workflows/codeql.yml` (PR, main, haftalık).
+- [x] **F7.2** 🟡 [K] Actions sürüm etiketine bağlı → commit SHA (sürüm yorumda).
+- [x] **F7.3** 🟡 [D] `/.well-known/security.txt` yok (uygulama sayfası dönüyor) →
   `public/.well-known/security.txt` (Contact: özel açık bildirimi adresi, Expires 1 yıl) + süre testi.
-- [ ] **F7.4** ⚪ CSP: `style-src 'self'; style-src-attr 'unsafe-inline'`; derlenen `index.html`'deki tek
+- [x] **F7.4** ⚪ CSP: `style-src 'self'; style-src-attr 'unsafe-inline'`; derlenen `index.html`'deki tek
   `<style>` bloğu CSS'e taşınır (152 `style={{}}` yüzünden tümden kaldırılamaz). İhlal çıkarsa geri al.
-- [ ] **F7.5** 🟡 Admin işlem günlüğü (giriş, silme, gönderim; kişisel veri yazmadan).
-- [ ] **F7.6** ⚪ [?] Gizli değer taraması geçmişte (secret scanning açık — uyarı listesi kontrol).
-- [ ] **F7.7** ⚪ Kişisel veri: gizlilik sayfası, saklama süresi, onay ve silme yollarıyla uyumlu mu; çerez
+- [x] **F7.5** 🟡 Admin işlem günlüğü (giriş, silme, gönderim; kişisel veri yazmadan).
+  Not: `[audit]` satırları sunucu günlüğüne yazılır; ne kadar saklanacağı Vercel planına bağlı.
+- [x] **F7.6** ⚪ [?] Gizli değer taraması geçmişte (secret scanning açık — uyarı listesi kontrol).
+- [x] **F7.7** ⚪ Kişisel veri: gizlilik sayfası, saklama süresi, onay ve silme yollarıyla uyumlu mu; çerez
   bandı gerçek durumu mu anlatıyor (telemetri çerezsiz, tercih `localStorage`).
 - [ ] **F7.8** 🟠 **Sen:** `main` branch protection · Dependabot alerts/security updates (kapalı, [D]) ·
   Private vulnerability reporting.

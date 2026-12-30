@@ -287,3 +287,8 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Without scripts nothing reveals the blocks that wait for scrolling. */
+@media (scripting: none) {
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}

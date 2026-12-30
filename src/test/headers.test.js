@@ -45,7 +45,7 @@ describe('vercel.json security headers', () => {
   it('loads images, styles and fonts from the site only', () => {
     const csp = h['Content-Security-Policy'];
     expect(csp).toContain("img-src 'self' data:;");
-    expect(csp).toContain("style-src 'self' 'unsafe-inline';");
+    expect(csp).toContain("style-src 'self'; style-src-attr 'unsafe-inline';");
     expect(csp).toContain("font-src 'self';");
     expect(csp).not.toMatch(/googleapis|gstatic|jsdelivr/);
   });
