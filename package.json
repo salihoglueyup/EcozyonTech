@@ -47,7 +47,7 @@
     "@expo-google-fonts/inter": "^0.4.3",
     "@expo-google-fonts/space-grotesk": "^0.4.1",
     "@fontsource-variable/inter": "^6.0.1",
-    "@fontsource-variable/space-grotesk": "^5.2.10",
+    "@fontsource-variable/space-grotesk": "^6.0.1",
     "@playwright/test": "^1.66.1",
     "@resvg/resvg-js": "^2.6.2",
     "@testing-library/jest-dom": "^6.9.1",
