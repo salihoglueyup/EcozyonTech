@@ -102,9 +102,9 @@ describe('inserts and status updates', () => {
     }
   });
 
-  it('returns null when the subscriber insert fails', async () => {
+  it('throws when the subscriber insert fails', async () => {
     db.error = new Error('boom');
-    expect(await newsletter.addSubscriber(person.email, env)).toBeNull();
+    await expect(newsletter.addSubscriber(person.email, env)).rejects.toThrow('boom');
   });
 });
 
