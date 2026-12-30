@@ -305,8 +305,8 @@ keeps them succeeding locally).
 - **Visitor data**: never log what a visitor typed. Newsletter sign-up is double
   opt-in once `DATABASE_URL`, `RESEND_API_KEY`, `CONTACT_FROM` and
   `SESSION_SECRET` are set. `DATA_RETENTION_DAYS` permanently deletes old
-  messages and applications. The CSP allows outside images only from
-  `cdn.jsdelivr.net`.
+  messages and applications. The CSP allows no outside images: put logos in
+  `public/logos/`.
 
 ## Roadmap (in progress)
 

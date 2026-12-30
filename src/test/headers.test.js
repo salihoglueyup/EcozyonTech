@@ -42,12 +42,22 @@ describe('vercel.json security headers', () => {
     expect(h['Permissions-Policy']).toContain('geolocation=()');
   });
 
-  it('loads images only from the site and the logo CDN, and no third-party styles', () => {
+  it('loads images, styles and fonts from the site only', () => {
     const csp = h['Content-Security-Policy'];
-    expect(csp).toContain("img-src 'self' data: https://cdn.jsdelivr.net;");
+    expect(csp).toContain("img-src 'self' data:;");
     expect(csp).toContain("style-src 'self' 'unsafe-inline';");
     expect(csp).toContain("font-src 'self';");
-    expect(csp).not.toMatch(/googleapis|gstatic/);
+    expect(csp).not.toMatch(/googleapis|gstatic|jsdelivr/);
+  });
+
+  it('ships every technology logo with the site', () => {
+    const source = readFileSync(join(root, 'src/features/home-extras/TechMarquee.jsx'), 'utf8');
+    const logos = [...source.matchAll(/src: '([^']+)'/g)].map((m) => m[1]);
+    expect(logos).toHaveLength(6);
+    for (const src of logos) {
+      expect(src).toMatch(/^\/logos\/[a-z]+\.svg$/);
+      expect(readFileSync(join(root, 'public', src), 'utf8')).toContain('<svg');
+    }
   });
 
   it('isolates the window from cross-origin openers', () => {
