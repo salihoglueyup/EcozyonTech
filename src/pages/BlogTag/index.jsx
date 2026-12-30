@@ -43,8 +43,8 @@ export default function BlogTagPage() {
             >
               <div className="flex items-center gap-3 text-[11px]">
                 <span className="inline-flex items-center rounded-full bg-emerald-50 dark:bg-emerald-500/[.12] text-emerald-700 dark:text-emerald-400 ring-1 ring-emerald-500/15 dark:ring-emerald-400/20 px-2 py-0.5 font-semibold">{p.tag[lang]}</span>
-                <time className="text-slate-500 font-mono">{p.date}</time>
-                <span className="text-slate-400 font-mono">· {readingTime(p, lang)} {t.blog.readMin}</span>
+                <time className="text-slate-500 dark:text-slate-400 font-mono">{p.date}</time>
+                <span className="text-slate-500 dark:text-slate-400 font-mono">· {readingTime(p, lang)} {t.blog.readMin}</span>
               </div>
               <h2 className="mt-2 font-display text-[19px] tracking-tight text-slate-900 dark:text-slate-100 leading-snug group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition">
                 {p.title[lang]}

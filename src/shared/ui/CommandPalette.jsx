@@ -168,7 +168,7 @@ export default function CommandPalette({ initialOpen = false }) {
         className="relative w-full max-w-lg overflow-hidden rounded-2xl border border-white/70 dark:border-slate-700/50 bg-white dark:bg-slate-900 shadow-[0_40px_120px_-30px_rgba(15,23,42,.55)] animate-enter-fast"
       >
         <div className="flex items-center gap-3 border-b border-slate-900/[.07] dark:border-white/[.08] px-4">
-          <svg className="h-4 w-4 text-slate-400 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <svg className="h-4 w-4 text-slate-500 dark:text-slate-400 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
             <circle cx="7" cy="7" r="4.5" /><path d="m11 11 3 3" strokeLinecap="round" />
           </svg>
           <input
@@ -187,7 +187,7 @@ export default function CommandPalette({ initialOpen = false }) {
 
         <ul id={listId} role="listbox" className="max-h-[52vh] overflow-y-auto py-1.5">
           {results.length === 0 && (
-            <li className="px-4 py-6 text-center text-[13px] text-slate-500">{t.cmd.noResults}</li>
+            <li className="px-4 py-6 text-center text-[13px] text-slate-500 dark:text-slate-400">{t.cmd.noResults}</li>
           )}
           {results.map((item, i) => (
             <li
@@ -201,7 +201,7 @@ export default function CommandPalette({ initialOpen = false }) {
                 i === active ? 'bg-slate-900 dark:bg-white/[.12] text-white' : 'text-slate-700 dark:text-slate-300'
               }`}
             >
-              <span className={`shrink-0 ${i === active ? 'text-white/70' : 'text-slate-400'}`} aria-hidden="true">
+              <span className={`shrink-0 ${i === active ? 'text-white/70' : 'text-slate-500 dark:text-slate-400'}`} aria-hidden="true">
                 {item.recent
                   ? '↺'
                   : item.type === 'search'
@@ -226,10 +226,10 @@ export default function CommandPalette({ initialOpen = false }) {
               </span>
               <span className="flex-1 truncate">{item.label}</span>
               {item.saved && (
-                <svg viewBox="0 0 16 16" className={`h-3 w-3 shrink-0 ${i === active ? 'text-white/70' : 'text-cyan-500'}`} fill="currentColor" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.6-4 2.6z" /></svg>
+                <svg viewBox="0 0 16 16" className={`h-3 w-3 shrink-0 ${i === active ? 'text-white/70' : 'text-cyan-700 dark:text-cyan-400'}`} fill="currentColor" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.6-4 2.6z" /></svg>
               )}
               {item.hint && (
-                <span className={`text-[11px] ${i === active ? 'text-white/60' : 'text-slate-400'}`}>{item.hint}</span>
+                <span className={`text-[11px] ${i === active ? 'text-white/60' : 'text-slate-500 dark:text-slate-400'}`}>{item.hint}</span>
               )}
               <span className={`text-[10.5px] uppercase tracking-wide ${i === active ? 'text-white/50' : 'text-slate-300'}`}>
                 {kindLabel[item.type]}
@@ -238,7 +238,7 @@ export default function CommandPalette({ initialOpen = false }) {
           ))}
         </ul>
 
-        <div className="border-t border-slate-900/[.07] dark:border-white/[.08] px-4 py-2 text-[11px] text-slate-400 dark:text-slate-500">{t.cmd.hint}</div>
+        <div className="border-t border-slate-900/[.07] dark:border-white/[.08] px-4 py-2 text-[11px] text-slate-500 dark:text-slate-400">{t.cmd.hint}</div>
       </div>
     </div>
   );

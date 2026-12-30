@@ -70,14 +70,14 @@ export default function DevelopersPage() {
             <section key={e.id} id={e.id} className="scroll-mt-28 border-t border-slate-900/[.06] dark:border-white/[.06] pt-8">
               <Reveal>
                 <div className="flex items-center gap-3">
-                  <span className="rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 text-[11px] font-bold tracking-wide">{e.method}</span>
+                  <span className="rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 px-2 py-0.5 text-[11px] font-bold tracking-wide">{e.method}</span>
                   <code className="font-mono text-[14px] text-slate-900 dark:text-slate-100">{e.path}</code>
                 </div>
                 <p className="mt-2 text-[14px] text-slate-600 dark:text-slate-300">{e.summary[lang]}</p>
 
                 {e.request.length > 0 && (
                   <>
-                    <h2 className="mt-5 text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-400 mb-2">{d.request}</h2>
+                    <h2 className="mt-5 text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400 mb-2">{d.request}</h2>
                     <div className="overflow-x-auto rounded-xl eco-card">
                       <table className="w-full text-left text-[13px]">
                         <thead>
@@ -93,8 +93,8 @@ export default function DevelopersPage() {
                               <td className="py-2 px-3 font-mono text-slate-800 dark:text-slate-200">{f.field}</td>
                               <td className="py-2 px-3 text-slate-500 dark:text-slate-400">{f.type}</td>
                               <td className="py-2 px-3 text-slate-500 dark:text-slate-400">
-                                <span className={f.required ? 'text-rose-600 dark:text-rose-400' : 'text-slate-400'}>{f.required ? d.required : d.optional}</span>
-                                {f.note && <span className="ml-2 text-slate-400">· {f.note[lang]}</span>}
+                                <span className={f.required ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500 dark:text-slate-400'}>{f.required ? d.required : d.optional}</span>
+                                {f.note && <span className="ml-2 text-slate-500 dark:text-slate-400">· {f.note[lang]}</span>}
                               </td>
                             </tr>
                           ))}
@@ -104,18 +104,18 @@ export default function DevelopersPage() {
                   </>
                 )}
 
-                <h2 className="mt-5 text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-400 mb-2">{d.responses}</h2>
+                <h2 className="mt-5 text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400 mb-2">{d.responses}</h2>
                 <ul className="space-y-2">
                   {e.responses.map((r) => (
                     <li key={r.status} className="flex flex-wrap items-center gap-2.5 text-[13px]">
-                      <span className="rounded-md px-1.5 py-0.5 font-mono text-[12px] font-semibold" style={{ backgroundColor: `${STATUS_COLOR(r.status)}1f`, color: STATUS_COLOR(r.status) }}>{r.status}</span>
+                      <span className="ink rounded-md px-1.5 py-0.5 font-mono text-[12px] font-semibold" style={{ backgroundColor: `${STATUS_COLOR(r.status)}1f`, '--ink': STATUS_COLOR(r.status) }}>{r.status}</span>
                       <span className="text-slate-500 dark:text-slate-400">{r.label[lang]}</span>
                       {r.body && <code className="font-mono text-[12px] text-slate-600 dark:text-slate-300">{r.body}</code>}
                     </li>
                   ))}
                 </ul>
 
-                <h2 className="mt-5 text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-400 mb-2">{d.example}</h2>
+                <h2 className="mt-5 text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400 mb-2">{d.example}</h2>
                 <CodeBlock code={e.curl} label={d.copy} onCopy={() => copy(e.curl)} />
               </Reveal>
             </section>

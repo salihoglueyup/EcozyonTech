@@ -28,18 +28,18 @@ export default function VitalsHud() {
       {open ? (
         <div className="rounded-xl border border-white/10 bg-slate-900/90 text-slate-200 backdrop-blur-xl shadow-2xl p-2.5 min-w-[156px]">
           <div className="flex items-center justify-between gap-3 mb-1.5">
-            <span className="uppercase tracking-[.12em] text-[9.5px] text-slate-400">Web Vitals</span>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close vitals" className="text-slate-400 hover:text-white">×</button>
+            <span className="uppercase tracking-[.12em] text-[9.5px] text-slate-500 dark:text-slate-400">Web Vitals</span>
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close vitals" className="text-slate-500 dark:text-slate-400 hover:text-white">×</button>
           </div>
           {reported.length === 0 ? (
-            <div className="text-slate-500 py-1">collecting…</div>
+            <div className="text-slate-500 dark:text-slate-400 py-1">collecting…</div>
           ) : (
             <ul className="space-y-1">
               {reported.map((name) => {
                 const m = metrics[name];
                 return (
                   <li key={name} className="flex items-center justify-between gap-4">
-                    <span className="text-slate-400">{name}</span>
+                    <span className="text-slate-500 dark:text-slate-400">{name}</span>
                     <span className="tabular-nums" style={{ color: RATING_COLOR[m.rating] || '#94A3B8' }}>{fmt(m)}</span>
                   </li>
                 );

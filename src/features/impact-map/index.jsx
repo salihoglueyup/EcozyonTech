@@ -106,7 +106,7 @@ function ImpactMap({ t }) {
 
         <Reveal delay={100} className="eco-card relative overflow-hidden rounded-3xl shadow-[0_50px_120px_-50px_rgba(15,23,42,.45)]">
           {/* Header strip with stats */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-900/[.06] border-b border-slate-900/[.06] bg-white/40">
+          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-slate-900/[.06] border-b border-slate-900/[.06] bg-white/40 dark:bg-white/[.03] dark:divide-white/[.06] dark:border-white/[.06]">
             <StatPill label={m.stats.cities} value={activeCities.length} accent="#059669" trend={trends.cities} />
             <StatPill label={m.stats.countries} value={totalCountries} accent="#0284C7" trend={trends.countries} />
             <StatPill label={m.stats.partners} value={totalPartners} accent="#7C3AED" trend={trends.partners} />
@@ -137,11 +137,11 @@ function ImpactMap({ t }) {
 
               {/* Help hints (corner) */}
               <div className="absolute bottom-3 left-3 text-[10.5px] text-slate-500 dark:text-slate-400 flex items-center gap-3 pointer-events-none">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 dark:bg-white/[.04] backdrop-blur px-2 py-1 ring-1 ring-slate-900/[.05] dark:ring-white/[.06]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 dark:bg-slate-900/80 backdrop-blur px-2 py-1 ring-1 ring-slate-900/[.05] dark:ring-white/[.06]">
                   <svg viewBox="0 0 14 14" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 7h8m-3-3-3 3 3 3M5 4l3-3 3 3" strokeLinecap="round" /></svg>
                   {m.helpDrag}
                 </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 dark:bg-white/[.04] backdrop-blur px-2 py-1 ring-1 ring-slate-900/[.05] dark:ring-white/[.06]">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/70 dark:bg-slate-900/80 backdrop-blur px-2 py-1 ring-1 ring-slate-900/[.05] dark:ring-white/[.06]">
                   <svg viewBox="0 0 14 14" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="7" cy="7" r="3" /><circle cx="7" cy="7" r="6" /></svg>
                   {m.helpClick}
                 </span>
@@ -157,19 +157,19 @@ function ImpactMap({ t }) {
                     onFocus={() => setSearchOpen(true)}
                     onBlur={() => setTimeout(() => setSearchOpen(false), 150)}
                     placeholder={m.searchP}
-                    className="w-full rounded-full pl-9 pr-3 py-2 text-[12.5px] bg-white/80 dark:bg-white/[.06] backdrop-blur-md ring-1 ring-slate-900/[.06] border border-white/70 dark:border-white/[.08] outline-none focus:ring-cyan-500/30 focus:border-cyan-500/30 text-slate-800 dark:text-slate-200 placeholder:text-slate-400"
+                    className="w-full rounded-full pl-9 pr-3 py-2 text-[12.5px] bg-white/80 dark:bg-slate-900/80 backdrop-blur-md ring-1 ring-slate-900/[.06] border border-white/70 dark:border-white/[.08] outline-none focus:ring-cyan-500/30 focus:border-cyan-500/30 text-slate-800 dark:text-slate-200 placeholder:text-slate-400"
                   />
-                  <svg viewBox="0 0 16 16" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="7" cy="7" r="4.5" /><path d="M13 13l-2.5-2.5" strokeLinecap="round" /></svg>
+                  <svg viewBox="0 0 16 16" className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="7" cy="7" r="4.5" /><path d="M13 13l-2.5-2.5" strokeLinecap="round" /></svg>
                 </div>
                 {searchOpen && filtered.length > 0 && (
-                  <div className="mt-2 rounded-xl bg-white/95 backdrop-blur-xl border border-slate-900/[.08] dark:border-white/[.1] shadow-xl p-1 max-h-64 overflow-y-auto">
+                  <div className="mt-2 rounded-xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-900/[.08] dark:border-white/[.1] shadow-xl p-1 max-h-64 overflow-y-auto">
                     {filtered.map((c) => (
                       <button key={c.name} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => selectCity(c)} className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-[12.5px] text-slate-700 dark:text-slate-300 hover:bg-slate-50">
                         <span className="flex items-center gap-2">
                           <span className={`h-1.5 w-1.5 rounded-full ${c.partner ? "bg-cyan-500" : "bg-emerald-500"}`} />
                           {c.name}
                         </span>
-                        <span className="text-[10.5px] text-slate-400 font-mono">{c.country} · {c.users}</span>
+                        <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-mono">{c.country} · {c.users}</span>
                       </button>
                     ))}
                   </div>
@@ -178,7 +178,7 @@ function ImpactMap({ t }) {
 
               {/* Time scrubber */}
               <div className="absolute top-3 right-3 z-10 w-44">
-                <div className="rounded-full bg-white/80 dark:bg-white/[.06] backdrop-blur-md ring-1 ring-slate-900/[.06] border border-white/70 dark:border-white/[.08] px-3 py-1.5">
+                <div className="rounded-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md ring-1 ring-slate-900/[.06] border border-white/70 dark:border-white/[.08] px-3 py-1.5">
                   <div className="flex items-center justify-between mb-0.5">
                     <span className="text-[9.5px] uppercase tracking-[.12em] text-slate-500 dark:text-slate-400 font-semibold">{m.timeLabel}</span>
                     <span className="text-[10.5px] font-mono font-semibold text-slate-900 dark:text-slate-100">{timeYear}</span>
@@ -194,20 +194,20 @@ function ImpactMap({ t }) {
               {/* Nearest pilot pill */}
               {nearest && (
                 <div className="absolute bottom-3 right-3 z-10">
-                  <button onClick={() => selectCity(nearest)} className="inline-flex items-center gap-2 rounded-full bg-white/85 backdrop-blur-md ring-1 ring-slate-900/[.06] border border-white/70 dark:border-white/[.08] px-3 py-1.5 text-[11.5px] text-slate-700 dark:text-slate-300 hover:bg-white transition">
+                  <button onClick={() => selectCity(nearest)} className="inline-flex items-center gap-2 rounded-full bg-white/85 dark:bg-slate-900/85 backdrop-blur-md ring-1 ring-slate-900/[.06] border border-white/70 dark:border-white/[.08] px-3 py-1.5 text-[11.5px] text-slate-700 dark:text-slate-300 hover:bg-white transition">
                     <span className="inline-flex h-5 w-5 items-center justify-center rounded-full text-white text-[10px]" style={{ background: "linear-gradient(135deg,#0EA5E9,#10B981)" }}>
                       <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="6" cy="5" r="2" /><path d="M6 1v2M2 5h2M10 5h-2M6 9v2M2 11l4-3 4 3" strokeLinecap="round" strokeLinejoin="round" /></svg>
                     </span>
                     <span className="text-[10.5px] uppercase tracking-[.12em] text-slate-500 dark:text-slate-400 font-semibold">{m.nearestLabel}:</span>
                     <span className="font-semibold text-slate-900 dark:text-slate-100">{nearest.name}</span>
-                    <span className="text-slate-400 font-mono">{nearest.country}</span>
+                    <span className="text-slate-500 dark:text-slate-400 font-mono">{nearest.country}</span>
                   </button>
                 </div>
               )}
             </div>
 
             {/* Side panel */}
-            <aside className="border-t lg:border-t-0 lg:border-l border-slate-900/[.05] dark:border-white/[.06] bg-white/40 backdrop-blur-md">
+            <aside className="border-t lg:border-t-0 lg:border-l border-slate-900/[.05] dark:border-white/[.06] bg-white/40 dark:bg-slate-900/60 backdrop-blur-md">
               {selected ? (
                 <CityDetail city={selected} m={m} onClose={() => setSelected(null)} />
               ) : (
@@ -217,8 +217,8 @@ function ImpactMap({ t }) {
           </div>
 
           {/* Map key — explains the visual encoding (colors + dot size) */}
-          <div className="border-t border-slate-900/[.06] dark:border-white/[.06] bg-white/40 px-5 py-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-slate-500 dark:text-slate-400">
-            <span className="text-[10px] uppercase tracking-[.14em] font-semibold text-slate-400">{m.legend.title}</span>
+          <div className="border-t border-slate-900/[.06] dark:border-white/[.06] bg-white/40 dark:bg-slate-900/60 px-5 py-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] text-slate-500 dark:text-slate-400">
+            <span className="text-[10px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400">{m.legend.title}</span>
             <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ backgroundColor: m.layers.active.color }} aria-hidden="true" />{m.layers.active.label}</span>
             <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full" style={{ backgroundColor: m.layers.partners.color }} aria-hidden="true" />{m.layers.partners.label}</span>
             <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-slate-400" aria-hidden="true" />{m.legend.capitals}</span>
@@ -250,7 +250,7 @@ function StatPill({ label, value, accent, live, trend }) {
         </span>
       )}
       <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400">{label}</div>
-      <div className="mt-1 font-display text-[24px] tracking-tight" style={{ color: accent }}>
+      <div className="ink mt-1 font-display text-[24px] tracking-tight" style={{ '--ink': accent }}>
         {live ? value : <AnimatedNumber value={value} play={seen} />}
       </div>
       {trend && trend.length > 1 && (
@@ -320,9 +320,10 @@ function LayerRow({ on, onToggle, spec }) {
     <button
       type="button"
       onClick={onToggle}
+      aria-pressed={on}
       className={`group w-full flex items-start gap-3 rounded-xl px-3 py-2.5 text-left transition border ${on ? "bg-white/80 dark:bg-white/[.06] border-slate-900/[.05] dark:border-white/[.06]" : "bg-transparent border-transparent hover:bg-white/60 dark:bg-white/[.04]"}`}
     >
-      <span className="relative mt-0.5 h-4 w-7 rounded-full flex-none" style={{ backgroundColor: on ? `${spec.color}` : "rgba(15,23,42,.12)" }}>
+      <span className={`relative mt-0.5 h-4 w-7 rounded-full flex-none ${on ? "" : "bg-slate-900/[.12] dark:bg-white/25"}`} style={on ? { backgroundColor: spec.color } : undefined}>
         <span className="absolute top-0.5 h-3 w-3 rounded-full bg-white shadow-sm transition-all" style={{ left: on ? 14 : 2 }} />
       </span>
       <span className="flex-1 min-w-0">
@@ -379,7 +380,7 @@ function CityDetail({ city, m, onClose }) {
                 <span>{b.label}</span>
                 <span className="font-mono text-slate-900 dark:text-slate-100">{b.v}%</span>
               </div>
-              <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
+              <div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                 <div className="h-full rounded-full" style={{ width: `${b.v}%`, background: b.color }} />
               </div>
             </div>
@@ -407,7 +408,7 @@ function DetailStat({ label, value, accent }) {
   return (
     <div className="rounded-xl bg-white/80 dark:bg-white/[.06] border border-slate-900/[.05] dark:border-white/[.06] p-3">
       <div className="text-[10px] uppercase tracking-[.12em] text-slate-500 dark:text-slate-400 font-semibold">{label}</div>
-      <div className="mt-1 font-display text-[18px] tracking-tight" style={{ color: accent }}>{value}</div>
+      <div className="ink mt-1 font-display text-[18px] tracking-tight" style={{ '--ink': accent }}>{value}</div>
     </div>
   );
 }

@@ -75,7 +75,7 @@ export function Calculator({ t, lang }) {
                   <div className="flex items-baseline justify-between mb-2">
                     <label htmlFor={id} className="text-[13px] font-medium text-slate-700 dark:text-slate-300">{c[s.labelKey]}</label>
                     <span className="font-mono text-[13px] text-slate-900 dark:text-slate-100 tabular-nums">
-                      {vals[s.key]} <span className="text-slate-400">{c[s.unitKey]}</span>
+                      {vals[s.key]} <span className="text-slate-500 dark:text-slate-400">{c[s.unitKey]}</span>
                     </span>
                   </div>
                   <input
@@ -96,7 +96,7 @@ export function Calculator({ t, lang }) {
             {/* Quick scenarios — each applies a transform of the current
                 inputs; the badge shows what it would cut from them now. */}
             <div className="pt-2 border-t border-slate-900/[.06] dark:border-white/[.06]">
-              <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-400 mb-2.5">
+              <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400 mb-2.5">
                 {c.presetsTitle}
               </div>
               <div className="flex flex-wrap gap-2">
@@ -111,7 +111,7 @@ export function Calculator({ t, lang }) {
                       className="group inline-flex items-center gap-2 rounded-full bg-white/60 dark:bg-white/[.05] ring-1 ring-slate-900/[.08] dark:ring-white/[.1] pl-3 pr-2 py-1.5 text-[12.5px] font-medium text-slate-700 dark:text-slate-300 hover:ring-cyan-500/40 hover:text-slate-900 dark:hover:text-slate-100 transition"
                     >
                       {c.presets[p.id]}
-                      <span className={`rounded-full px-1.5 py-0.5 text-[10.5px] font-semibold tabular-nums ${shown > 0 ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : 'bg-slate-500/10 text-slate-400'}`}>
+                      <span className={`rounded-full px-1.5 py-0.5 text-[10.5px] font-semibold tabular-nums ${shown > 0 ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : 'bg-slate-500/10 text-slate-500 dark:text-slate-400'}`}>
                         {shown > 0 ? `−${shown}%` : '—'}
                       </span>
                     </button>
@@ -126,7 +126,7 @@ export function Calculator({ t, lang }) {
             <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-cyan-300/80">{c.total}</div>
             <div className="mt-1 font-display text-[44px] leading-none tracking-[-0.03em] tabular-nums" aria-live="polite">
               {formatCO2(est.total, lang)}
-              <span className="text-[16px] text-slate-400 font-body"> CO₂e</span>
+              <span className="text-[16px] text-slate-500 dark:text-slate-400 font-body"> CO₂e</span>
             </div>
 
             {/* Stacked breakdown bar */}
@@ -163,7 +163,7 @@ export function Calculator({ t, lang }) {
                   <svg className="h-3 w-3" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 6h6m-2-2 2 2-2 2" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </Link>
               </div>
-              <p className="mt-3 text-[11px] text-slate-400 leading-relaxed">{c.disclaimer}</p>
+              <p className="mt-3 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">{c.disclaimer}</p>
             </div>
           </div>
         </div>

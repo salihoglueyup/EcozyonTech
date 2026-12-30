@@ -7,7 +7,7 @@ const ROUTES = ['/', '/services', '/impact', '/about', '/contact', '/pricing', '
 // Product, place and standard names read the same in both languages.
 const NAMES = /Ecozyon|İstanbul|Türkiye|Çağlayan|Ayşe|Meryem|Erdoğdu|Dağeşen|Salihoğlu|Eyüp|GRI \d|Scope \d|CO₂|API|\/api\/\w+|ESG|KVKK/g;
 const ENGLISH =
-  /\b(the|and|your|with|our|apply|applied|read|view|powered|built|deploy|overview|devices|insights|team|report|budget|workspace|personal|transport|active|suggestions?|streak|days|week|month|share|battery|food|bike|complete|emissions|sensors|insight|live|paused|similar|toggle|leading|security|traffic)\b/i;
+  /\b(the|and|your|with|our|apply|applied|read|view|powered|built|deploy|overview|devices|insights|team|report|budget|workspace|personal|transport|active|suggestions?|streak|days|week|month|share|battery|food|bike|complete|emissions|sensors|insight|live|paused|similar|toggle|leading|security|traffic|actual|target)\b/i;
 const TURKISH = /[çğışİöüÇÖÜŞĞ]|\b(ve|bir|için|ile|daha|veri|hafta|gün|aktif|sosyal)\b/i;
 
 async function foreign(page, lang) {

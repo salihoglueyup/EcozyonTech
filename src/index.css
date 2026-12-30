@@ -292,3 +292,8 @@
 @media (scripting: none) {
   [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
+
+/* Accent-coloured text: the brand hues are too light to read on white, so the
+ * text is a deeper shade of the same hue. Set --ink to the accent. */
+.ink { color: color-mix(in srgb, var(--ink) 55%, #0f172a); }
+.dark .ink { color: color-mix(in srgb, var(--ink) 70%, #fff); }

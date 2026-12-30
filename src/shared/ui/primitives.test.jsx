@@ -6,7 +6,9 @@ describe('StatusBadge', () => {
   it('tints the label and the decorative dot with the accent colour', () => {
     const { container } = render(<StatusBadge accent="rgb(16, 185, 129)" label="Operational" />);
     const badge = screen.getByText('Operational');
-    expect(badge).toHaveStyle({ color: 'rgb(16, 185, 129)' });
+    // The label takes a readable shade of the accent through the .ink class.
+    expect(badge).toHaveClass('ink');
+    expect(badge.style.getPropertyValue('--ink')).toBe('rgb(16, 185, 129)');
     const dot = container.querySelector('span[aria-hidden="true"]');
     expect(dot).toHaveStyle({ backgroundColor: 'rgb(16, 185, 129)' });
     expect(dot).toHaveClass('h-2', 'w-2', 'rounded-full');

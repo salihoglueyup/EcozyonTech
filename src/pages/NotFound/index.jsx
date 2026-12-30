@@ -65,9 +65,9 @@ export default function NotFoundPage() {
                       to={s.to}
                       className="eco-lift group flex items-center gap-3 rounded-xl eco-card px-4 py-2.5 hover:ring-cyan-500/30 transition"
                     >
-                      <span className="shrink-0 text-slate-400 group-hover:text-cyan-500" aria-hidden="true">→</span>
+                      <span className="shrink-0 text-slate-500 dark:text-slate-400 group-hover:text-cyan-500" aria-hidden="true">→</span>
                       <span className="flex-1 truncate text-[13.5px] font-medium text-slate-800 dark:text-slate-200">{s.title}</span>
-                      {s.hint && <span className="shrink-0 text-[11px] text-slate-400">{s.hint}</span>}
+                      {s.hint && <span className="shrink-0 text-[11px] text-slate-500 dark:text-slate-400">{s.hint}</span>}
                     </Link>
                   </Reveal>
                 </li>

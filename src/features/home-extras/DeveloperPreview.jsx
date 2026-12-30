@@ -43,7 +43,7 @@ export function DeveloperPreview() {
         
         <Reveal>
           <div>
-            <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-cyan-600 dark:text-cyan-400 mb-3">{c.eyebrow}</div>
+            <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-cyan-700 dark:text-cyan-400 mb-3">{c.eyebrow}</div>
             <h2 className="font-display text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.08] tracking-[-0.02em] text-slate-900 dark:text-slate-100">
               {c.title}
             </h2>
@@ -70,7 +70,7 @@ export function DeveloperPreview() {
                  <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
                  <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
                </div>
-               <div className="mx-auto text-[11px] font-mono text-slate-500">bash — ecozyon-cli</div>
+               <div className="mx-auto text-[11px] font-mono text-slate-400">bash — ecozyon-cli</div>
             </div>
             {/* Terminal Body */}
             <div className="p-5 font-mono text-[13px] leading-relaxed h-[280px] overflow-hidden">

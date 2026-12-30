@@ -4,6 +4,8 @@
 //   HeroParticles — Canvas2D particle ecosystem
 //   HeroDataGrid  — animated SVG grid with carbon flow visualization
 import React, { useEffect, useRef, useState } from 'react';
+import { Animate } from '@/shared/ui/Animate';
+import { prefersReducedMotion } from '@/core/motion';
 
   // ── Variant A: Particle ecosystem (Canvas 2D) ──────────────────────────
   function HeroParticles({ cyan = "#0EA5E9", emerald = "#10B981", dark = false }) {
@@ -98,7 +100,7 @@ import React, { useEffect, useRef, useState } from 'react';
           }
         }
         ctx.globalAlpha = 1;
-        raf = requestAnimationFrame(tick);
+        if (!prefersReducedMotion()) raf = requestAnimationFrame(tick);
       }
       tick();
 
@@ -204,7 +206,7 @@ import React, { useEffect, useRef, useState } from 'react';
                 fill={cell_.color}
                 opacity={cell_.intensity}
               >
-                <animate attributeName="opacity" from={cell_.intensity} to="0" dur="1.4s" fill="freeze" />
+                <Animate attributeName="opacity" from={cell_.intensity} to="0" dur="1.4s" fill="freeze" />
               </rect>
             ))}
 
@@ -227,7 +229,7 @@ import React, { useEffect, useRef, useState } from 'react';
                   fill="none"
                   strokeDasharray="3 4"
                 >
-                  <animate attributeName="stroke-dashoffset" from="0" to="-30" dur="2.5s" repeatCount="indefinite" />
+                  <Animate attributeName="stroke-dashoffset" from="0" to="-30" dur="2.5s" repeatCount="indefinite" />
                 </path>
               );
             })}
@@ -236,7 +238,7 @@ import React, { useEffect, useRef, useState } from 'react';
             {nodes.map((n, i) => (
               <g key={`n-${i}`}>
                 <circle cx={n.c * cell + cell / 2} cy={n.r * cell + cell / 2} r="14" fill={n.color} opacity=".15">
-                  <animate attributeName="r" values="12;18;12" dur="3s" repeatCount="indefinite" />
+                  <Animate attributeName="r" values="12;18;12" dur="3s" repeatCount="indefinite" />
                 </circle>
                 <circle cx={n.c * cell + cell / 2} cy={n.r * cell + cell / 2} r="6" fill={n.color} />
                 <text
@@ -251,7 +253,7 @@ import React, { useEffect, useRef, useState } from 'react';
         {/* Center label */}
         <div className="absolute inset-0 grid place-items-center pointer-events-none">
           <div className="rounded-2xl backdrop-blur-md bg-white/40 dark:bg-slate-900/40 border border-white/60 px-4 py-3 ring-1 ring-slate-900/[.04] text-center">
-            <div className="text-[10px] uppercase tracking-[.2em] text-slate-500 font-semibold">Live network</div>
+            <div className="text-[10px] uppercase tracking-[.2em] text-slate-500 dark:text-slate-400 font-semibold">Live network</div>
             <div className="font-display text-[22px] tracking-tight text-slate-900">8,431 nodes</div>
             <div className="text-[11px] text-emerald-700 font-mono">●  syncing</div>
           </div>

@@ -73,7 +73,7 @@ export default function AccessibilityPage() {
             {a.titleAccent}
           </span>
         </h1>
-        <p className="mt-3 text-[12px] text-slate-400">{a.updated}: 2026-06-13</p>
+        <p className="mt-3 text-[12px] text-slate-500 dark:text-slate-400">{a.updated}: 2026-06-13</p>
 
         <div className="mt-12 space-y-6">
           {SECTIONS.map((sec) => (
@@ -86,7 +86,7 @@ export default function AccessibilityPage() {
                 <ul className="space-y-3 mt-4">
                   {sec.list[lang].map((li, i) => (
                     <li key={i} className="flex gap-3 text-[14px] text-slate-700 dark:text-slate-300 leading-relaxed">
-                      <svg className="mt-1 h-4 w-4 shrink-0 text-emerald-500" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 7.5 6 10l5-6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                      <svg className="mt-1 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 7.5 6 10l5-6" strokeLinecap="round" strokeLinejoin="round" /></svg>
                       <span>{li}</span>
                     </li>
                   ))}
@@ -100,7 +100,7 @@ export default function AccessibilityPage() {
           <p className="font-medium text-slate-900 dark:text-slate-100 mb-2">
             {tr ? 'Bir erişim engeliyle karşılaştın mı? ' : 'Ran into an access barrier? '}
           </p>
-          <Link to="/contact?from=accessibility" className="inline-flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-medium hover:underline">
+          <Link to="/contact?from=accessibility" className="inline-flex items-center gap-2 text-cyan-700 dark:text-cyan-400 font-medium hover:underline">
             {tr ? 'Bize bildir' : 'Let us know'}
             <svg className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd" /></svg>
           </Link>

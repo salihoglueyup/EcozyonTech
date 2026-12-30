@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, SectionHeader } from '@/shared/ui/primitives';
 import { useInView } from '@/shared/ui/useInView';
 import { useApp } from '@/app/providers/AppProvider';
+import { Animate } from '@/shared/ui/Animate';
 
 // ────────────────────────────────────────────────────────────────────────────
 // HOW IT WORKS — 3-step flow
@@ -58,7 +59,7 @@ export function HowItWorks({ t, lang }) {
                   : "Free setup + 12-month Pro plan for early users."}
               </div>
             </div>
-            <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-white text-slate-900 dark:text-slate-100 text-[13.5px] font-medium px-5 py-3 hover:bg-slate-100 transition self-start">
+            <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-[13.5px] font-medium px-5 py-3 hover:bg-slate-100 transition self-start">
               {h.cta}
               <ArrowRight />
             </Link>
@@ -98,7 +99,7 @@ function StepCard({ step, idx }) {
         </span>
       </div>
 
-      <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold mb-1" style={{ color: accent }}>{step.tag}</div>
+      <div className="ink text-[10.5px] uppercase tracking-[.14em] font-semibold mb-1" style={{ '--ink': accent }}>{step.tag}</div>
       <h3 className="font-display text-[22px] lg:text-[24px] tracking-tight text-slate-900 dark:text-slate-100 leading-tight">{step.title}</h3>
       <p className="mt-2.5 text-[13.5px] text-slate-600 dark:text-slate-400 leading-relaxed">{step.desc}</p>
 
@@ -143,7 +144,7 @@ function StepVisual({ idx, accent }) {
           <line x1="56" y1="31" x2="180" y2="31" stroke={accent} strokeWidth="1.2" strokeDasharray="3 4" />
           {[70, 100, 130, 160].map((x, i) => (
             <circle key={i} cx={x} cy="31" r="2" fill={accent}>
-              <animate attributeName="opacity" values="0;1;0" dur="1.6s" begin={`${i * 0.3}s`} repeatCount="indefinite" />
+              <Animate attributeName="opacity" values="0;1;0" dur="1.6s" begin={`${i * 0.3}s`} repeatCount="indefinite" />
             </circle>
           ))}
           <g>
@@ -170,7 +171,7 @@ function StepVisual({ idx, accent }) {
           <path d="M70 40 L92 32 L112 36 L132 22 L154 28 L176 14 L200 20 L222 10" stroke={accent} strokeWidth="1.6" fill="none" strokeLinecap="round" strokeLinejoin="round" />
           <path d="M70 40 L92 32 L112 36 L132 22 L154 28 L176 14 L200 20 L222 10 L222 56 L70 56 Z" fill={accent} opacity=".12" />
           <circle cx="222" cy="10" r="3" fill={accent}>
-            <animate attributeName="r" values="2;4;2" dur="1.6s" repeatCount="indefinite" />
+            <Animate attributeName="r" values="2;4;2" dur="1.6s" repeatCount="indefinite" />
           </circle>
         </svg>
       </div>
@@ -179,11 +180,11 @@ function StepVisual({ idx, accent }) {
   // Act — suggestion chip + applied state
   return (
     <div className="flex items-center gap-2 h-14">
-      <div className="flex-1 rounded-xl px-3 py-2 text-[11px]" style={{ backgroundColor: `${accent}15`, color: accent }}>
-        <span className="font-mono uppercase tracking-wide opacity-70">{c.tip}</span>{" "}
+      <div className="ink flex-1 rounded-xl px-3 py-2 text-[11px]" style={{ backgroundColor: `${accent}15`, '--ink': accent }}>
+        <span className="font-mono uppercase tracking-wide">{c.tip}</span>{" "}
         <span className="text-slate-700 dark:text-slate-300">{c.text}</span>
       </div>
-      <span className="rounded-full text-white text-[11px] font-semibold px-3 py-2 shadow-sm" style={{ backgroundColor: accent }}>
+      <span className="rounded-full text-white text-[11px] font-semibold px-3 py-2 shadow-sm" style={{ backgroundColor: `color-mix(in srgb, ${accent} 60%, #0f172a)` }}>
         {c.apply}
       </span>
     </div>

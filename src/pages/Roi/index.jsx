@@ -71,7 +71,7 @@ export default function RoiPage() {
           <div className="rounded-2xl eco-card p-6">
             <label htmlFor="roi-team" className="flex items-center justify-between text-[13px] font-medium text-slate-700 dark:text-slate-300">
               <span>{r.teamLabel}</span>
-              <span className="font-display text-[18px] tabular-nums text-slate-900 dark:text-slate-100">{est.size} <span className="text-[12px] font-normal text-slate-400">{r.teamUnit}</span></span>
+              <span className="font-display text-[18px] tabular-nums text-slate-900 dark:text-slate-100">{est.size} <span className="text-[12px] font-normal text-slate-500 dark:text-slate-400">{r.teamUnit}</span></span>
             </label>
             <input
               id="roi-team"
@@ -104,17 +104,17 @@ export default function RoiPage() {
 
           {/* Results */}
           <div ref={ref} className="rounded-2xl eco-card p-6">
-            <div className="grid grid-cols-2 gap-5">
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 [&>div]:min-w-0">
               <div>
-                <div className="text-[11px] uppercase tracking-[.12em] font-semibold text-slate-400">{r.co2Label}</div>
-                <div className="mt-1 font-display text-[30px] leading-none tracking-tight tabular-nums text-emerald-600 dark:text-emerald-400">
+                <div className="text-[11px] uppercase tracking-[.12em] font-semibold text-slate-500 dark:text-slate-400">{r.co2Label}</div>
+                <div className="mt-1 font-display text-[22px] sm:text-[30px] leading-none tracking-tight tabular-nums text-emerald-700 dark:text-emerald-400">
                   <AnimatedNumber value={est.co2Tons} play={seen} />
-                  <span className="ml-1 text-[13px] font-medium text-slate-400">t</span>
+                  <span className="ml-1 text-[13px] font-medium text-slate-500 dark:text-slate-400">t</span>
                 </div>
               </div>
               <div>
-                <div className="text-[11px] uppercase tracking-[.12em] font-semibold text-slate-400">{r.savingsLabel}</div>
-                <div className="mt-1 font-display text-[30px] leading-none tracking-tight tabular-nums text-cyan-600 dark:text-cyan-400">
+                <div className="text-[11px] uppercase tracking-[.12em] font-semibold text-slate-500 dark:text-slate-400">{r.savingsLabel}</div>
+                <div className="mt-1 font-display text-[22px] sm:text-[30px] leading-none tracking-tight tabular-nums text-cyan-700 dark:text-cyan-400">
                   $<AnimatedNumber value={est.costSavings} play={seen} format={nf.format} />
                 </div>
               </div>
@@ -131,19 +131,19 @@ export default function RoiPage() {
             </div>
 
             <div className="mt-6">
-              <div className="mb-2 text-[11px] uppercase tracking-[.12em] font-semibold text-slate-400">{r.projectionLabel}</div>
+              <div className="mb-2 text-[11px] uppercase tracking-[.12em] font-semibold text-slate-500 dark:text-slate-400">{r.projectionLabel}</div>
               <BarMini data={projection} color="#10B981" width={240} height={44} play={seen} className="h-11 w-full" label={r.projectionLabel} />
             </div>
           </div>
         </Reveal>
 
         <Reveal delay={200}>
-          <p className="mt-4 text-[11.5px] text-slate-400 leading-relaxed">{r.note}</p>
+          <p className="mt-4 text-[11.5px] text-slate-500 dark:text-slate-400 leading-relaxed">{r.note}</p>
 
         {/* Plan recommendation */}
         <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl p-6 ring-1 ring-cyan-500/20" style={{ backgroundImage: GRADIENTS.panel }}>
           <div>
-            <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-400">{r.recommendTitle}</div>
+            <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400">{r.recommendTitle}</div>
             <div className="mt-1 text-[14px] text-slate-700 dark:text-slate-300">
               {r.recommendText} <span className="font-semibold text-slate-900 dark:text-slate-100">{t.contact.planNames[planId]}</span>
             </div>

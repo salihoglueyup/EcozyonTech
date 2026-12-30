@@ -22,7 +22,7 @@ export function FeatureBento() {
       <div className="mx-auto max-w-7xl px-6">
         <Reveal>
           <div className="max-w-2xl mb-12">
-            <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-cyan-600 dark:text-cyan-400 mb-3">{h.whyEyebrow}</div>
+            <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-cyan-700 dark:text-cyan-400 mb-3">{h.whyEyebrow}</div>
             <h2 className="font-display text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.08] tracking-[-0.02em] text-slate-900 dark:text-slate-100">{h.whyTitle}</h2>
           </div>
         </Reveal>
@@ -33,7 +33,7 @@ export function FeatureBento() {
           <Reveal delay={0} className="md:col-span-2">
             <SpotlightCard className="h-full rounded-3xl eco-card p-8 flex flex-col justify-between overflow-hidden relative group">
               <div className="relative z-10 max-w-sm">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 mb-6">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 mb-6">
                   <AnimatedIcon stagger={120}>
                     <svg viewBox="0 0 20 20" className="h-6 w-6">{BENTO_ICONS[0]}</svg>
                   </AnimatedIcon>
@@ -55,7 +55,7 @@ export function FeatureBento() {
           <Reveal delay={100} className="md:col-span-1">
             <SpotlightCard className="h-full rounded-3xl eco-card p-8 flex flex-col justify-between overflow-hidden relative group">
               <div className="relative z-10">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 mb-6">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 mb-6">
                   <AnimatedIcon stagger={120}>
                     <svg viewBox="0 0 20 20" className="h-6 w-6">{BENTO_ICONS[1]}</svg>
                   </AnimatedIcon>
@@ -83,8 +83,8 @@ export function FeatureBento() {
               <div className="relative z-10 md:w-1/2 h-full w-full flex items-center justify-center">
                  <div className="w-full max-w-sm rounded-xl border border-slate-900/10 dark:border-white/10 bg-slate-50 dark:bg-slate-900/50 p-6 shadow-inner">
                     <div className="flex items-center justify-between mb-2">
-                       <span className="text-[12px] font-mono text-slate-500">{c.scans}</span>
-                       <span className="text-[12px] font-mono text-emerald-500">{c.clean}</span>
+                       <span className="text-[12px] font-mono text-slate-500 dark:text-slate-400">{c.scans}</span>
+                       <span className="text-[12px] font-mono text-emerald-700 dark:text-emerald-400">{c.clean}</span>
                     </div>
                     <Sparkline data={[5, 4, 6, 2, 8, 3, 4, 1, 3, 2, 5]} color="#6366f1" height={50} width={300} className="w-full h-12" />
                  </div>

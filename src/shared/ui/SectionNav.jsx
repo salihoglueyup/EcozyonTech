@@ -73,7 +73,7 @@ export function SectionNav({ sections, className = '', alwaysLabels = false, pro
               style={{ width: `${progress}%` }}
             />
           </span>
-          <span className="text-[10px] font-medium tabular-nums text-slate-400" aria-hidden="true">
+          <span className="text-[10px] font-medium tabular-nums text-slate-500 dark:text-slate-400" aria-hidden="true">
             {Math.round(progress)}%
           </span>
         </div>

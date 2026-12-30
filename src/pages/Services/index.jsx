@@ -2,7 +2,7 @@ import { useApp } from '@/app/providers/AppProvider';
 import { useDocumentMeta } from '@/core/hooks/useDocumentMeta';
 import { ROUTES } from '@/core/config/site';
 import { RelatedRoutes } from '@/shared/ui/primitives';
-import { SectionNav, useScrollSpy } from '@/shared/ui/SectionNav';
+import { SectionNav } from '@/shared/ui/SectionNav';
 import { HowItWorks } from '@/features/how-it-works';
 import { ProcessTimeline } from '@/features/process-timeline';
 import { TechEcosystem } from '@/features/tech-ecosystem';
@@ -38,23 +38,16 @@ export default function ServicesPage() {
     items: featuredHelp().map((e) => ({ q: e.q[lang], a: e.a[lang] })),
   };
 
-  // Focus Mode Logic
-  const activeSection = useScrollSpy(sections.map((s) => s.id), { rootMargin: '-30% 0px -40% 0px' });
-  const getFocusClass = (id) => {
-    if (!activeSection) return "transition-opacity duration-700 opacity-100";
-    return `transition-opacity duration-700 ease-in-out ${activeSection === id ? 'opacity-100' : 'opacity-40 filter blur-[1px]'}`;
-  };
-
   return (
     <div className="pt-10 overflow-x-clip">
       <SectionNav sections={sections} />
-      <div className={getFocusClass('how')}><HowItWorks t={t} lang={lang} /></div>
-      <div className={getFocusClass('process')}><ProcessTimeline /></div>
-      <div className={getFocusClass('tech')}><TechEcosystem t={t} /></div>
-      <div className={getFocusClass('usecases')}><UseCases t={t} lang={lang} /></div>
-      <div className={getFocusClass('calculator')}><Calculator t={t} lang={lang} /></div>
-      <div className={getFocusClass('faq')}><FAQ t={t} faq={servicesFaq} moreTo="/help" moreLabel={tr ? 'Tüm soruları gör' : 'See all questions'} /></div>
-      <div className={getFocusClass('dashboard')}><DashboardPreview t={t} lang={lang} /></div>
+      <HowItWorks t={t} lang={lang} />
+      <ProcessTimeline />
+      <TechEcosystem t={t} />
+      <UseCases t={t} lang={lang} />
+      <Calculator t={t} lang={lang} />
+      <FAQ t={t} faq={servicesFaq} moreTo="/help" moreLabel={tr ? 'Tüm soruları gör' : 'See all questions'} />
+      <DashboardPreview t={t} lang={lang} />
 
       {/* The product story ends at the dashboard with no commercial next step.
           Route the convinced reader on: what it costs (pricing), the proof

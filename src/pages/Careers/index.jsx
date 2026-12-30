@@ -299,7 +299,7 @@ function ApplyModal({ job, lang, t, onClose, onShare }) {
             { heading: c.requirements, items: job.requirements[lang], color: '#10B981' },
           ].map((col) => (
             <div key={col.heading}>
-              <h3 className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-400 mb-2">{col.heading}</h3>
+              <h3 className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400 mb-2">{col.heading}</h3>
               <ul className="space-y-1.5">
                 {col.items.map((item) => (
                   <li key={item} className="flex items-start gap-2 text-[12.5px] text-slate-700 dark:text-slate-300 leading-snug">

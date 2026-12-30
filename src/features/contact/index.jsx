@@ -156,10 +156,10 @@ export function BentoForm({ t, lang }) {
               className="w-full flex-1 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-[14px] text-slate-900 dark:text-white focus:border-emerald-500 outline-none transition-colors resize-none mb-1"
             />
             <div className="absolute bottom-4 left-4 right-4 flex justify-between items-center pointer-events-none">
-              <span className={`text-[11px] font-bold transition-opacity duration-300 ${formData.message.length > 20 ? 'text-emerald-500' : 'text-slate-400'}`}>
+              <span className={`text-[11px] font-bold transition-opacity duration-300 ${formData.message.length > 20 ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`}>
                 {getAIFeedback()}
               </span>
-              <span className="text-[11px] font-bold text-slate-400">
+              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
                 {formData.message.length} / 500
               </span>
             </div>
@@ -206,7 +206,7 @@ export function BentoEmail({ lang }) {
             {copied ? <SuccessCheck className="h-5 w-5" /> : <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>}
           </div>
           <div>
-            <div className={`text-[12px] font-bold uppercase tracking-widest mb-1 transition-colors ${copied ? 'text-emerald-500' : 'text-slate-400'}`}>
+            <div className={`text-[12px] font-bold uppercase tracking-widest mb-1 transition-colors ${copied ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`}>
               {copied ? (isTr ? 'Kopyalandı!' : 'Copied!') : (isTr ? 'Doğrudan Ulaş' : 'Direct Email')}
             </div>
             <div className="font-display text-[20px] font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors truncate">
@@ -250,7 +250,7 @@ export function BentoLocation({ lang }) {
           </div>
           <div>
             <div className="text-[14px] font-display font-bold text-slate-900 dark:text-white tabular-nums tracking-wider">{time}</div>
-            <div className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">{isTr ? 'Yerel Saat' : 'Local Time'}</div>
+            <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">{isTr ? 'Yerel Saat' : 'Local Time'}</div>
           </div>
         </div>
         
@@ -260,7 +260,7 @@ export function BentoLocation({ lang }) {
               <span className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${isOnline ? 'bg-emerald-400' : 'bg-amber-400'}`}></span>
               <span className={`relative inline-flex rounded-full h-2 w-2 ${isOnline ? 'bg-emerald-500' : 'bg-amber-500'}`}></span>
             </span>
-            <div className="text-[12px] font-bold text-slate-500 uppercase tracking-widest">
+            <div className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
               {isOnline ? (isTr ? 'Sistemler Aktif' : 'Systems Online') : (isTr ? 'Ekip Dinleniyor' : 'Team Away')}
             </div>
           </div>
@@ -279,7 +279,7 @@ export function BentoStats({ t, lang }) {
     <TiltCard tiltMaxAngleX={4} tiltMaxAngleY={4} className="h-full">
       <SpotlightCard className="h-full rounded-3xl bg-white/60 dark:bg-[#0b1220]/60 backdrop-blur-3xl border border-white/50 dark:border-white/10 p-8 flex flex-col justify-between" color="rgba(16,185,129,0.1)">
         <div className="flex items-center justify-between mb-8">
-          <div className="text-[12px] font-bold text-slate-400 uppercase tracking-widest">{t.contact.presence.title}</div>
+          <div className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">{t.contact.presence.title}</div>
         </div>
         
         <div className="grid grid-cols-2 gap-6">
@@ -287,13 +287,13 @@ export function BentoStats({ t, lang }) {
             <div className="font-display text-[32px] lg:text-[40px] font-bold text-slate-900 dark:text-white leading-none">
               <AnimatedNumber value={STATS.users} play={true} format={n => new Intl.NumberFormat(lang).format(Math.floor(n))} />
             </div>
-            <div className="text-[13px] text-slate-500 mt-1">{t.contact.presence.members}</div>
+            <div className="text-[13px] text-slate-500 dark:text-slate-400 mt-1">{t.contact.presence.members}</div>
           </div>
           <div>
             <div className="font-display text-[32px] lg:text-[40px] font-bold text-slate-900 dark:text-white leading-none">
               <AnimatedNumber value={STATS.co2} play={true} format={n => new Intl.NumberFormat(lang).format(Math.floor(n))} />
             </div>
-            <div className="text-[13px] text-slate-500 mt-1">{t.contact.presence.co2}</div>
+            <div className="text-[13px] text-slate-500 dark:text-slate-400 mt-1">{t.contact.presence.co2}</div>
           </div>
         </div>
       </SpotlightCard>
@@ -305,7 +305,7 @@ export function BentoTimeline({ t, lang }) {
   return (
     <TiltCard tiltMaxAngleX={4} tiltMaxAngleY={4} className="h-full">
       <SpotlightCard className="h-full rounded-3xl bg-white/60 dark:bg-[#0b1220]/60 backdrop-blur-3xl border border-white/50 dark:border-white/10 p-8 flex flex-col" color="rgba(14,165,233,0.1)">
-        <div className="text-[12px] font-bold text-slate-400 uppercase tracking-widest mb-6">{t.contact.nextTitle}</div>
+        <div className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-6">{t.contact.nextTitle}</div>
         <div className="flex-1 relative flex flex-col justify-center">
           <span aria-hidden="true" className="absolute left-[11px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-emerald-500/50 via-cyan-500/30 to-transparent rounded-full" />
           <ol className="space-y-6 relative z-10">
@@ -316,7 +316,7 @@ export function BentoTimeline({ t, lang }) {
                   {i + 1}
                 </span>
                 <div className="text-[14px] font-bold text-slate-900 dark:text-slate-100">{step.t}</div>
-                <div className="text-[12px] text-slate-500 leading-relaxed mt-0.5">{step.d}</div>
+                <div className="text-[12px] text-slate-500 dark:text-slate-400 leading-relaxed mt-0.5">{step.d}</div>
               </li>
             ))}
           </ol>
@@ -336,11 +336,11 @@ export function BentoSocial({ lang }) {
   return (
     <TiltCard tiltMaxAngleX={4} tiltMaxAngleY={4} className="h-full">
       <SpotlightCard className="h-full rounded-3xl bg-white/60 dark:bg-[#0b1220]/60 backdrop-blur-3xl border border-white/50 dark:border-white/10 p-8 flex flex-col justify-between" color="rgba(99,102,241,0.1)">
-        <div className="text-[12px] font-bold text-slate-400 uppercase tracking-widest">{isTr ? 'Bizi Takip Edin' : 'Follow Us'}</div>
+        <div className="text-[12px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">{isTr ? 'Bizi Takip Edin' : 'Follow Us'}</div>
         <div className="flex gap-4 mt-6">
           {socials.map(s => (
             <div key={s.name} className="flex-1 bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-white/10 rounded-2xl p-4 flex flex-col items-center justify-center gap-3">
-              <svg viewBox="0 0 24 24" className="h-6 w-6 text-slate-400" fill="currentColor" aria-hidden="true"><path d={s.icon}/></svg>
+              <svg viewBox="0 0 24 24" className="h-6 w-6 text-slate-500 dark:text-slate-400" fill="currentColor" aria-hidden="true"><path d={s.icon}/></svg>
               <span className="text-[12px] font-bold text-slate-900 dark:text-white">{s.name}</span>
             </div>
           ))}
