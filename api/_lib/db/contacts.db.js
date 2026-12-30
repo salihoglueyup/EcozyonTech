@@ -1,6 +1,8 @@
 // DB-backed contacts — the persistence layer for the CMS Contacts Tab.
 import { ensureSchema as ensurePostsSchema } from './posts.db.js';
 
+import { retentionCutoff } from './retention.js';
+
 export const isConfigured = (env = process.env) => Boolean(env.DATABASE_URL);
 
 let _sql; // memoized neon tagged-template client
@@ -34,14 +36,26 @@ export async function ensureSchema(env = process.env) {
   return true;
 }
 
+// A failed clean-up must not lose the submission or hide the list.
+async function purge(sql, env) {
+  const cutoff = retentionCutoff(env);
+  if (!cutoff) return;
+  try {
+    await sql`DELETE FROM contacts WHERE created_at < ${cutoff}`;
+  } catch (err) {
+    console.error('[contacts-db] retention purge failed', err);
+  }
+}
+
 export async function createContact(data, env = process.env) {
   const sql = await getSql(env);
   if (!sql) {
-    console.log('[contacts-db] db unconfigured, skipping insert', data);
+    console.log('[contacts-db] db unconfigured, skipping insert');
     return null;
   }
   
   await ensureSchema(env);
+  await purge(sql, env);
 
   const rows = await sql`
     INSERT INTO contacts (name, company, email, purpose, message, status)
@@ -53,6 +67,7 @@ export async function createContact(data, env = process.env) {
 export async function listAll(env = process.env) {
   const sql = await getSql(env);
   if (!sql) return [];
+  await purge(sql, env);
   const rows = await sql`
     SELECT id, name, company, email, purpose, message, status, created_at
     FROM contacts ORDER BY created_at DESC`;

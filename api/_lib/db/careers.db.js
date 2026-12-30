@@ -1,5 +1,7 @@
 import { ensureSchema as ensurePostsSchema } from './posts.db.js';
 
+import { retentionCutoff } from './retention.js';
+
 export const isConfigured = (env = process.env) => Boolean(env.DATABASE_URL);
 
 let _sql; // memoized neon tagged-template client
@@ -30,14 +32,26 @@ export async function ensureSchema(env = process.env) {
   return true;
 }
 
+// A failed clean-up must not lose the submission or hide the list.
+async function purge(sql, env) {
+  const cutoff = retentionCutoff(env);
+  if (!cutoff) return;
+  try {
+    await sql`DELETE FROM job_applications WHERE created_at < ${cutoff}`;
+  } catch (err) {
+    console.error('[careers-db] retention purge failed', err);
+  }
+}
+
 export async function createApplication(data, env = process.env) {
   const sql = await getSql(env);
   if (!sql) {
-    console.log('[careers-db] db unconfigured, skipping insert', data);
+    console.log('[careers-db] db unconfigured, skipping insert');
     return null;
   }
   
   await ensureSchema(env);
+  await purge(sql, env);
 
   const rows = await sql`
     INSERT INTO job_applications (name, email, role, note, company_website, status)
@@ -49,6 +63,7 @@ export async function createApplication(data, env = process.env) {
 export async function listAll(env = process.env) {
   const sql = await getSql(env);
   if (!sql) return [];
+  await purge(sql, env);
   const rows = await sql`
     SELECT id, name, email, role, note, company_website, status, created_at
     FROM job_applications ORDER BY created_at DESC`;

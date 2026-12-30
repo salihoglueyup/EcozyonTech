@@ -3,6 +3,8 @@
 import { createContact } from '../db/contacts.db.js';
 import { createApplication } from '../db/careers.db.js';
 import { addSubscriber } from '../db/newsletter.db.js';
+import { isConfigured, recordAttempt } from '../db/login-attempts.db.js';
+import { confirmToken, confirmUrl } from './unsubscribe.js';
 
 const EMAIL_RE = /^[\w.+-]+@[\w-]+\.[\w.-]+$/;
 
@@ -13,15 +15,17 @@ function json(status, body) {
 }
 
 // ── Rate limiting ──────────────────────────────────────────────────────────
-// Soft per-IP sliding window. Module-scoped Map persists for the lifetime
-// of a serverless instance, so this is best-effort — Vercel may spin up
-// multiple instances and a determined attacker can cycle IPs. Good enough
-// to deflect honest flooding (refresh-spamming the submit button).
+// Sliding window per caller. With a database `limit` counts across instances;
+// otherwise `checkRate` counts in this instance's memory, which is best-effort.
+// Either way a caller who cycles addresses gets through.
 export const WINDOWS = {
   contact:    { ms: 60_000, max: 5 },
   newsletter: { ms: 60_000, max: 3 },
   apply:      { ms: 60_000, max: 3 },
   login:      { ms: 15 * 60_000, max: 5 }, // admin sign-in attempts
+  confirm:    { ms: 15 * 60_000, max: 2 }, // confirmation mails to one address
+  vitals:     { ms: 60_000, max: 60 },
+  telemetry:  { ms: 60_000, max: 60 },
 };
 const HITS = new Map(); // key: `${kind}:${ip}` → array of timestamps
 
@@ -55,6 +59,26 @@ export function checkRate(kind, ip, now = Date.now()) {
 
 export function _resetRateLimits() {
   HITS.clear(); // test-only helper, exported for unit tests
+}
+
+export const ipOf = (req) =>
+  (req.headers['x-forwarded-for'] || '').split(',')[0].trim() ||
+  req.socket?.remoteAddress ||
+  '';
+
+/**
+ * checkRate, counted in the database when there is one. A database failure falls
+ * back to memory, so it can neither lift the limit nor block everyone.
+ */
+export async function limit(kind, caller, env = process.env) {
+  if (caller && isConfigured(env)) {
+    try {
+      return await withTimeout(recordAttempt(`${kind}:${caller}`, WINDOWS[kind], env), 3_000);
+    } catch (err) {
+      console.error(`[rate:${kind}] store failed`, err);
+    }
+  }
+  return checkRate(kind, caller);
 }
 
 /**
@@ -120,7 +144,7 @@ export function processNewsletter(input = {}) {
  */
 export async function deliver(kind, data, env = process.env) {
   if (!env.RESEND_API_KEY || !env.CONTACT_TO) {
-    console.log(`[forms:${kind}] no email sent (RESEND_API_KEY or CONTACT_TO missing), payload:`, data);
+    console.log(`[forms:${kind}] no email sent (RESEND_API_KEY or CONTACT_TO missing)`);
     return { delivered: false, demo: true };
   }
   const res = await fetch('https://api.resend.com/emails', {
@@ -143,10 +167,10 @@ export async function deliver(kind, data, env = process.env) {
 // A database or mail service that hangs must not keep the visitor waiting until
 // the platform kills the request.
 const TIMEOUT_MS = 8_000;
-function withTimeout(promise) {
+function withTimeout(promise, ms = TIMEOUT_MS) {
   let timer;
   const late = new Promise((_, reject) => {
-    timer = setTimeout(() => reject(new Error('timeout')), TIMEOUT_MS);
+    timer = setTimeout(() => reject(new Error('timeout')), ms);
   });
   return Promise.race([promise, late]).finally(() => clearTimeout(timer));
 }
@@ -158,6 +182,35 @@ const SAVE = {
   newsletter: (data, env) => addSubscriber(data.email, env),
 };
 
+// Double opt-in needs somewhere to keep the pending address, a verified sender
+// (the test sender only reaches the account owner) and a secret for the link.
+const needsConfirmation = (env) =>
+  Boolean(env.DATABASE_URL && env.RESEND_API_KEY && env.CONTACT_FROM && confirmToken('x', env));
+
+// True when the visitor can be told to check their inbox. The answer is the same
+// for an address already on the list, so the form does not reveal who is.
+async function subscribePending(email, env) {
+  const row = await addSubscriber(email, env, { pending: true });
+  if (row?.confirmed) return true;
+  // Caps how often one inbox can be mailed by someone typing its address.
+  if (!(await limit('confirm', email, env)).ok) return true;
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${env.RESEND_API_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: env.CONTACT_FROM,
+      to: email,
+      subject: 'Bülten aboneliğini onayla / Confirm your subscription',
+      text: `Aboneliği tamamlamak için bağlantıyı aç / Open this link to finish subscribing:\n${confirmUrl(email, env)}\n\nBu isteği sen yapmadıysan bir şey yapman gerekmez. / If you did not ask for this, ignore it.`,
+    }),
+  });
+  if (!res.ok) console.error(`[forms:newsletter] Resend refused the confirmation: ${res.status}`);
+  return res.ok;
+}
+
 /**
  * Shared HTTP entry used by both the Vercel adapter and the dev middleware.
  * Answers ok only when the submission was saved or emailed; otherwise 503, so a
@@ -168,7 +221,7 @@ export async function handle(kind, method, body, env, ip) {
   if (method !== 'POST') {
     return json(405, { ok: false, error: 'method_not_allowed' });
   }
-  const rate = checkRate(kind, ip);
+  const rate = await limit(kind, ip, env);
   if (!rate.ok) {
     return json(429, {
       ok: false,
@@ -181,6 +234,16 @@ export async function handle(kind, method, body, env, ip) {
   const result = process(body || {});
   if (result.status === 200 && result.body.data) {
     const { data } = result.body;
+    if (kind === 'newsletter' && needsConfirmation(env)) {
+      try {
+        if (await withTimeout(subscribePending(data.email, env))) {
+          return json(200, { ...result.body, confirm: true });
+        }
+      } catch (err) {
+        console.error('[forms:newsletter] confirmation error', err);
+      }
+      return json(503, { ok: false, error: 'not_saved' });
+    }
     let saved = false;
     let sent = false;
     // Separate try blocks: a database failure must not stop the email.

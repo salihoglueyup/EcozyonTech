@@ -13,8 +13,7 @@ import {
   revokeSessions,
 } from './session.js';
 import { decodeSecret, redeemCode } from './totp.js';
-import { checkRate, WINDOWS } from '../handlers/forms.js';
-import { isConfigured, recordAttempt } from '../db/login-attempts.db.js';
+import { limit } from '../handlers/forms.js';
 
 export const MIN_PASSWORD_LENGTH = 12;
 
@@ -24,24 +23,11 @@ const json = (status, body, headers = {}) => ({ status, headers, body });
 const digest = (s) => createHash('sha256').update(s).digest();
 const sameText = (a, b) => timingSafeEqual(digest(a), digest(b));
 
-// Counted in the database when there is one; a database failure falls back to
-// this instance's memory so it can neither lift the limit nor lock the admin out.
-async function loginRate(ip, env) {
-  if (ip && isConfigured(env)) {
-    try {
-      return await recordAttempt(ip, WINDOWS.login, env);
-    } catch (err) {
-      console.error('[login] rate limit store failed', err);
-    }
-  }
-  return checkRate('login', ip);
-}
-
 /** POST /api/admin/login with `{ email, password, code? }`. */
 export async function handleLogin(method, body, env = process.env, ip) {
   if (method !== 'POST') return json(405, { ok: false, error: 'method_not_allowed' });
 
-  const rate = await loginRate(ip, env);
+  const rate = await limit('login', ip, env);
   if (!rate.ok) {
     return json(429, { ok: false, error: 'rate_limited', retryAfterMs: rate.retryAfterMs });
   }

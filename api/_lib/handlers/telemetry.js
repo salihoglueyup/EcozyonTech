@@ -3,6 +3,8 @@
 // beacon payload and forwards it to a pluggable sink (env-configured webhook),
 // mirroring the vitals reporter: works in demo mode with no secrets.
 
+import { checkRate } from './forms.js';
+
 const NAME_RE = /^[a-z0-9_]+$/i;
 const MAX_PROPS = 12;
 
@@ -49,8 +51,10 @@ export async function forwardEvent(event, env = process.env) {
 
 // Shared HTTP entry. Beacons are fire-and-forget, so a valid event acks with
 // 204 (no body) to stay cheap; invalid payloads get a 422 for direct callers.
-export async function handleEvent(method, body, env = process.env) {
+export async function handleEvent(method, body, env = process.env, ip) {
   if (method !== 'POST') return json(405, { ok: false, error: 'method_not_allowed' });
+  // Counted in memory only: a database write per beacon would cost more than a flood.
+  if (!checkRate('telemetry', ip).ok) return json(429, { ok: false, error: 'rate_limited' });
   const result = processEvent(body || {});
   if (result.status !== 200) return result;
   try {

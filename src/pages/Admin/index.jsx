@@ -507,7 +507,10 @@ function Dashboard({ a, login, onLogout }) {
           <ul className="space-y-2">
             {newsletter?.map(n => (
               <li key={n.id} className="flex justify-between items-center rounded-2xl eco-card p-4">
-                <div className="font-mono text-[13px] text-slate-900 dark:text-slate-100">{n.email}</div>
+                <div className="font-mono text-[13px] text-slate-900 dark:text-slate-100">
+                  {n.email}
+                  {n.confirmed_at === null && <span className="ml-2 text-[11px] text-amber-700 dark:text-amber-300">onay bekliyor</span>}
+                </div>
                 <div className="flex items-center gap-4">
                   <div className="text-[11px] text-slate-400">{new Date(n.created_at).toLocaleDateString()}</div>
                   <button onClick={() => handleDelete(n.id, 'newsletter')} className="text-[12.5px] text-rose-500 hover:underline">Sil</button>

@@ -3,6 +3,8 @@
 // and forwards it to a pluggable sink (env-configured webhook), mirroring the
 // forms deliver() pattern: works in demo mode with no secrets.
 
+import { checkRate } from './forms.js';
+
 const NAMES = new Set(['CLS', 'FCP', 'INP', 'LCP', 'TTFB']);
 const RATINGS = new Set(['good', 'needs-improvement', 'poor']);
 
@@ -52,8 +54,10 @@ export async function forwardVitals(metric, env = process.env) {
 
 // Shared HTTP entry. Beacons are fire-and-forget, so a valid metric acks with
 // 204 (no body) to stay cheap; invalid payloads get a 422 for direct callers.
-export async function handleVitals(method, body, env = process.env) {
+export async function handleVitals(method, body, env = process.env, ip) {
   if (method !== 'POST') return json(405, { ok: false, error: 'method_not_allowed' });
+  // Counted in memory only: a database write per beacon would cost more than a flood.
+  if (!checkRate('vitals', ip).ok) return json(429, { ok: false, error: 'rate_limited' });
   const result = processVitals(body || {});
   if (result.status !== 200) return result;
   try {

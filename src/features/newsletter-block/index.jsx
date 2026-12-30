@@ -8,7 +8,7 @@ import { useApp } from '@/app/providers/AppProvider';
 export function NewsletterBlock() {
   const { lang } = useApp();
   const tr = lang === 'tr';
-  const { email, setEmail, hp, setHp, status, error, invalid, onSubmit, reset } = useNewsletter(ECO_I18N[lang]);
+  const { email, setEmail, hp, setHp, status, error, invalid, onSubmit, reset, confirm } = useNewsletter(ECO_I18N[lang]);
   const fieldId = useId();
   const msgId = useId();
 
@@ -46,10 +46,14 @@ export function NewsletterBlock() {
                     <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
                   </div>
                   <h4 className="text-white font-medium text-[16px] mb-1">
-                    {tr ? 'Abone oldun, teşekkürler!' : 'Subscribed, thank you!'}
+                    {confirm
+                      ? tr ? 'Bir adım kaldı' : 'One step left'
+                      : tr ? 'Abone oldun, teşekkürler!' : 'Subscribed, thank you!'}
                   </h4>
                   <p className="text-slate-300 text-[13px]">
-                    {tr ? 'Bülten bu adrese gelecek.' : 'The newsletter will come to this address.'}
+                    {confirm
+                      ? tr ? 'Onay bağlantısı için e-postana bak.' : 'Check your inbox for the confirmation link.'
+                      : tr ? 'Bülten bu adrese gelecek.' : 'The newsletter will come to this address.'}
                   </p>
                   <button
                     type="button"
