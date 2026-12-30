@@ -55,18 +55,18 @@ ekran okuyucu denenmedi. Bu yüzden "tüm hatalar" garantisi yoktur; Faz 16 yeni
 - **Bitti:** belge `main`'de, `git status` temiz.
 
 ## Faz 1 — Alan adı ve SEO temeli 🔴
-- [ ] **F1.1** 🔴 [D] `SITE.url = https://ecozyon.tech` (`src/core/config/site.js:6`), ama o adres bu siteyi
+- [x] **F1.1** 🔴 [D] `SITE.url = https://ecozyon.tech` (`src/core/config/site.js:6`), ama o adres bu siteyi
   sunmuyor: WordPress.com'da **"Private Site"** dönüyor. Canlı `ecozyon-tech.vercel.app` sayfalarının
   canonical'ı, `og:image`'ı, sitemap'i ve JSON-LD'si oraya işaret ediyor.
   Etki: arama motoru canlı siteyi asıl adres saymaz; sosyal medya önizleme görselleri yüklenmez;
   LinkedIn paylaşımı (`social.js postUrl`) kapalı siteye gider; bülten bağlantıları yedek adres olarak
   onu kullanabilir (`unsubscribe.js linkFor`).
-- [ ] **F1.2** Karar (sende): (a) `ecozyon.tech` Vercel'e bağlanır (DNS sende) **ya da**
+- [x] **F1.2** Karar (sende): (a) `ecozyon.tech` Vercel'e bağlanır (DNS sende) **ya da**
   (b) `SITE.url` geçici olarak `https://ecozyon-tech.vercel.app` olur.
-- [ ] **F1.3** Kararı uygula: `site.js`, `index.html` (JSON-LD, meta), testlerdeki beklenen adresler.
+- [x] **F1.3** Kararı uygula: `site.js`, `index.html` (JSON-LD, meta), testlerdeki beklenen adresler.
   Adres tek kaynaktan gelsin; derlemede `SITE_URL` ile ezilebilsin.
-- [ ] **F1.4** 🟡 [K] `index.html` `sameAs` kendi adresini gösteriyor; gerçek sosyal adresler yoksa kaldır.
-- [ ] **F1.5** 🟡 [?] `hello@ecozyon.tech` ve sayfalardaki diğer e-postalar gerçekten teslim alıyor mu?
+- [x] **F1.4** 🟡 [K] `index.html` `sameAs` kendi adresini gösteriyor; gerçek sosyal adresler yoksa kaldır.
+- [ ] **F1.5** 🟡 [?] (alan adının posta kayıtları var; kutunun teslim aldığı denenmedi) `hello@ecozyon.tech` ve sayfalardaki diğer e-postalar gerçekten teslim alıyor mu?
 - **Test:** derlenen HTML'de canonical/og/sitemap tek ve doğru adres; canlıda `og:image` 200 ve görsel.
 - **Bitti:** canlı sayfanın canonical'ı yine bu siteyi açıyor.
 

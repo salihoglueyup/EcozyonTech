@@ -29,7 +29,7 @@ describe('ogCardSvg', () => {
     const svg = ogCardSvg({ title: 'Hello' });
     expect(svg).toContain('viewBox="0 0 1200 630"');
     expect(svg).toContain('Ecozyon Tech'); // default eyebrow
-    expect(svg).toContain('ECOZYON.TECH'); // default footer
+    expect(svg).toContain('ECOZYON-TECH.VERCEL.APP'); // default footer
     expect(svg).toContain('Hello');
   });
 

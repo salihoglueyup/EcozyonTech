@@ -2,8 +2,11 @@
 
 export const SITE = {
   name: 'Ecozyon Tech',
-  domain: 'ecozyon.tech',
-  url: 'https://ecozyon.tech',
+  // The address that serves the site. index.html, the sitemap, canonical links,
+  // social cards and the API docs follow it; change these two lines together
+  // once ecozyon.tech points here.
+  domain: 'ecozyon-tech.vercel.app',
+  url: 'https://ecozyon-tech.vercel.app',
   email: 'hello@ecozyon.tech',
   description:
     'Ecozyon Tech turns individual and corporate sustainability into measurable, practical habits with wearable technology and smart AI.',

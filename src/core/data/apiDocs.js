@@ -2,8 +2,10 @@
 // request/response shapes mirror api/_lib/forms.js + api/_lib/vitals.js so the
 // docs stay truthful. Bilingual where it helps; field/type tokens stay literal.
 
+import { SITE } from '../config/site.js';
+
 export const API_INTRO = {
-  baseUrl: 'https://ecozyon.tech',
+  baseUrl: SITE.url,
   contentType: 'application/json',
   notes: {
     tr: 'Tüm uçlar POST kabul eder ve JSON gövde bekler. Formlar IP başına oran sınırlamasına tabidir; gizli bir `company_website` honeypot alanı doldurulursa istek sessizce başarılı sayılır (bot koruması). Form ne kaydedilebilir ne de e-postayla iletilebilirse 503 döner.',
@@ -30,7 +32,7 @@ export const ENDPOINTS = [
       { status: 429, label: { tr: 'Oran sınırı', en: 'Rate limited' }, body: '{ "ok": false, "error": "rate_limited", "retryAfterMs": 42000 }' },
       { status: 503, label: { tr: 'Kaydedilemedi', en: 'Not saved' }, body: '{ "ok": false, "error": "not_saved" }' },
     ],
-    curl: `curl -X POST https://ecozyon.tech/api/contact \\
+    curl: `curl -X POST ${SITE.url}/api/contact \\
   -H "Content-Type: application/json" \\
   -d '{"name":"Ada","company":"Acme","email":"ada@acme.co","message":"Merhaba"}'`,
   },
@@ -48,7 +50,7 @@ export const ENDPOINTS = [
       { status: 429, label: { tr: 'Oran sınırı', en: 'Rate limited' }, body: '{ "ok": false, "error": "rate_limited" }' },
       { status: 503, label: { tr: 'Kaydedilemedi', en: 'Not saved' }, body: '{ "ok": false, "error": "not_saved" }' },
     ],
-    curl: `curl -X POST https://ecozyon.tech/api/newsletter \\
+    curl: `curl -X POST ${SITE.url}/api/newsletter \\
   -H "Content-Type: application/json" \\
   -d '{"email":"ada@acme.co"}'`,
   },
@@ -69,7 +71,7 @@ export const ENDPOINTS = [
       { status: 429, label: { tr: 'Oran sınırı', en: 'Rate limited' }, body: '{ "ok": false, "error": "rate_limited" }' },
       { status: 503, label: { tr: 'Kaydedilemedi', en: 'Not saved' }, body: '{ "ok": false, "error": "not_saved" }' },
     ],
-    curl: `curl -X POST https://ecozyon.tech/api/apply \\
+    curl: `curl -X POST ${SITE.url}/api/apply \\
   -H "Content-Type: application/json" \\
   -d '{"name":"Ada","email":"ada@acme.co","role":"senior-frontend"}'`,
   },
@@ -88,7 +90,7 @@ export const ENDPOINTS = [
       { status: 204, label: { tr: 'Kabul edildi (gövdesiz)', en: 'Accepted (no body)' }, body: '' },
       { status: 422, label: { tr: 'Geçersiz metrik', en: 'Invalid metric' }, body: '{ "ok": false, "error": "bad_value" }' },
     ],
-    curl: `curl -X POST https://ecozyon.tech/api/vitals \\
+    curl: `curl -X POST ${SITE.url}/api/vitals \\
   -H "Content-Type: application/json" \\
   -d '{"name":"LCP","value":1840,"rating":"good","path":"/"}'`,
   },

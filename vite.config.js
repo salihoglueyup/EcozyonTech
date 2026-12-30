@@ -1,5 +1,6 @@
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vite'
+import { SITE } from './src/core/config/site.js'
 import react from '@vitejs/plugin-react'
 import { handle } from './api/_lib/handlers/forms.js'
 import { handleVitals } from './api/_lib/handlers/vitals.js'
@@ -90,8 +91,16 @@ function devApi() {
 }
 
 // https://vite.dev/config/
+// index.html has no access to site.js, so the address is filled in here.
+function siteUrl() {
+  return {
+    name: 'site-url',
+    transformIndexHtml: { order: 'pre', handler: (html) => html.replaceAll('%SITE_URL%', SITE.url) },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), devApi()],
+  plugins: [react(), devApi(), siteUrl()],
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
