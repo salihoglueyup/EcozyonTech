@@ -71,12 +71,12 @@ ekran okuyucu denenmedi. Bu yüzden "tüm hatalar" garantisi yoktur; Faz 16 yeni
 - **Bitti:** canlı sayfanın canonical'ı yine bu siteyi açıyor.
 
 ## Faz 2 — Bağımlılıklar
-- [ ] **F2.1** 🟡 [D] Açık Dependabot PR'ları #14–#21. Tek dalda, her biri ayrı commit.
-- [ ] **F2.2** Actions v7 (#14–16); küçük/yama grubu (#17).
-- [ ] **F2.3** jest-axe 11 (#18), jsdom 31 (#19): sürüm notu Context7'den; testler.
-- [ ] **F2.4** 🟠 [D] web-vitals 6 (#20) `verify`'da düşüyor: `src/core/lib/vitals.js` uyarlanır; makul
+- [x] **F2.1** 🟡 [D] Açık Dependabot PR'ları #14–#21. Tek dalda, her biri ayrı commit.
+- [x] **F2.2** Actions v7 (#14–16); küçük/yama grubu (#17).
+- [x] **F2.3** jest-axe 11 (#18), jsdom 31 (#19): sürüm notu Context7'den; testler.
+- [x] **F2.4** 🟠 [D] web-vitals 6 (#20) `verify`'da düşüyor: `src/core/lib/vitals.js` uyarlanır; makul
   değilse 5'te kalır, gerekçe yazılır.
-- [ ] **F2.5** Inter 6 (#21): yazı tipi görünümü `npm run e2e:visual` ile ve tarayıcıda karşılaştırılır
+- [x] **F2.5** Inter 6 (#21): yazı tipi görünümü `npm run e2e:visual` ile ve tarayıcıda karşılaştırılır
   (`public/fonts/` elle tutulan kopyalar da kontrol edilir).
 - **Bitti:** 8 PR kapalı ya da gerekçeli açık; `npm audit` 0.
 

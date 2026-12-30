@@ -2,7 +2,6 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import './index.css'
 import App from './app/App.jsx'
-import { registerVitals } from './core/lib/vitals.js'
 
 const root = document.getElementById('root')
 const tree = (
@@ -21,7 +20,9 @@ if (root.firstElementChild) {
   createRoot(root).render(tree)
 }
 
-registerVitals()
+// Loaded after the app: measuring must not weigh on the first paint. The browser
+// buffers the entries, so nothing is missed.
+import('./core/lib/vitals.js').then((vitals) => vitals.registerVitals())
 
 // Register the service worker for offline support — production only, so dev
 // never serves stale cached assets. Best-effort: failures are non-fatal.
