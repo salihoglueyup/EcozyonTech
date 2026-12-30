@@ -100,7 +100,7 @@ describe('jobs', () => {
   });
 
   it('gives the public an empty list on a new database', async () => {
-    expect(await jobs.handleJobs('GET', env)).toEqual({ status: 200, body: { ok: true, jobs: [] } });
+    expect(await jobs.handleJobs('GET', env)).toMatchObject({ status: 200, body: { ok: true, jobs: [] } });
   });
 });
 

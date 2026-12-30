@@ -13,6 +13,7 @@ import { JOBS, jobTeams, filterByTeam, searchJobs, jobById } from '@/core/data/j
 import { useAllJobs } from '@/core/hooks/useAllJobs';
 import { CultureGrid } from '@/features/culture-grid';
 import { formError } from '@/core/lib/formError';
+import { LIMITS } from '@/core/config/formLimits';
 
 const meta = routeByKey('careers');
 const TEAMS = jobTeams(JOBS);
@@ -332,6 +333,7 @@ function ApplyModal({ job, lang, t, onClose, onShare }) {
                 <label htmlFor="apply-name" className="block text-[12px] font-medium text-slate-700 dark:text-slate-300 mb-1">{c.nameLabel}</label>
                 <input
                   id="apply-name" type="text" required value={name}
+                  maxLength={LIMITS.name}
                   onChange={(e) => { setName(e.target.value); clearError(); }}
                   placeholder={c.nameP}
                   className="w-full rounded-xl bg-white dark:bg-white/[.04] border border-slate-900/[.12] dark:border-white/[.1] px-3.5 py-2.5 text-[13.5px] text-slate-800 dark:text-slate-200 outline-none focus:border-cyan-500/50 placeholder:text-slate-400"
@@ -341,6 +343,7 @@ function ApplyModal({ job, lang, t, onClose, onShare }) {
                 <label htmlFor="apply-email" className="block text-[12px] font-medium text-slate-700 dark:text-slate-300 mb-1">{c.emailLabel}</label>
                 <input
                   id="apply-email" type="email" required value={email}
+                  maxLength={LIMITS.email}
                   onChange={(e) => { setEmail(e.target.value); clearError(); }}
                   placeholder={c.emailP}
                   aria-invalid={badEmail}
@@ -351,7 +354,7 @@ function ApplyModal({ job, lang, t, onClose, onShare }) {
               <div>
                 <label htmlFor="apply-note" className="block text-[12px] font-medium text-slate-700 dark:text-slate-300 mb-1">{c.noteLabel}</label>
                 <textarea
-                  id="apply-note" rows={3} maxLength={2000} value={note}
+                  id="apply-note" rows={3} maxLength={LIMITS.message} value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder={c.noteP}
                   className="w-full resize-none rounded-xl bg-white dark:bg-white/[.04] border border-slate-900/[.12] dark:border-white/[.1] px-3.5 py-2.5 text-[13.5px] text-slate-800 dark:text-slate-200 outline-none focus:border-cyan-500/50 placeholder:text-slate-400"

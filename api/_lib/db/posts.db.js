@@ -245,6 +245,22 @@ export async function remove(id, env = process.env, injected) {
   return rows.length > 0;
 }
 
+let schema; // the public reads set the tables up once per instance, not per visit
+function schemaReady(env) {
+  schema ??= ensureSchema(env).catch((err) => {
+    schema = undefined;
+    throw err;
+  });
+  return schema;
+}
+export const _forgetSchema = () => {
+  schema = undefined; // test-only
+};
+
+// The CDN may answer for a minute, and for ten more while it fetches a new copy.
+const SHARED = { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=600' };
+const UNCACHED = { 'Cache-Control': 'no-store' };
+
 // ── Public HTTP handler (shared by the Vercel fn + the Vite dev middleware) ──
 
 /**
@@ -261,15 +277,25 @@ export async function handlePosts(method, query = {}, cookieHeader = '', env = p
   // Drafts stay hidden when the sign-out state cannot be read.
   const isPreview = Boolean(session) && !(await isRevoked(session, env).catch(() => true));
   const slug = query.slug;
+  // A preview shows drafts to one person: no shared cache may keep it.
+  const headers = query.preview === 'true' ? UNCACHED : SHARED;
 
-  if (slug) {
-    const post = await getBySlug(slug, env);
-    if (!post || (post.status !== 'published' && !isPreview)) {
-      return { status: 404, body: { ok: false, error: 'not_found' } };
+  try {
+    await schemaReady(env);
+    if (slug) {
+      const post = await getBySlug(slug, env);
+      if (!post || (post.status !== 'published' && !isPreview)) {
+        return { status: 404, body: { ok: false, error: 'not_found' }, headers: UNCACHED };
+      }
+      return { status: 200, body: { ok: true, post }, headers };
     }
-    return { status: 200, body: { ok: true, post } };
+    const posts = isPreview ? await listAll(env) : await listPublished(env);
+    return { status: 200, body: { ok: true, posts }, headers };
+  } catch (err) {
+    console.error('[posts] read error', err);
+    // The list falls back to the static posts; one post cannot be called missing.
+    return slug
+      ? { status: 503, body: { ok: false, error: 'unavailable' }, headers: UNCACHED }
+      : { status: 200, body: { ok: true, posts: [] }, headers: UNCACHED };
   }
-  
-  const posts = isPreview ? await listAll(env) : await listPublished(env);
-  return { status: 200, body: { ok: true, posts } };
 }

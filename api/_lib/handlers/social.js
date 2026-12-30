@@ -54,6 +54,7 @@ export async function publishToLinkedIn(post, env = process.env, fetchImpl = fet
         'X-Restli-Protocol-Version': '2.0.0',
       },
       body: JSON.stringify(body),
+      signal: AbortSignal.timeout(8_000),
     });
     if (!res.ok) {
       return { provider: 'linkedin', posted: false, error: `http_${res.status}` };

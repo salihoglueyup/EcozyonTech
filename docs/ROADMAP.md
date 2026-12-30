@@ -93,19 +93,19 @@ ekran okuyucu denenmedi. Bu yüzden "tüm hatalar" garantisi yoktur; Faz 16 yeni
 - **Sınır:** PGlite Neon HTTP sürücüsü değildir (`bigint`/tarih dönüşü farklı olabilir) → F15.4.
 
 ## Faz 4 — Herkese açık API
-- [ ] **F4.1** 🟠 [K] `handlePosts` (`db/posts.db.js`) hata yakalamıyor ve `ensureSchema` çağırmıyor:
+- [x] **F4.1** 🟠 [K] `handlePosts` (`db/posts.db.js`) hata yakalamıyor ve `ensureSchema` çağırmıyor:
   tablosu henüz olmayan yeni veritabanında ya da kesintide `/api/posts` 500 döner. `handleJobs` gibi boş
   listeye düş; `?slug=` için 404/503 ayrımı yap.
-- [ ] **F4.2** 🟡 [K] `handleJobs` her ziyaretçi isteğinde `CREATE TABLE IF NOT EXISTS` çalıştırıyor.
+- [x] **F4.2** 🟡 [K] `handleJobs` her ziyaretçi isteğinde `CREATE TABLE IF NOT EXISTS` çalıştırıyor.
   Örnek başına bir kez (memo) ya da yalnız admin yolunda.
-- [ ] **F4.3** 🟡 [K] `/api/posts`, `/api/jobs` için önbellek başlığı yok: her görüntüleme fonksiyon +
+- [x] **F4.3** 🟡 [K] `/api/posts`, `/api/jobs` için önbellek başlığı yok: her görüntüleme fonksiyon +
   DB çağrısı. `s-maxage` + `stale-while-revalidate` (önizleme ve çerezli istek hariç).
-- [ ] **F4.4** 🟡 [K] `forwardVitals`, `forwardEvent`, takım e-postası, Deploy Hook ve LinkedIn
+- [x] **F4.4** 🟡 [K] `forwardVitals`, `forwardEvent`, takım e-postası, Deploy Hook ve LinkedIn
   `fetch`'lerinde süre sınırı yok/eksik → `AbortSignal.timeout`.
-- [ ] **F4.5** ⚪ [?] İstek gövdesi boyutu yalnız platform sınırına bağlı; yanlış `Content-Type` ile
+- [x] **F4.5** ⚪ [?] İstek gövdesi boyutu yalnız platform sınırına bağlı; yanlış `Content-Type` ile
   metin gövde gelince davranışı test et.
-- [ ] **F4.6** ⚪ [K] `clamp` uzun alanı sessizce kesiyor; formda `maxLength` ile sunucu sınırları eşit olsun.
-- [ ] **F4.7** ⚪ [K] Bülten onayı kapalıyken aynı adres tekrar gelince takıma her seferinde e-posta gidiyor
+- [x] **F4.6** ⚪ [K] `clamp` uzun alanı sessizce kesiyor; formda `maxLength` ile sunucu sınırları eşit olsun.
+- [x] **F4.7** ⚪ [K] Bülten onayı kapalıyken aynı adres tekrar gelince takıma her seferinde e-posta gidiyor
   (`forms.js handle`). `existing` ise gönderme.
 - **Test:** her biri için handler testi (boş DB, atan sahte `sql`, zaman aşımı).
 

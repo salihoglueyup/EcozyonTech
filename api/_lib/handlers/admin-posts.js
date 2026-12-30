@@ -19,7 +19,7 @@ export async function firePublishSideEffects(post, env = process.env, fetchImpl 
   const results = {};
   if (env.DEPLOY_HOOK_URL && typeof fetchImpl === 'function') {
     try {
-      await fetchImpl(env.DEPLOY_HOOK_URL, { method: 'POST' });
+      await fetchImpl(env.DEPLOY_HOOK_URL, { method: 'POST', signal: AbortSignal.timeout(5_000) });
       results.deploy = true;
     } catch {
       results.deploy = false;

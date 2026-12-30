@@ -41,6 +41,7 @@ export async function forwardEvent(event, env = process.env) {
     const res = await fetch(env.TELEMETRY_WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(3_000),
       body: JSON.stringify(event),
     });
     return { forwarded: res.ok, demo: false };

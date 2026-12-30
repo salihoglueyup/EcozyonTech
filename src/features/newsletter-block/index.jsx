@@ -4,6 +4,7 @@ import { Reveal } from '@/shared/ui/useReveal';
 import { ECO_I18N } from '@/core/i18n/dictionary';
 import { useNewsletter } from '@/shared/ui/useNewsletter';
 import { useApp } from '@/app/providers/AppProvider';
+import { LIMITS } from '@/core/config/formLimits';
 
 export function NewsletterBlock() {
   const { lang } = useApp();
@@ -69,7 +70,8 @@ export function NewsletterBlock() {
                     <label htmlFor={fieldId} className="sr-only">{tr ? 'E-posta' : 'Email'}</label>
                     <input 
                       id={fieldId}
-                      type="email" 
+                      type="email"
+                      maxLength={LIMITS.email}
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}

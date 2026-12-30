@@ -139,7 +139,7 @@ describe('jobs store', () => {
 
   it('falls back to an empty public list when the database fails', async () => {
     db.error = new Error('down');
-    expect(await jobs.handleJobs('GET', env)).toEqual({ status: 200, body: { ok: true, jobs: [] } });
+    expect(await jobs.handleJobs('GET', env)).toMatchObject({ status: 200, body: { ok: true, jobs: [] } });
   });
 });
 

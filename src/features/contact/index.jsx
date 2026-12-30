@@ -7,6 +7,7 @@ import { SuccessCheck } from '@/shared/ui/SuccessCheck';
 import { AnimatedNumber } from '@/shared/ui/AnimatedNumber';
 import { STATS } from '@/pages/Contact';
 import { formError } from '@/core/lib/formError';
+import { LIMITS } from '@/core/config/formLimits';
 
 export function BentoForm({ t, lang }) {
   const [status, setStatus] = useState('idle');
@@ -117,6 +118,7 @@ export function BentoForm({ t, lang }) {
             <input
               type="text"
               aria-label={isTr ? 'Şirket' : 'Company'}
+              maxLength={LIMITS.company}
               placeholder={isTr ? 'Şirket' : 'Company'}
               value={formData.company}
               onChange={edit('company')}
@@ -125,6 +127,7 @@ export function BentoForm({ t, lang }) {
             <input
               type="text"
               aria-label={isTr ? 'İsim' : 'Name'}
+              maxLength={LIMITS.name}
               placeholder={isTr ? 'İsim' : 'Name'}
               value={formData.name}
               onChange={edit('name')}
@@ -133,6 +136,7 @@ export function BentoForm({ t, lang }) {
             <input
               type="email"
               aria-label={isTr ? 'E-posta' : 'Email'}
+              maxLength={LIMITS.email}
               placeholder={isTr ? 'E-posta' : 'Email'}
               value={formData.email}
               onChange={edit('email')}

@@ -149,6 +149,22 @@ export async function remove(id, env = process.env, injected) {
   return rows.length > 0;
 }
 
+let schema; // the public reads set the tables up once per instance, not per visit
+function schemaReady(env) {
+  schema ??= ensureSchema(env).catch((err) => {
+    schema = undefined;
+    throw err;
+  });
+  return schema;
+}
+export const _forgetSchema = () => {
+  schema = undefined; // test-only
+};
+
+// The CDN may answer for a minute, and for ten more while it fetches a new copy.
+const SHARED = { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=600' };
+const UNCACHED = { 'Cache-Control': 'no-store' };
+
 /**
  * Public read-only jobs API. With no DB, or if it cannot be read, returns an
  * empty list so the site stays on its static JOBS.
@@ -158,10 +174,10 @@ export async function handleJobs(method, env = process.env) {
     return { status: 405, body: { ok: false, error: 'method_not_allowed' } };
   }
   try {
-    await ensureSchema(env);
-    return { status: 200, body: { ok: true, jobs: await listPublished(env) } };
+    await schemaReady(env);
+    return { status: 200, body: { ok: true, jobs: await listPublished(env) }, headers: SHARED };
   } catch (err) {
     console.error('[jobs] read error', err);
-    return { status: 200, body: { ok: true, jobs: [] } };
+    return { status: 200, body: { ok: true, jobs: [] }, headers: UNCACHED };
   }
 }
