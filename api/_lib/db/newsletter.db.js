@@ -56,3 +56,9 @@ export async function remove(id, env = process.env) {
   const rows = await sql`DELETE FROM newsletter_subscribers WHERE id = ${id} RETURNING id`;
   return rows.length > 0;
 }
+
+export async function removeByEmail(email, env = process.env) {
+  const sql = await getSql(env);
+  if (!sql) throw new Error('db_unconfigured');
+  await sql`DELETE FROM newsletter_subscribers WHERE email = ${email}`;
+}

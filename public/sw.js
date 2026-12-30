@@ -1,9 +1,10 @@
 /* Ecozyon Tech service worker — small hand-rolled offline shell (no Workbox).
  * Strategy:
  *  - navigations: network-first, fall back to cached page, then /offline.html
+ *  - /api/*: never cached (live data, including signed-in admin responses)
  *  - same-origin GET assets: cache-first, populate cache on first fetch
  * Bump CACHE to invalidate everything on the next activate. */
-const CACHE = 'ecozyon-v2';
+const CACHE = 'ecozyon-v3';
 const PRECACHE = [
   '/',
   '/offline.html',
@@ -39,6 +40,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return; // never touch cross-origin (analytics, embeds…)
+  if (url.pathname.startsWith('/api/')) return;
 
   // Page navigations: try the network, fall back to cache, then offline shell.
   if (request.mode === 'navigate') {

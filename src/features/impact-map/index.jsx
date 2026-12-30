@@ -306,7 +306,7 @@ function LayerPanel({ layers, toggle, m, showTerminator, setShowTerminator }) {
         <LayerRow on={showTerminator} onToggle={() => setShowTerminator(!showTerminator)} spec={m.layers.terminator} />
       </div>
       <div className="mt-6 pt-4 border-t border-slate-900/[.06] text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-        Bir nokta veya partner üzerine gel → detayları gör. <span className="font-medium text-slate-700 dark:text-slate-300">Tıkla</span> → şehir profilini sabit aç.
+        {m.hint.hover} <span className="font-medium text-slate-700 dark:text-slate-300">{m.hint.click}</span> → {m.hint.pin}
       </div>
     </div>
   );

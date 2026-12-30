@@ -387,6 +387,15 @@ function TeamMemberModal({ member, onClose, lang }) {
 
 function CultureGallery({ t }) {
   const c = t.about.culture;
+  // A photo that is not there is left out instead of showing a broken frame.
+  const [missing, setMissing] = useState([]);
+  useEffect(() => {
+    c?.gallery?.forEach(({ img }) => {
+      const probe = new Image();
+      probe.onerror = () => setMissing((m) => (m.includes(img) ? m : [...m, img]));
+      probe.src = img;
+    });
+  }, [c]);
   if (!c) return null;
   return (
     <div className="mt-20 lg:mt-32">
@@ -402,6 +411,7 @@ function CultureGallery({ t }) {
       
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 auto-rows-[180px] md:auto-rows-[220px]">
         {c.gallery?.map((item, i) => {
+          if (missing.includes(item.img)) return null;
           const spanClasses = i === 0 ? "col-span-2 row-span-2" : (i === 3 ? "col-span-2 row-span-1" : "col-span-1 row-span-1");
           return (
             <Reveal key={i} delay={100 + (i * 100)} className={`${spanClasses} eco-card rounded-3xl overflow-hidden relative group`}>

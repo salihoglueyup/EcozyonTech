@@ -48,3 +48,12 @@ describe('Modal', () => {
     expect(document.body.style.overflow).toBe('');
   });
 });
+
+describe('Modal layering', () => {
+  // jsdom cannot hit-test, so pin the stacking: without it the absolute backdrop
+  // paints over a panel that sets no position and swallows its clicks.
+  it('keeps the backdrop beneath the panel', () => {
+    render(<Modal onClose={() => {}} label="x"><button>ok</button></Modal>);
+    expect(screen.getByRole('dialog').previousSibling.className).toContain('-z-10');
+  });
+});

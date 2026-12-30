@@ -246,6 +246,10 @@ await writeFile(
 );
 ogCount++;
 
+// Unknown URLs and client-only routes (/admin) get this empty shell: serving
+// them the prerendered home page would flash it and break hydration.
+await writeFile(join(distDir, 'spa.html'), template.replace('<!--ssr-head-->', '').replace('<!--ssr-outlet-->', ''));
+
 let count = 0;
 for (const route of routes) {
   const appHtml = await render(route.path);

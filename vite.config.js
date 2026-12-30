@@ -8,6 +8,7 @@ import { handlePosts } from './api/_lib/db/posts.db.js'
 import { handleAdmin } from './api/_lib/handlers/admin-router.js'
 import { handleJobs } from './api/_lib/db/jobs.db.js'
 import { applyResult } from './api/admin/_send.js'
+import { handleUnsubscribe } from './api/_lib/handlers/unsubscribe.js'
 
 // Shared /api middleware: runs the exact serverless logic locally so forms +
 // vitals work without the Vercel CLI. Mounted on both the dev server and the
@@ -31,6 +32,16 @@ function apiMiddleware(req, res, next) {
         env: process.env,
         ip: req.socket?.remoteAddress || '',
       }))
+    })
+    return
+  }
+
+  const unsubscribe = route === '/api/newsletter' && new URLSearchParams(req.url?.split('?')[1] || '').get('unsubscribe')
+  if (unsubscribe) {
+    handleUnsubscribe(req.method, unsubscribe, process.env).then(({ status, html }) => {
+      res.statusCode = status
+      res.setHeader('Content-Type', 'text/html; charset=utf-8')
+      res.end(html)
     })
     return
   }

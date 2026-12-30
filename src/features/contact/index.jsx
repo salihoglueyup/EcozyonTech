@@ -335,10 +335,10 @@ export function BentoSocial({ lang }) {
         <div className="text-[12px] font-bold text-slate-400 uppercase tracking-widest">{isTr ? 'Bizi Takip Edin' : 'Follow Us'}</div>
         <div className="flex gap-4 mt-6">
           {socials.map(s => (
-            <a key={s.name} href="#" className="flex-1 bg-white/50 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-slate-800 border border-slate-200 dark:border-white/10 rounded-2xl p-4 flex flex-col items-center justify-center gap-3 transition-colors group">
-              <svg viewBox="0 0 24 24" className="h-6 w-6 text-slate-400 group-hover:text-emerald-500 transition-colors" fill="currentColor"><path d={s.icon}/></svg>
+            <div key={s.name} className="flex-1 bg-white/50 dark:bg-slate-900/50 border border-slate-200 dark:border-white/10 rounded-2xl p-4 flex flex-col items-center justify-center gap-3">
+              <svg viewBox="0 0 24 24" className="h-6 w-6 text-slate-400" fill="currentColor" aria-hidden="true"><path d={s.icon}/></svg>
               <span className="text-[12px] font-bold text-slate-900 dark:text-white">{s.name}</span>
-            </a>
+            </div>
           ))}
         </div>
       </SpotlightCard>

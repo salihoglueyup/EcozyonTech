@@ -39,7 +39,7 @@ export function Modal({
 
   return (
     <div className={`fixed inset-0 ${z} ${overlayClassName}`.trim()}>
-      <div className={`absolute inset-0 ${backdropClassName}`.trim()} aria-hidden="true" onClick={onClose} />
+      <div className={`absolute inset-0 -z-10 ${backdropClassName}`.trim()} aria-hidden="true" onClick={onClose} />
       <div
         ref={dialogRef}
         role="dialog"

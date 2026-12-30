@@ -37,7 +37,8 @@ export function useScrollSpy(ids, { rootMargin = '-45% 0px -45% 0px' } = {}) {
 
 /**
  * SectionNav — fixed left-rail that tracks the active section and smooth-
- * scrolls to one on click. Desktop-only (xl+) so it never crowds content;
+ * scrolls to one on click. Wide screens only: below 2xl the rail would sit on top of
+ * full-width pages (the narrower blog layout can show it from xl). The
  * labels reveal on hover or when active. `sections`: [{ id, label }].
  * `alwaysLabels` keeps labels visible (used as a blog table-of-contents,
  * where the rail is a reading aid rather than a minimal dot strip).
@@ -55,7 +56,7 @@ export function SectionNav({ sections, className = '', alwaysLabels = false, pro
   return (
     <nav
       aria-label="Bölüm navigasyonu"
-      className={`hidden xl:flex flex-col gap-3 fixed left-6 top-1/2 -translate-y-1/2 z-40 ${className}`}
+      className={`hidden ${alwaysLabels ? 'xl:flex' : '2xl:flex'} flex-col gap-3 fixed left-6 top-1/2 -translate-y-1/2 z-40 ${className}`}
     >
       {progress != null && (
         <div

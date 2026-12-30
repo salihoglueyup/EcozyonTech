@@ -46,7 +46,7 @@ export default function ServicesPage() {
   };
 
   return (
-    <div className="pt-10">
+    <div className="pt-10 overflow-x-clip">
       <SectionNav sections={sections} />
       <div className={getFocusClass('how')}><HowItWorks t={t} lang={lang} /></div>
       <div className={getFocusClass('process')}><ProcessTimeline /></div>

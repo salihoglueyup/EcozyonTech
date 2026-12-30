@@ -1,5 +1,6 @@
 import { listAll, remove } from '../db/newsletter.db.js';
 import { requireAdmin } from '../auth/session.js';
+import { unsubscribeUrl } from './unsubscribe.js';
 
 const json = (status, body) => ({ status, body });
 
@@ -37,28 +38,44 @@ export async function handleAdminNewsletter(method, route = '', body = {}, cooki
       // Resend allows batch sending, up to 100 at a time.
       const BATCH_SIZE = 50;
       let sentCount = 0;
-      
+
       for (let i = 0; i < emails.length; i += BATCH_SIZE) {
         const batchEmails = emails.slice(i, i + BATCH_SIZE);
-        const batchPayload = batchEmails.map(to => ({
-          from: env.CONTACT_FROM || 'Ecozyon Tech <onboarding@resend.dev>',
-          to: [to],
-          subject,
-          text: message,
-        }));
-
-        await fetch('https://api.resend.com/emails/batch', {
-          method: 'POST',
-          headers: {
-            Authorization: `Bearer ${env.RESEND_API_KEY}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(batchPayload),
+        const batchPayload = batchEmails.map((to) => {
+          const link = unsubscribeUrl(to, env);
+          return {
+            from: env.CONTACT_FROM || 'Ecozyon Tech <onboarding@resend.dev>',
+            to: [to],
+            subject,
+            ...(link
+              ? {
+                  text: `${message}\n\n—\nBültenden çıkmak için / Unsubscribe: ${link}`,
+                  headers: { 'List-Unsubscribe': `<${link}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+                }
+              : { text: message }),
+          };
         });
-        sentCount += batchEmails.length;
+
+        // One refused batch must not be counted as sent, nor stop the others.
+        try {
+          const res = await fetch('https://api.resend.com/emails/batch', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${env.RESEND_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(batchPayload),
+          });
+          if (res.ok) sentCount += batchEmails.length;
+          else console.error(`[admin-newsletter] Resend refused a batch: ${res.status}`);
+        } catch (err) {
+          console.error('[admin-newsletter] batch failed', err);
+        }
       }
-      
-      return json(200, { ok: true, count: sentCount });
+
+      if (!sentCount) return json(502, { ok: false, error: 'delivery_failed' });
+      const failed = emails.length - sentCount;
+      return json(200, { ok: true, count: sentCount, ...(failed ? { failed } : {}) });
     }
 
     return json(405, { ok: false, error: 'method_not_allowed' });

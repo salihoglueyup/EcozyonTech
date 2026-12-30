@@ -99,6 +99,22 @@ export default function MainLayout() {
     const id = ric(() => setOverlaysReady(true), { timeout: 2000 });
     return () => cic(id);
   }, []);
+  // The search button and Ctrl/⌘+K work before the palette has loaded: remember
+  // the request and hand it over when it mounts.
+  const [searchAsked, setSearchAsked] = useState(false);
+  useEffect(() => {
+    const ask = () => { setSearchAsked(true); setOverlaysReady(true); };
+    const onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); ask(); }
+    };
+    if (overlaysReady && searchAsked) return undefined;
+    window.addEventListener('ecozyon:cmdk', ask);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('ecozyon:cmdk', ask);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [overlaysReady, searchAsked]);
   return (
     <div
       className="min-h-screen text-slate-900 dark:text-slate-100 font-body transition-colors duration-300"
@@ -133,7 +149,7 @@ export default function MainLayout() {
 
       {overlaysReady && (
         <Suspense fallback={null}>
-          <CommandPalette />
+          <CommandPalette initialOpen={searchAsked} />
           <OnboardingTour />
         </Suspense>
       )}
