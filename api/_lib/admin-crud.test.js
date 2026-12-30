@@ -187,26 +187,33 @@ describe('admin jobs handler', () => {
 describe('admin careers handler', () => {
   const body = { email: 'ada@example.test', name: 'Ada', role: 'QA' };
 
-  it.each(['interview', 'rejected', 'hired'])('mails the applicant on %s', async (status) => {
-    db.rows = [{ id: 1 }];
-    const r = await handleAdminCareers('PUT', '1', { ...body, status }, cookie, mailEnv);
-    expect(r.status).toBe(200);
-    expect(sent().to).toBe(body.email);
+  const row = { id: 1, name: 'Ada', email: 'ada@example.test', role: 'QA' };
+  const put = (patch, e = mailEnv) => handleAdminCareers('PUT', '1', patch, cookie, e);
+
+  it.each(['interview', 'rejected', 'hired'])('mails the stored applicant on %s when asked', async (status) => {
+    db.rows = [row];
+    const r = await put({ status, notify: true, email: 'someone-else@example.test' });
+    expect(r.body).toEqual({ ok: true, mailed: true });
+    expect(sent().to).toBe(row.email);
     expect(sent().subject).toContain('QA');
   });
 
-  it('sends nothing for other statuses or without a mail key', async () => {
-    db.rows = [{ id: 1 }];
-    await handleAdminCareers('PUT', '1', body, cookie, mailEnv);
-    await handleAdminCareers('PUT', '1', { ...body, status: 'hired' }, cookie, env);
+  it('sends nothing unless asked, for other statuses, or without a mail key', async () => {
+    db.rows = [row];
+    await put({ status: 'hired' });
+    await put({ status: 'hired', notify: 'true' });
+    await put({ status: 'reviewing', notify: true });
+    const r = await put({ status: 'hired', notify: true }, env);
+    expect(r.body).toEqual({ ok: true, mailed: false });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('keeps the status change when the mail fails', async () => {
-    db.rows = [{ id: 1 }];
-    fetchMock.mockRejectedValue(new Error('offline'));
-    const r = await handleAdminCareers('PUT', '1', { ...body, status: 'hired' }, cookie, mailEnv);
-    expect(r.status).toBe(200);
+  it('keeps the status change and says so when the mail fails', async () => {
+    db.rows = [row];
+    fetchMock.mockRejectedValueOnce(new Error('offline'));
+    expect((await put({ status: 'hired', notify: true })).body).toEqual({ ok: true, mailed: false });
+    fetchMock.mockResolvedValueOnce({ ok: false, status: 403 });
+    expect((await put({ status: 'hired', notify: true })).body).toEqual({ ok: true, mailed: false });
   });
 
   it('lists, deletes and reports failures', async () => {

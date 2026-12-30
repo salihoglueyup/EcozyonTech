@@ -92,23 +92,23 @@ describe('requireAdmin', () => {
 describe('handleLogin', () => {
   const login = (body, e = env, ip = '203.0.113.1') => handleLogin('POST', body, e, ip);
 
-  it('issues an admin session for the configured credentials', () => {
-    const r = login(credentials);
+  it('issues an admin session for the configured credentials', async () => {
+    const r = await login(credentials);
     expect(r.status).toBe(200);
     const cookie = r.headers['Set-Cookie'].split(';')[0];
     expect(requireAdmin(cookie, env)).toMatchObject({ login: env.ADMIN_EMAIL });
   });
-  it('rejects wrong, missing and non-string credentials', () => {
-    expect(login({ ...credentials, password: 'nope' }).status).toBe(401);
-    expect(login({ ...credentials, email: 'a@b.test' }).status).toBe(401);
-    expect(login({}).status).toBe(401);
-    expect(login(undefined).status).toBe(401);
-    expect(login({ ...credentials, password: [env.ADMIN_PASSWORD] }).status).toBe(401);
+  it('rejects wrong, missing and non-string credentials', async () => {
+    expect((await login({ ...credentials, password: 'nope' })).status).toBe(401);
+    expect((await login({ ...credentials, email: 'a@b.test' })).status).toBe(401);
+    expect((await login({})).status).toBe(401);
+    expect((await login(undefined)).status).toBe(401);
+    expect((await login({ ...credentials, password: [env.ADMIN_PASSWORD] })).status).toBe(401);
   });
-  it('only accepts POST', () => {
-    expect(handleLogin('GET', credentials, env, '203.0.113.1').status).toBe(405);
+  it('only accepts POST', async () => {
+    expect((await handleLogin('GET', credentials, env, '203.0.113.1')).status).toBe(405);
   });
-  it('is disabled until all three variables are set and strong enough', () => {
+  it('is disabled until all three variables are set and strong enough', async () => {
     for (const patch of [
       { SESSION_SECRET: undefined },
       { SESSION_SECRET: 'short' },
@@ -116,15 +116,15 @@ describe('handleLogin', () => {
       { ADMIN_PASSWORD: undefined },
       { ADMIN_PASSWORD: 'tooshort' },
     ]) {
-      const r = login(credentials, { ...env, ...patch });
+      const r = await login(credentials, { ...env, ...patch });
       expect(r.status).toBe(503);
       expect(r.headers['Set-Cookie']).toBeUndefined();
     }
   });
-  it('rate-limits repeated attempts from one address', () => {
-    for (let i = 0; i < 5; i++) expect(login({}).status).toBe(401);
-    expect(login(credentials).status).toBe(429);
-    expect(login(credentials, env, '203.0.113.2').status).toBe(200);
+  it('rate-limits repeated attempts from one address', async () => {
+    for (let i = 0; i < 5; i++) expect((await login({})).status).toBe(401);
+    expect((await login(credentials)).status).toBe(429);
+    expect((await login(credentials, env, '203.0.113.2')).status).toBe(200);
   });
 });
 

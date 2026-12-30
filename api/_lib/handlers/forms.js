@@ -17,7 +17,7 @@ function json(status, body) {
 // of a serverless instance, so this is best-effort — Vercel may spin up
 // multiple instances and a determined attacker can cycle IPs. Good enough
 // to deflect honest flooding (refresh-spamming the submit button).
-const WINDOWS = {
+export const WINDOWS = {
   contact:    { ms: 60_000, max: 5 },
   newsletter: { ms: 60_000, max: 3 },
   apply:      { ms: 60_000, max: 3 },
