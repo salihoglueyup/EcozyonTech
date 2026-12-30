@@ -244,12 +244,14 @@ describe('admin contacts handler', () => {
   });
 
   it('acks a reply in demo mode without sending', async () => {
+    db.rows = [{ id: 1, email: reply.email }];
     const r = await handleAdminContacts('POST', '1/reply', reply, cookie, env);
     expect(r.body).toEqual({ ok: true, demo: true });
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it('resolves only when the mail is accepted', async () => {
+    db.rows = [{ id: 1, email: reply.email }];
     fetchMock.mockResolvedValue({ ok: false });
     expect((await handleAdminContacts('POST', '1/reply', reply, cookie, mailEnv)).status).toBe(500);
     expect(resolved()).toBe(false);

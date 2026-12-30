@@ -18,6 +18,8 @@ const MAILS = {
   },
 };
 
+const STATUSES = new Set(['unread', 'reviewing', 'interview', 'hired', 'rejected']);
+
 // True only when the mail service accepted the message.
 async function mailApplicant(status, { name, email, role }, env) {
   if (!env.RESEND_API_KEY) return false;
@@ -57,6 +59,7 @@ export async function handleAdminCareers(method, route = '', body = {}, cookieHe
     if (method === 'PUT' && route) { 
       const id = parseInt(route, 10);
       const status = body.status || 'reviewing';
+      if (!STATUSES.has(status)) return json(422, { ok: false, error: 'bad_status' });
 
       const applicant = await updateStatus(id, status, env);
       if (!applicant) return json(404, { ok: false, error: 'not_found' });

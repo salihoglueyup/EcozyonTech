@@ -17,5 +17,7 @@ export default async function handler(req, res) {
     cookie: req.headers.cookie || '',
     env: process.env,
     ip: ipOf(req),
+    origin: req.headers.origin,
+    host: req.headers['x-forwarded-host'] || req.headers.host,
   }));
 }

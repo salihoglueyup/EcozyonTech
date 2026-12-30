@@ -13,6 +13,10 @@ async function getSql(env) {
   return _sql;
 }
 
+// Every window shares the table, so old rows are only dropped once they are
+// older than the longest one.
+const KEEP_MS = 15 * 60_000;
+
 /**
  * Record an attempt and report whether it is within `max` per `ms`. The row is
  * written before counting, so parallel requests cannot all slip under the limit.
@@ -27,7 +31,8 @@ export async function recordAttempt(ip, { ms, max }, env = process.env, now = Da
       key text NOT NULL,
       at  timestamptz NOT NULL
     )`;
-  await sql`DELETE FROM login_attempts WHERE at <= ${since}`;
+  const stale = new Date(now - Math.max(ms, KEEP_MS)).toISOString();
+  await sql`DELETE FROM login_attempts WHERE at <= ${stale}`;
   await sql`INSERT INTO login_attempts (key, at) VALUES (${key}, ${new Date(now).toISOString()})`;
   const rows = await sql`
     SELECT at FROM login_attempts WHERE key = ${key} AND at > ${since}

@@ -8,7 +8,7 @@ import { handlePosts } from './api/_lib/db/posts.db.js'
 import { handleAdmin } from './api/_lib/handlers/admin-router.js'
 import { handleJobs } from './api/_lib/db/jobs.db.js'
 import { applyResult } from './api/admin/_send.js'
-import { handleUnsubscribe } from './api/_lib/handlers/unsubscribe.js'
+import { handleConfirm, handleUnsubscribe } from './api/_lib/handlers/unsubscribe.js'
 
 // Shared /api middleware: runs the exact serverless logic locally so forms +
 // vitals work without the Vercel CLI. Mounted on both the dev server and the
@@ -31,14 +31,19 @@ function apiMiddleware(req, res, next) {
         cookie: req.headers.cookie || '',
         env: process.env,
         ip: req.socket?.remoteAddress || '',
+        origin: req.headers.origin,
+        host: req.headers.host,
       }))
     })
     return
   }
 
-  const unsubscribe = route === '/api/newsletter' && new URLSearchParams(req.url?.split('?')[1] || '').get('unsubscribe')
-  if (unsubscribe) {
-    handleUnsubscribe(req.method, unsubscribe, process.env).then(({ status, html }) => {
+  const link = new URLSearchParams(req.url?.split('?')[1] || '')
+  const confirm = route === '/api/newsletter' && link.get('confirm')
+  const unsubscribe = route === '/api/newsletter' && link.get('unsubscribe')
+  if (confirm || unsubscribe) {
+    const run = confirm ? handleConfirm : handleUnsubscribe
+    run(req.method, confirm || unsubscribe, process.env).then(({ status, html }) => {
       res.statusCode = status
       res.setHeader('Content-Type', 'text/html; charset=utf-8')
       res.end(html)
@@ -61,9 +66,9 @@ function apiMiddleware(req, res, next) {
     const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket?.remoteAddress || ''
     const query = Object.fromEntries(new URLSearchParams(req.url?.split('?')[1] || ''))
     const { status, body: out } = isVitals
-      ? await handleVitals(req.method, body, process.env)
+      ? await handleVitals(req.method, body, process.env, ip)
       : isTelemetry
-        ? await handleEvent(req.method, body, process.env)
+        ? await handleEvent(req.method, body, process.env, ip)
         : isPosts
           ? await handlePosts(req.method, query, req.headers.cookie || '', process.env)
           : isJobs
@@ -129,12 +134,14 @@ export default defineConfig({
       // we can meaningfully act on.
       include: ['src/**/*.{js,jsx}', 'api/_lib/**/*.js'],
       thresholds: {
-        // Current: ~89% lines/stmts, ~78% branches, ~74% fns. Floors sit just
-        // below to lock in coverage and guard regressions; raise as tests grow.
-        lines: 88,
-        statements: 88,
-        functions: 70,
-        branches: 73,
+        // Vitest 5 maps V8 coverage onto the syntax tree, which counts more than
+        // Vitest 3 did: the same tests went from ~90% to ~83% lines. Current:
+        // ~83% lines, ~80% stmts, ~75% fns, ~70% branches. Floors sit just
+        // below to guard regressions; raise as tests grow.
+        lines: 82,
+        statements: 80,
+        functions: 74,
+        branches: 69,
       },
       exclude: [
         'src/**/*.test.{js,jsx}',

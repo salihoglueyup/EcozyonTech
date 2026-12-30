@@ -26,7 +26,8 @@ export async function handleAdminNewsletter(method, route = '', body = {}, cooki
       const { subject, message } = body;
       if (!subject || !message) return json(400, { ok: false, error: 'missing_fields' });
 
-      const subscribers = await listAll(env);
+      // Addresses still waiting for their confirmation click get nothing.
+      const subscribers = (await listAll(env)).filter((s) => s.confirmed_at !== null);
       if (!subscribers.length) return json(400, { ok: false, error: 'no_subscribers' });
 
       if (!env.RESEND_API_KEY) {

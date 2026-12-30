@@ -13,7 +13,7 @@ export default function NewsletterForm({ lang, placeholder }) {
   const tDict = ECO_I18N[lang] || ECO_I18N.tr;
   const fieldId = useId();
   const msgId = useId();
-  const { email, setEmail, hp, setHp, status, error, invalid, onSubmit } = useNewsletter(tDict);
+  const { email, setEmail, hp, setHp, status, error, invalid, onSubmit, confirm } = useNewsletter(tDict);
 
   if (status === 'success') {
     return (
@@ -27,7 +27,9 @@ export default function NewsletterForm({ lang, placeholder }) {
         >
           <SuccessCheck className="h-2.5 w-2.5" strokeWidth={2.6} />
         </span>
-        {lang === 'tr' ? 'Abone oldun, teşekkürler!' : 'Subscribed, thank you!'}
+        {confirm
+          ? lang === 'tr' ? 'Onay için e-postana bak.' : 'Check your inbox to confirm.'
+          : lang === 'tr' ? 'Abone oldun, teşekkürler!' : 'Subscribed, thank you!'}
       </div>
     );
   }

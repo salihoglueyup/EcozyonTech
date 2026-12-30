@@ -26,6 +26,13 @@ async function onPublishIfNeeded(job, env, deps) {
   }
 }
 
+// The driver's message can name tables and columns, so it stays in the log.
+function dbError(e) {
+  console.error('[admin] database write failed', e);
+  const error = e.message === 'db_unconfigured' ? 'db_unconfigured' : 'db_error';
+  return { status: 503, body: { ok: false, error } };
+}
+
 const store = (deps) => ({
   listAll: deps.listAll || listAll,
   create: deps.create || create,
@@ -47,7 +54,7 @@ export async function handleAdminJobs(method, body, cookieHeader = '', env = pro
     try {
       job = await db.create(v.data, env);
     } catch (e) {
-      return json(503, { ok: false, error: e.message || 'db_error' });
+      return dbError(e);
     }
     const published = await onPublishIfNeeded(job, env, deps);
     return json(201, { ok: true, job, published });
@@ -66,7 +73,7 @@ export async function handleAdminJob(method, id, body, cookieHeader = '', env = 
     try {
       job = await db.update(id, v.data, env);
     } catch (e) {
-      return json(503, { ok: false, error: e.message || 'db_error' });
+      return dbError(e);
     }
     if (!job) return json(404, { ok: false, error: 'not_found' });
     const published = await onPublishIfNeeded(job, env, deps);
@@ -77,7 +84,7 @@ export async function handleAdminJob(method, id, body, cookieHeader = '', env = 
     try {
       removed = await db.remove(id, env);
     } catch (e) {
-      return json(503, { ok: false, error: e.message || 'db_error' });
+      return dbError(e);
     }
     return removed ? json(200, { ok: true }) : json(404, { ok: false, error: 'not_found' });
   }

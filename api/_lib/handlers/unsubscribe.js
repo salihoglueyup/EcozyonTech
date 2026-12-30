@@ -1,30 +1,39 @@
-// One-click newsletter unsubscribe. The link carries the address and an HMAC of
+// Newsletter unsubscribe and sign-up confirmation links. A link carries the address and an HMAC of
 // it, so no token table is needed and nobody can remove someone else's address.
 // GET only asks for confirmation: mail scanners follow links on their own.
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { removeByEmail } from '../db/newsletter.db.js';
+import { confirm, removeByEmail } from '../db/newsletter.db.js';
 import { MIN_SECRET_LENGTH } from '../auth/session.js';
 import { SITE } from '../../../src/core/config/site.js';
 
-const macOf = (email, secret) => createHmac('sha256', secret).update(`unsubscribe:${email}`).digest('base64url');
+// The purpose is part of the signature, so one kind of link cannot act as another.
+const macOf = (purpose, email, secret) =>
+  createHmac('sha256', secret).update(`${purpose}:${email}`).digest('base64url');
 
-export function unsubscribeToken(email, env = process.env) {
+function tokenFor(purpose, email, env) {
   const secret = env.SESSION_SECRET;
   if (!secret || secret.length < MIN_SECRET_LENGTH) return null;
-  return `${Buffer.from(email).toString('base64url')}.${macOf(email, secret)}`;
+  return `${Buffer.from(email).toString('base64url')}.${macOf(purpose, email, secret)}`;
 }
 
-export function unsubscribeUrl(email, env = process.env) {
-  const token = unsubscribeToken(email, env);
+export const unsubscribeToken = (email, env = process.env) => tokenFor('unsubscribe', email, env);
+export const confirmToken = (email, env = process.env) => tokenFor('confirm', email, env);
+
+function linkFor(param, token, env) {
   if (!token) return null;
   const host = env.VERCEL_PROJECT_PRODUCTION_URL;
   const base = env.SITE_URL || (host ? `https://${host}` : SITE.url);
-  return `${base.replace(/\/+$/, '')}/api/newsletter?unsubscribe=${token}`;
+  return `${base.replace(/\/+$/, '')}/api/newsletter?${param}=${token}`;
 }
 
-function emailFrom(token, env) {
+export const unsubscribeUrl = (email, env = process.env) =>
+  linkFor('unsubscribe', unsubscribeToken(email, env), env);
+export const confirmUrl = (email, env = process.env) =>
+  linkFor('confirm', confirmToken(email, env), env);
+
+function emailFrom(purpose, token, env) {
   const email = Buffer.from(String(token).split('.')[0], 'base64url').toString('utf8');
-  const expected = email ? unsubscribeToken(email, env) : null;
+  const expected = email ? tokenFor(purpose, email, env) : null;
   if (!expected) return null;
   const a = Buffer.from(String(token));
   const b = Buffer.from(expected);
@@ -38,7 +47,7 @@ const page = (status, title, extra = '') => ({
 });
 
 export async function handleUnsubscribe(method, token, env = process.env) {
-  const email = emailFrom(token, env);
+  const email = emailFrom('unsubscribe', token, env);
   if (!email) return page(400, 'Bağlantı geçersiz / Invalid link');
   if (method !== 'POST') {
     // An empty action posts back to this same URL, token included.
@@ -51,4 +60,21 @@ export async function handleUnsubscribe(method, token, env = process.env) {
     return page(503, 'Şu an işlem yapılamadı, tekrar deneyin. / Please try again.');
   }
   return page(200, 'Aboneliğiniz sonlandırıldı. / You are unsubscribed.');
+}
+
+export async function handleConfirm(method, token, env = process.env) {
+  const email = emailFrom('confirm', token, env);
+  if (!email) return page(400, 'Bağlantı geçersiz / Invalid link');
+  if (method !== 'POST') {
+    return page(200, 'Aboneliği onayla / Confirm your subscription', '<form method="post" action=""><button type="submit">Onayla / Confirm</button></form>');
+  }
+  try {
+    if (!(await confirm(email, env))) {
+      return page(410, 'Bu adres listede değil, yeniden abone olun. / Not on the list, please subscribe again.');
+    }
+  } catch (err) {
+    console.error('[confirm] error', err);
+    return page(503, 'Şu an işlem yapılamadı, tekrar deneyin. / Please try again.');
+  }
+  return page(200, 'Aboneliğiniz onaylandı. / Your subscription is confirmed.');
 }

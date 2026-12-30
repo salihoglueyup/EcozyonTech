@@ -284,7 +284,11 @@ keeps them succeeding locally).
   `SESSION_SECRET` ≥32), rate-limited
   (shared `login_attempts` table when a database is set, else per instance). **Never add a fallback secret or
   hardcoded credential** — missing config must disable sign-in. Every admin
-  handler gates on `requireAdmin`. `/admin` is a lazy route **intentionally
+  handler gates on `requireAdmin`. Sessions are bound to the password and the
+  optional TOTP key (`ADMIN_TOTP_SECRET`, `scripts/totp-setup.mjs`); with a
+  database, sign-out ends every copy (`isRevoked`, checked in the admin router,
+  `me` and post preview — a new admin entry point must check it too). The router
+  refuses cross-origin writes. `/admin` is a lazy route **intentionally
   not in ROUTES** → never prerendered, never in sitemap/nav, robots-disallowed.
 - **Write**: `api/_lib/admin-posts.js` (`requireAdmin`-gated CRUD; store fns +
   onPublish injectable for tests). `/admin` editor = bilingual block editor +
@@ -298,6 +302,11 @@ keeps them succeeding locally).
 - **Env** (all optional): `DATABASE_URL`; `ADMIN_EMAIL`, `ADMIN_PASSWORD`,
   `SESSION_SECRET`; `LINKEDIN_ACCESS_TOKEN`, `LINKEDIN_AUTHOR_URN`;
   `DEPLOY_HOOK_URL`. Names are listed in `.env.example`.
+- **Visitor data**: never log what a visitor typed. Newsletter sign-up is double
+  opt-in once `DATABASE_URL`, `RESEND_API_KEY`, `CONTACT_FROM` and
+  `SESSION_SECRET` are set. `DATA_RETENTION_DAYS` permanently deletes old
+  messages and applications. The CSP allows outside images only from
+  `cdn.jsdelivr.net`.
 
 ## Roadmap (in progress)
 

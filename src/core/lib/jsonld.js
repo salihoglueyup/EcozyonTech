@@ -183,6 +183,6 @@ export function definedTermSet({ name, description, url, terms, site, lang = 'tr
 export function ldScript(data) {
   const nodes = Array.isArray(data) ? data : [data];
   return nodes
-    .map((n) => `<script type="application/ld+json">${JSON.stringify(n)}</script>`)
+    .map((n) => `<script type="application/ld+json">${JSON.stringify(n).replace(/</g, '\\u003c')}</script>`)
     .join('');
 }

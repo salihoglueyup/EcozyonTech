@@ -10,6 +10,7 @@ export function useNewsletter(t) {
   const [hp, setHp] = useState('');
   const [status, setStatus] = useState('idle'); // idle | sending | success | error
   const [failure, setFailure] = useState(null); // { code, data } of the last failed try
+  const [confirm, setConfirm] = useState(false); // the address still has to be confirmed
 
   const reset = () => {
     setStatus('idle');
@@ -40,6 +41,7 @@ export function useNewsletter(t) {
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
         track('newsletter_signup', { source: 'newsletter' });
+        setConfirm(data.confirm === true);
         setStatus('success');
         setEmailValue('');
       } else {
@@ -51,7 +53,7 @@ export function useNewsletter(t) {
   };
 
   return {
-    email, setEmail, hp, setHp, status, onSubmit, reset,
+    email, setEmail, hp, setHp, status, onSubmit, reset, confirm,
     // Worded at render time, so it follows a language switch.
     error: failure ? formError(t, failure.code, failure.data) : '',
     invalid: failure?.code === 422, // the address itself was rejected

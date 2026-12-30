@@ -1,3 +1,4 @@
+import { ipOf } from './_lib/handlers/forms.js';
 import { handleEvent } from './_lib/handlers/telemetry.js';
 
 // Telemetry event beacon sink. Validates the event and forwards it to an
@@ -6,7 +7,7 @@ import { handleEvent } from './_lib/handlers/telemetry.js';
 // sendBeacon and never reads the response. Named "telemetry" not "analytics"
 // so content blockers don't block the endpoint.
 export default async function handler(req, res) {
-  const { status, body } = await handleEvent(req.method, req.body, process.env);
+  const { status, body } = await handleEvent(req.method, req.body, process.env, ipOf(req));
   if (body == null) {
     res.status(status).end();
     return;

@@ -49,7 +49,8 @@ describe('session secret', () => {
 
 describe('sign/verify', () => {
   it('round-trips a payload', () => {
-    expect(verify(sign({ login: 'x' }, env), env)).toMatchObject({ login: 'x' });
+    const token = sign({ login: 'x', exp: Date.now() + 60_000 }, env);
+    expect(verify(token, env)).toMatchObject({ login: 'x' });
   });
   it('rejects tampered, malformed and expired tokens', () => {
     const [body, mac] = sign({ login: 'x' }, env).split('.');
@@ -66,7 +67,7 @@ describe('cookies', () => {
   it('parses, serializes securely and clears', () => {
     expect(parseCookies('a=1; b=hello%20world')).toEqual({ a: '1', b: 'hello world' });
     const c = serializeCookie('x', 'y', { maxAge: 60 });
-    for (const part of ['x=y', 'Max-Age=60', 'HttpOnly', 'SameSite=Lax', 'Secure']) {
+    for (const part of ['x=y', 'Max-Age=60', 'HttpOnly', 'SameSite=Strict', 'Secure']) {
       expect(c).toContain(part);
     }
     expect(clearCookie('x')).toContain('Max-Age=0');
@@ -129,13 +130,14 @@ describe('handleLogin', () => {
 });
 
 describe('handleMe / handleLogout', () => {
-  it('reports only the configured admin as signed in', () => {
-    expect(handleMe('', env).status).toBe(401);
-    expect(handleMe(cookieFor('someone@example.test'), env).status).toBe(401);
-    expect(handleMe(cookieFor(env.ADMIN_EMAIL), env).body.login).toBe(env.ADMIN_EMAIL);
+  it('reports only the configured admin as signed in', async () => {
+    expect((await handleMe('', env)).status).toBe(401);
+    expect((await handleMe(cookieFor('someone@example.test'), env)).status).toBe(401);
+    expect((await handleMe(cookieFor(env.ADMIN_EMAIL), env)).body.login).toBe(env.ADMIN_EMAIL);
   });
-  it('clears the cookie', () => {
-    expect(handleLogout().headers['Set-Cookie']).toContain('Max-Age=0');
+  it('clears the cookie', async () => {
+    const res = await handleLogout('POST', '', env);
+    expect(res.headers['Set-Cookie']).toContain('Max-Age=0');
   });
 });
 
