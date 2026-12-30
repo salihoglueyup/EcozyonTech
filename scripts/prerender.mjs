@@ -77,7 +77,7 @@ const routeOgSvg = (route) =>
 
 const caseOgSvg = (cs) =>
   ogCardSvg({
-    eyebrow: `Ecozyon Tech · ${cs.city}`,
+    eyebrow: `Ecozyon Tech · Örnek vaka · ${cs.city}`,
     title: cs.client.tr,
     subtitle: cs.summary.tr,
     footerLeft: 'ECOZYON.TECH/CASES',
@@ -115,8 +115,8 @@ for (const tg of postTags(BLOG_POSTS)) {
 for (const cs of CASES) {
   routes.push({
     path: `/cases/${cs.slug}`,
-    title: `${cs.client.tr} — Ecozyon Tech`,
-    desc: cs.summary.tr,
+    title: `${cs.client.tr} (Örnek vaka) — Ecozyon Tech`,
+    desc: `Örnek vaka: ${cs.summary.tr}`,
     lastmod: today,
     caseStudy: cs, // carry the case so we can emit Article JSON-LD + OG card
   });
@@ -146,8 +146,8 @@ function structuredData(route, url) {
     nodes.push(breadcrumbList([HOME_CRUMB, { name: sectionName('blog'), path: '/blog' }, { name: p.title.tr }], SITE));
   } else if (route.caseStudy) {
     const c = route.caseStudy;
-    nodes.push(article({ headline: c.client.tr, description: c.summary.tr, url, site: SITE, image: `${SITE.url}/og/case-${c.slug}.png`, lang: 'tr' }));
-    nodes.push(breadcrumbList([HOME_CRUMB, { name: sectionName('cases'), path: '/cases' }, { name: c.client.tr }], SITE));
+    nodes.push(article({ headline: `${c.client.tr} (Örnek vaka)`, description: `Örnek vaka: ${c.summary.tr}`, url, site: SITE, image: `${SITE.url}/og/case-${c.slug}.png`, lang: 'tr' }));
+    nodes.push(breadcrumbList([HOME_CRUMB, { name: sectionName('cases'), path: '/cases' }, { name: `${c.client.tr} (Örnek vaka)` }], SITE));
   } else if (route.tag) {
     nodes.push(breadcrumbList([HOME_CRUMB, { name: sectionName('blog'), path: '/blog' }, { name: route.tag.label.tr }], SITE));
   } else if (route.key) {
@@ -161,7 +161,7 @@ function structuredData(route, url) {
     } else if (route.key === 'blog') {
       nodes.push(collectionPage({ name: route.navTitle, description: route.desc, url, items: BLOG_POSTS.map((p) => ({ name: p.title.tr, path: `/blog/${p.slug}` })), site: SITE, lang: 'tr' }));
     } else if (route.key === 'cases') {
-      nodes.push(collectionPage({ name: route.navTitle, description: route.desc, url, items: CASES.map((c) => ({ name: c.client.tr, path: `/cases/${c.slug}` })), site: SITE, lang: 'tr' }));
+      nodes.push(collectionPage({ name: route.navTitle, description: route.desc, url, items: CASES.map((c) => ({ name: `${c.client.tr} (Örnek vaka)`, path: `/cases/${c.slug}` })), site: SITE, lang: 'tr' }));
     }
     nodes.push(breadcrumbList([HOME_CRUMB, { name: route.navTitle }], SITE));
   }

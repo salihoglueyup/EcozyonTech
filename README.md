@@ -96,10 +96,13 @@ Environment variables are all optional; names are listed in `.env.example`.
 ## Backend
 
 `/api/contact`, `/api/newsletter`, `/api/apply` — validation, honeypot and
-per-IP rate limiting; email through Resend when configured, demo mode
-otherwise. `/api/posts` and `/api/jobs` serve published CMS content.
-`/api/vitals` and `/api/telemetry` accept cookieless beacons. `/api/admin/*`
-needs a signed, httpOnly session cookie. Handlers live in `api/_lib/`.
+per-IP rate limiting. A submission is saved to Postgres (`DATABASE_URL`) and/or
+emailed through Resend (`RESEND_API_KEY` + `CONTACT_TO`); if neither works the
+endpoint answers 503 `not_saved`. The Vite dev and preview servers set
+`FORMS_DEMO=1`, so forms succeed locally without secrets. `/api/posts` and
+`/api/jobs` serve published CMS content. `/api/vitals` and `/api/telemetry`
+accept cookieless beacons. `/api/admin/*` needs a signed, httpOnly session
+cookie. Handlers live in `api/_lib/`.
 
 ## Architecture (FSD)
 

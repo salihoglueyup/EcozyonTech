@@ -2,10 +2,10 @@
 // dictionary; keep TR and EN keys in parity (enforced by the i18n test).
 export default {
   "tr": {
-    "eyebrow": "Vaka Çalışmaları",
-    "title": "Sahada ",
-    "titleAccent": "ölçülen etki",
-    "intro": "Partner şehirlerde gerçek programlar, gerçek sayılar. Her vaka, etki haritasındaki bir pilotun hikâyesi.",
+    "eyebrow": "Örnek vakalar",
+    "title": "Bir vaka sayfası ",
+    "titleAccent": "böyle görünür",
+    "intro": "Bu vakalar tanıtım için yazıldı; kurumlar, kişiler ve sayılar gerçek değil. Her biri etki haritasındaki örnek bir şehre bağlı.",
     "filterAll": "Tümü",
     "filterLabel": "Sektöre göre filtrele",
     "searchP": "Vaka ara…",
@@ -27,10 +27,10 @@ export default {
     "ctaNote": "Pilot ve iş birliği için bizimle konuşun."
   },
   "en": {
-    "eyebrow": "Case Studies",
-    "title": "Impact measured ",
-    "titleAccent": "in the field",
-    "intro": "Real programs in partner cities, real numbers. Each case is the story of a pilot on the impact map.",
+    "eyebrow": "Sample cases",
+    "title": "What a case study ",
+    "titleAccent": "would look like",
+    "intro": "These cases were written for the demo; the organisations, people and figures are not real. Each one belongs to a sample city on the impact map.",
     "filterAll": "All",
     "filterLabel": "Filter by sector",
     "searchP": "Search cases…",

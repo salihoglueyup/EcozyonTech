@@ -1,48 +1,19 @@
 import { GRADIENTS } from '@/core/tokens';
-import { useId, useState } from 'react';
+import { useId } from 'react';
 import { ECO_I18N } from '@/core/i18n/dictionary';
-import { track } from '@/core/lib/telemetry';
 import { Spinner } from '@/shared/ui/Spinner';
 import { SuccessCheck } from '@/shared/ui/SuccessCheck';
+import { useNewsletter } from '@/shared/ui/useNewsletter';
 
 // Newsletter subscribe form, posting to /api/newsletter with honeypot +
 // rate-limit handling. Shared between the footer and the end of blog posts,
 // so the input id is generated (useId) to stay unique across instances.
 export default function NewsletterForm({ lang, placeholder }) {
-  // Get t locally so the form can show the same rate-limit copy as Contact.
+  // Get t locally so the form can show the same error copy as Contact.
   const tDict = ECO_I18N[lang] || ECO_I18N.tr;
   const fieldId = useId();
   const msgId = useId();
-  const [email, setEmail] = useState('');
-  const [hp, setHp] = useState('');
-  const [status, setStatus] = useState('idle'); // idle | sending | success | error | limited
-  const [retryAfterSec, setRetryAfterSec] = useState(0);
-
-  const onSubmit = async (e) => {
-    e.preventDefault();
-    if (status === 'sending') return;
-    setStatus('sending');
-    try {
-      const res = await fetch('/api/newsletter', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, company_website: hp }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok && data.ok) {
-        track('newsletter_signup', { source: 'newsletter' });
-        setStatus('success');
-        setEmail('');
-      } else if (res.status === 429) {
-        setRetryAfterSec(Math.ceil((data.retryAfterMs || 60_000) / 1000));
-        setStatus('limited');
-      } else {
-        setStatus('error');
-      }
-    } catch {
-      setStatus('error');
-    }
-  };
+  const { email, setEmail, hp, setHp, status, error, invalid, onSubmit } = useNewsletter(tDict);
 
   if (status === 'success') {
     return (
@@ -66,7 +37,7 @@ export default function NewsletterForm({ lang, placeholder }) {
     <form
       onSubmit={onSubmit}
       className={`flex items-center gap-2 rounded-full bg-white/70 dark:bg-white/[.06] border p-1 pl-3.5 max-w-xs transition-colors ${
-        status === 'error' || status === 'limited'
+        status === 'error'
           ? 'border-rose-500/40 animate-shake'
           : 'border-slate-900/[.08] dark:border-white/[.1]'
       }`}
@@ -79,10 +50,10 @@ export default function NewsletterForm({ lang, placeholder }) {
         type="email"
         required
         value={email}
-        onChange={(e) => { setEmail(e.target.value); if (status === 'error') setStatus('idle'); }}
+        onChange={(e) => setEmail(e.target.value)}
         placeholder={placeholder}
-        aria-invalid={status === 'error' || status === 'limited'}
-        aria-describedby={status === 'limited' ? msgId : undefined}
+        aria-invalid={invalid}
+        aria-describedby={status === 'error' ? msgId : undefined}
         className="flex-1 bg-transparent outline-none text-[12.5px] text-slate-800 dark:text-slate-200 placeholder:text-slate-400 dark:placeholder:text-slate-500"
       />
       <input
@@ -99,12 +70,12 @@ export default function NewsletterForm({ lang, placeholder }) {
         disabled={status === 'sending'}
         aria-label={lang === 'tr' ? 'Abone ol' : 'Subscribe'}
         className={`rounded-full text-white text-[11.5px] font-medium px-3 py-1.5 disabled:opacity-60 transition-colors ${
-          status === 'error' || status === 'limited' ? 'bg-rose-600 hover:bg-rose-500' : 'bg-slate-900 hover:bg-slate-800'
+          status === 'error' ? 'bg-rose-600 hover:bg-rose-500' : 'bg-slate-900 hover:bg-slate-800'
         }`}
       >
         {status === 'sending' ? (
           <Spinner size="h-3 w-3" className="border-white/40 border-t-white" label={lang === 'tr' ? 'Gönderiliyor' : 'Sending'} />
-        ) : status === 'error' || status === 'limited' ? (
+        ) : status === 'error' ? (
           '!'
         ) : (
           <svg viewBox="0 0 14 14" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
@@ -113,9 +84,9 @@ export default function NewsletterForm({ lang, placeholder }) {
         )}
       </button>
     </form>
-    {status === 'limited' && (
-      <p id={msgId} role="status" aria-live="polite" className="mt-2 text-[11.5px] text-rose-600 max-w-xs">
-        {tDict.contact.rateLimited.replace('{s}', retryAfterSec)}
+    {status === 'error' && (
+      <p id={msgId} role="alert" className="mt-2 text-[12px] text-rose-700 dark:text-rose-300 max-w-xs">
+        {error}
       </p>
     )}
     </div>

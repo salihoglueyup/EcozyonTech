@@ -22,7 +22,9 @@ export default {
     "sending": "Gönderiliyor…",
     "sent": "Aldık, en kısa sürede döneceğiz ✓",
     "sentLong": "Teşekkürler! Mesajın alındı, 24 saat içinde döneceğiz.",
-    "sendError": "Gönderilemedi. Lütfen alanları kontrol edip tekrar dene.",
+    "sendError": "Gönderilemedi. Biraz sonra tekrar dene ya da hello@ecozyon.tech adresine yaz.",
+    "fieldsError": "Gönderilemedi. Alanları kontrol edip tekrar dene.",
+    "emailError": "Bu e-posta adresi geçerli görünmüyor. Kontrol edip tekrar dene.",
     "rateLimited": "Çok sık deniyorsun. Lütfen {s} saniye sonra tekrar dene.",
     "emailInvalid": "Geçerli bir e-posta gir.",
     "emailFallback": "veya doğrudan",
@@ -62,7 +64,7 @@ export default {
       "press": { "t": "Basın & medya", "d": "Basın bültenleri ve marka kaynakları." }
     },
     "presence": {
-      "title": "Katılacağın ağ",
+      "title": "Örnek ağ verisi",
       "cities": "şehir",
       "countries": "ülke",
       "members": "aktif üye",
@@ -85,7 +87,7 @@ export default {
         { "q": "Ücretsiz pilot var mı?", "a": "Evet — kurumlar için 30 günlük ücretsiz pilot sunuyoruz, kredi kartı gerekmez." },
         { "q": "Onboarding ne kadar sürer?", "a": "Tipik kurulum bir haftadır; cihaz dağıtımı ve panel kurulumu dahil." },
         { "q": "Hangi saatlerde destek alıyorum?", "a": "Avrupa, ABD ve MENA çalışma saatlerinde; ortalama yanıt 8 saat." },
-        { "q": "Verilerim nasıl işleniyor?", "a": "Veriler şifreli saklanır ve KVKK/GDPR uyumludur. Ayrıntılar Yasal sayfasında." }
+        { "q": "Verilerim nasıl işleniyor?", "a": "Formlara yazdıkların sana dönüş yapmak, abone olduysan bülten göndermek için saklanır; satılmaz, reklam için kullanılmaz. Siteyle bağlantın HTTPS ile şifrelenir. Ayrıntılar Yasal sayfasında." }
       ],
       "legalCta": "Gizlilik & şartlar",
       "helpCta": "Tüm yardım merkezi"
@@ -132,7 +134,9 @@ export default {
     "sending": "Sending…",
     "sent": "Got it — we'll get back to you soon ✓",
     "sentLong": "Thanks! Your message was received — we'll reply within 24 hours.",
-    "sendError": "Couldn't send. Please check the fields and try again.",
+    "sendError": "Couldn't send. Try again shortly or write to hello@ecozyon.tech.",
+    "fieldsError": "Couldn't send. Check the fields and try again.",
+    "emailError": "This email address does not look valid. Check it and try again.",
     "rateLimited": "Too many attempts. Please try again in {s} seconds.",
     "emailInvalid": "Enter a valid email address.",
     "emailFallback": "or email us directly",
@@ -172,7 +176,7 @@ export default {
       "press": { "t": "Press & media", "d": "Press releases and brand resources." }
     },
     "presence": {
-      "title": "The network you'd join",
+      "title": "Sample network data",
       "cities": "cities",
       "countries": "countries",
       "members": "active members",
@@ -195,7 +199,7 @@ export default {
         { "q": "Is there a free pilot?", "a": "Yes — we offer a 30-day free pilot for organizations, no credit card required." },
         { "q": "How long does onboarding take?", "a": "Typical setup is one week, including device rollout and dashboard configuration." },
         { "q": "Which hours do you support?", "a": "Across EU, US and MENA business hours; average response time is 8 hours." },
-        { "q": "How is my data handled?", "a": "Data is stored encrypted and is KVKK/GDPR compliant. Details are on the Legal page." }
+        { "q": "How is my data handled?", "a": "What you type into the forms is kept so the team can reply, or send you the newsletter if you subscribed; it is not sold or used for advertising. Your connection to the site is encrypted with HTTPS. Details are on the Legal page." }
       ],
       "legalCta": "Privacy & terms",
       "helpCta": "Full help center"

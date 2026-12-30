@@ -116,7 +116,10 @@ export default function MainLayout() {
             "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.45'/></svg>\")",
         }}
       />
-      <div className="relative z-10 flex flex-col min-h-screen">
+      <div className="relative z-10 flex flex-col min-h-screen pt-7">
+        <p role="note" className="fixed top-0 inset-x-0 z-[55] flex h-7 items-center justify-center bg-slate-900 px-3 text-center text-[11px] sm:text-[12px] leading-none text-white">
+          {t.sample.bar}
+        </p>
         <Navbar />
         <main id="main" className="flex-grow">
           <ErrorBoundary>

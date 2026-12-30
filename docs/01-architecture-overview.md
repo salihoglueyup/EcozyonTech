@@ -133,7 +133,7 @@ ecozyon-tech/
 │   │   ├── index.jsx             # MainLayout (Navbar + Outlet + Footer + overlays)
 │   │   ├── Navbar.jsx            # Mega-menu, dil/tema toggle
 │   │   ├── Footer.jsx            # Sütunlu footer
-│   │   └── CookieBanner.jsx      # KVKK uyumlu çerez bildirimi
+│   │   └── CookieBanner.jsx      # Çerez bildirimi
 │   │
 │   ├── features/                 # 17 feature section
 │   │   ├── hero/                 # Ana sayfa hero section

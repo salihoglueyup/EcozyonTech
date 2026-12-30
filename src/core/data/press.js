@@ -12,9 +12,9 @@ export const COVERAGE = [
 
 // Brand fact sheet for the media kit. Static, bilingual where it helps.
 export const BRAND_FACTS = [
-  { id: 'name', label: { tr: 'Yasal ad', en: 'Legal name' }, value: { tr: 'Ecozyon Tech', en: 'Ecozyon Tech' } },
+  { id: 'name', label: { tr: 'Proje adı', en: 'Project name' }, value: { tr: 'Ecozyon Tech', en: 'Ecozyon Tech' } },
   { id: 'founded', label: { tr: 'Kuruluş', en: 'Founded' }, value: { tr: '2026', en: '2026' } },
-  { id: 'hq', label: { tr: 'Merkez', en: 'Headquarters' }, value: { tr: 'İstanbul, Türkiye', en: 'İstanbul, Türkiye' } },
+  { id: 'hq', label: { tr: 'Şehir', en: 'Based in' }, value: { tr: 'İstanbul, Türkiye', en: 'İstanbul, Türkiye' } },
   { id: 'category', label: { tr: 'Kategori', en: 'Category' }, value: { tr: 'İklim teknolojisi · Bulut/API · AI', en: 'Climate tech · Cloud/API · AI' } },
 ];
 

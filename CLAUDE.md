@@ -261,7 +261,9 @@ but the public site **stays statically prerendered for SEO**. Everything is
 blog falls back to the static `src/core/data/posts.js` POSTS, `/admin` shows an
 "unconfigured" sign-in screen, and LinkedIn publishing returns a demo ack. All
 gates pass without any secret (this is the deliver()-style demo-fallback
-philosophy applied throughout).
+philosophy applied throughout). The exception is the forms: with neither a
+database nor email they answer 503 (`FORMS_DEMO=1`, set by the Vite middleware,
+keeps them succeeding locally).
 
 - **Persistence**: `api/_lib/posts-db.js` (Neon Postgres via
   `@neondatabase/serverless`, **api-only** import). `posts` table = scalar

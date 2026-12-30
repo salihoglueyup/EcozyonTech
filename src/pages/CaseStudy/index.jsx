@@ -14,8 +14,8 @@ export default function CaseStudyPage() {
   // Unknown slug (only reachable via a bad client URL — prerender only emits
   // real slugs): send back to the index rather than showing an empty shell.
   useDocumentMeta(
-    item ? `${item.client[lang]} — Ecozyon Tech` : 'Ecozyon Tech',
-    item ? item.summary[lang] : '',
+    item ? `${item.client[lang]} (${t.sample.tag}) — Ecozyon Tech` : 'Ecozyon Tech',
+    item ? `${t.sample.tag}: ${item.summary[lang]}` : '',
   );
   if (!item) return <Navigate to="/cases" replace />;
 
@@ -29,6 +29,7 @@ export default function CaseStudyPage() {
           <Breadcrumbs items={[{ label: lang === 'tr' ? 'Vaka Çalışmaları' : 'Case Studies', to: '/cases' }, { label: item.client[lang] }]} />
 
           <div className="mt-5 flex flex-wrap items-center gap-2 text-[11.5px]">
+            <span className="inline-flex items-center rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-2.5 py-0.5 font-semibold">{t.sample.tag}</span>
             <span className="inline-flex items-center rounded-full px-2.5 py-0.5 font-semibold" style={{ backgroundColor: `${item.accent}1f`, color: item.accent }}>{item.city}</span>
             <span className="inline-flex items-center rounded-full bg-slate-900/[.05] dark:bg-white/[.06] text-slate-600 dark:text-slate-300 px-2.5 py-0.5 font-medium">{item.sector[lang]}</span>
             <span className="text-slate-400">·</span>
