@@ -126,7 +126,7 @@ export default defineConfig({
   },
   // Match production's automatic JSX runtime in the Vitest transform so
   // files that don't import React (primitives, layouts, pages) work in tests.
-  esbuild: { jsx: 'automatic' },
+  oxc: { jsx: { runtime: 'automatic' } },
   test: {
     environment: 'jsdom',
     globals: true,
@@ -166,9 +166,6 @@ export default defineConfig({
         'src/shared/ui/EventsHud.jsx',
         'src/features/dev-tweaks/**',
         'src/shared/3d/**',
-        'src/features/impact-map/**',
-        'src/features/dashboard/**',
-        'src/features/hero/**',
       ],
     },
   },

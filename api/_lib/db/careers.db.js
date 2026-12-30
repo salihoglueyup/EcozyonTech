@@ -1,5 +1,3 @@
-import { ensureSchema as ensurePostsSchema } from './posts.db.js';
-
 import { retentionCutoff } from './retention.js';
 
 export const isConfigured = (env = process.env) => Boolean(env.DATABASE_URL);

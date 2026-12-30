@@ -1,10 +1,6 @@
+import { ipOf } from '../_lib/handlers/forms.js';
 import { handleAdmin } from '../_lib/handlers/admin-router.js';
 import { applyResult } from './_send.js';
-
-const ipOf = (req) =>
-  (req.headers['x-forwarded-for'] || '').split(',')[0].trim() ||
-  req.socket?.remoteAddress ||
-  '';
 
 // The only admin serverless function. vercel.json rewrites /api/admin/<path> to
 // /api/admin?path=<path>.

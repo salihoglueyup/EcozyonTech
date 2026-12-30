@@ -123,7 +123,7 @@ Routes: `/` `/services` `/impact` `/about` `/contact` + `*` → real NotFound pa
   globe, integration=node graph, default=rings); the prerender passes the
   variant per card.
 - **JSX automatic runtime** everywhere (no `import React`). Vitest must match:
-  `esbuild.jsx: 'automatic'` in vite.config.js — do not remove.
+  `oxc.jsx.runtime: 'automatic'` in vite.config.js — do not remove.
 
 ## Known / intentional lint warnings (0 errors, ~12 warnings)
 

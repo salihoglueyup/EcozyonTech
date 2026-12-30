@@ -1,10 +1,5 @@
-import { handle } from './_lib/handlers/forms.js';
+import { handle, ipOf } from './_lib/handlers/forms.js';
 import { handleConfirm, handleUnsubscribe } from './_lib/handlers/unsubscribe.js';
-
-const ipOf = (req) =>
-  (req.headers['x-forwarded-for'] || '').split(',')[0].trim() ||
-  req.socket?.remoteAddress ||
-  '';
 
 export default async function handler(req, res) {
   const { unsubscribe, confirm } = req.query || {};

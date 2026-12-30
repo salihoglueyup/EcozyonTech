@@ -12,6 +12,9 @@ import { UseCases } from '@/features/use-cases';
 import { HowItWorks } from '@/features/how-it-works';
 import { AboutBento } from '@/features/about';
 import { TechEcosystem } from '@/features/tech-ecosystem';
+import { Hero } from '@/features/hero';
+import { DashboardPreview } from '@/features/dashboard';
+import { ImpactMap } from '@/features/impact-map';
 
 // Render smoke tests for the non-3D home/feature sections (previously excluded
 // from coverage). They take the dictionary as a prop; we render each within the
@@ -30,6 +33,9 @@ const CASES = [
   ['HowItWorks', <HowItWorks t={t} lang="tr" />],
   ['AboutBento', <AboutBento t={t} lang="tr" />],
   ['TechEcosystem', <TechEcosystem t={t} lang="tr" />],
+  ['Hero', <Hero />],
+  ['DashboardPreview', <DashboardPreview t={t} lang="tr" />],
+  ['ImpactMap', <ImpactMap t={t} lang="tr" />],
 ];
 
 describe('feature sections render', () => {
