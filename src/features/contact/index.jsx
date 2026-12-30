@@ -274,7 +274,6 @@ export function BentoLocation({ lang }) {
 }
 
 export function BentoStats({ t, lang }) {
-  const isTr = lang === 'tr';
   return (
     <TiltCard tiltMaxAngleX={4} tiltMaxAngleY={4} className="h-full">
       <SpotlightCard className="h-full rounded-3xl bg-white/60 dark:bg-[#0b1220]/60 backdrop-blur-3xl border border-white/50 dark:border-white/10 p-8 flex flex-col justify-between" color="rgba(16,185,129,0.1)">
@@ -301,7 +300,7 @@ export function BentoStats({ t, lang }) {
   );
 }
 
-export function BentoTimeline({ t, lang }) {
+export function BentoTimeline({ t }) {
   return (
     <TiltCard tiltMaxAngleX={4} tiltMaxAngleY={4} className="h-full">
       <SpotlightCard className="h-full rounded-3xl bg-white/60 dark:bg-[#0b1220]/60 backdrop-blur-3xl border border-white/50 dark:border-white/10 p-8 flex flex-col" color="rgba(14,165,233,0.1)">

@@ -1,9 +1,4 @@
-import { handle } from './_lib/handlers/forms.js';
-
-const ipOf = (req) =>
-  (req.headers['x-forwarded-for'] || '').split(',')[0].trim() ||
-  req.socket?.remoteAddress ||
-  '';
+import { handle, ipOf } from './_lib/handlers/forms.js';
 
 // Vercel serverless function. req.body is auto-parsed for application/json.
 export default async function handler(req, res) {

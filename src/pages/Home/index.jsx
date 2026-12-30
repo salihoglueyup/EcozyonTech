@@ -14,7 +14,7 @@ import { DeveloperPreview } from '@/features/home-extras/DeveloperPreview';
 const meta = ROUTES.find((r) => r.key === 'home');
 
 export default function HomePage() {
-  const { t, lang } = useApp();
+  const { lang } = useApp();
   useDocumentMeta(meta.title[lang], SITE.description);
   
   return (

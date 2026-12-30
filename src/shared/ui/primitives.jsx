@@ -336,8 +336,7 @@ export function GlowOrb({ className, color, size = 480 }) {
 }
 
 // Wordmark + mark. Routes home via the SPA router instead of a hash anchor.
-export function EcoLogo({ accent = "emerald", to = "/" }) {
-  const c = accent === "cyan" ? "#0EA5E9" : "#10B981";
+export function EcoLogo({ to = "/" }) {
   return (
     <Link to={to} className="flex items-center gap-2.5 group">
       <span className="relative inline-flex items-center justify-center h-8 w-8 rounded-lg bg-slate-900 dark:bg-slate-800 text-white shadow-sm overflow-hidden">
