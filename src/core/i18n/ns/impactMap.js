@@ -10,6 +10,7 @@ export default {
     "timeLabel": "Yıl",
     "searchP": "Şehir veya ülke ara",
     "nearestLabel": "Sana en yakın pilot",
+    "hint": { "hover": "Bir nokta veya partner üzerine gel → detayları gör.", "click": "Tıkla", "pin": "şehir profilini sabit aç." },
     "layers": {
       "active": {
         "label": "Aktif şehirler",
@@ -76,6 +77,7 @@ export default {
     "timeLabel": "Year",
     "searchP": "Search city or country",
     "nearestLabel": "Nearest pilot to you",
+    "hint": { "hover": "Hover a point or partner → see the details.", "click": "Click", "pin": "pin the city profile." },
     "layers": {
       "active": {
         "label": "Active cities",

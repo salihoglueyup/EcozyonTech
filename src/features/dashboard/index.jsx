@@ -84,13 +84,13 @@ function DashboardPreview({ t, lang }) {
               <span className="h-3 w-3 rounded-full bg-[#28C840] hover:brightness-90" />
             </div>
             <div className="flex items-center gap-1 ml-2">
-              <button className="h-6 w-6 rounded-md grid place-items-center text-slate-400 hover:bg-slate-900/[.05] hover:text-slate-700 dark:hover:text-slate-300">
+              <span aria-hidden="true" className="h-6 w-6 rounded-md grid place-items-center text-slate-400">
                 <svg viewBox="0 0 14 14" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M9 4L5 7l4 3" strokeLinecap="round" strokeLinejoin="round"/></svg>
-              </button>
-              <button className="h-6 w-6 rounded-md grid place-items-center text-slate-400 hover:bg-slate-900/[.05] hover:text-slate-700 dark:hover:text-slate-300">
+              </span>
+              <span aria-hidden="true" className="h-6 w-6 rounded-md grid place-items-center text-slate-400">
                 <svg viewBox="0 0 14 14" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M5 4l4 3-4 3" strokeLinecap="round" strokeLinejoin="round"/></svg>
-              </button>
-              <button onClick={() => setTick((t) => t + 1)} className="h-6 w-6 rounded-md grid place-items-center text-slate-400 hover:bg-slate-900/[.05] hover:text-slate-700 dark:hover:text-slate-300">
+              </span>
+              <button onClick={() => setTick((t) => t + 1)} aria-label={lang === 'tr' ? 'Yenile' : 'Refresh'} className="h-6 w-6 rounded-md grid place-items-center text-slate-400 hover:bg-slate-900/[.05] hover:text-slate-700 dark:hover:text-slate-300">
                 <svg viewBox="0 0 14 14" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 7a4 4 0 0 1 7-2.5M11 7a4 4 0 0 1-7 2.5M3 4v2.5h2.5M11 9.5V7H8.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </button>
             </div>
@@ -151,10 +151,10 @@ function DashboardPreview({ t, lang }) {
               <div className="mt-6 pt-5 border-t border-slate-900/[.06]">
                 <div className="text-[10px] uppercase tracking-[.14em] text-slate-500 dark:text-slate-400 font-semibold px-2 mb-2">Workspace</div>
                 {["Personal", "Atlas Bank", "Helios Energy"].map((w, i) => (
-                  <a key={i} href="#" className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12px] ${i === 0 ? "text-slate-900 dark:text-slate-100 font-medium" : "text-slate-500 dark:text-slate-400 hover:bg-slate-900/[.04] dark:hover:bg-white/[.06]"}`}>
+                  <div key={i} className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12px] ${i === 0 ? "text-slate-900 dark:text-slate-100 font-medium" : "text-slate-500 dark:text-slate-400"}`}>
                     <span className={`h-1.5 w-1.5 rounded-full ${i === 0 ? "bg-emerald-500" : "bg-slate-300"}`} />
                     {w}
-                  </a>
+                  </div>
                 ))}
               </div>
             </aside>

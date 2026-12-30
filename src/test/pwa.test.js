@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -63,5 +63,26 @@ describe('service worker', () => {
       expect(sw).toContain(font);
       expect(() => readFileSync(join(root, 'public', font))).not.toThrow();
     }
+  });
+});
+
+describe('service worker fetch routing', () => {
+  it('leaves API requests to the network', () => {
+    const listeners = {};
+    const self = {
+      location: { origin: 'https://site.test' },
+      addEventListener: (type, fn) => { listeners[type] = fn; },
+    };
+    const caches = { match: vi.fn(async () => undefined), open: vi.fn(async () => ({ put: vi.fn() })) };
+    const network = vi.fn(async () => ({ ok: false, clone: () => ({}) }));
+    new Function('self', 'caches', 'fetch', 'URL', readFileSync(join(root, 'public', 'sw.js'), 'utf8'))(self, caches, network, URL);
+    const request = (path) => {
+      const event = { request: { method: 'GET', mode: 'cors', url: `https://site.test${path}` }, respondWith: vi.fn() };
+      listeners.fetch(event);
+      return event.respondWith;
+    };
+    expect(request('/api/posts')).not.toHaveBeenCalled();
+    expect(request('/api/admin/contacts')).not.toHaveBeenCalled();
+    expect(request('/assets/index.js')).toHaveBeenCalled();
   });
 });

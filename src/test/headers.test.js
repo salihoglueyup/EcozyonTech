@@ -47,3 +47,10 @@ describe('vercel.json security headers', () => {
     expect(a['Cache-Control']).toMatch(/immutable/);
   });
 });
+
+describe('vercel.json fallback rewrite', () => {
+  it('serves unknown and client-only routes an empty shell, not the prerendered home page', () => {
+    expect(cfg.rewrites.at(-1)).toEqual({ source: '/(.*)', destination: '/spa.html' });
+    expect(readFileSync(join(root, 'scripts', 'prerender.mjs'), 'utf8')).toContain("'spa.html'");
+  });
+});

@@ -324,3 +324,11 @@ Tüm değişkenler **opsiyoneldir** — hiçbiri olmadan site açılır, ama for
 - [09 — Database & CMS](./09-database-cms.md)
 - [12 — CI/CD & Deployment](./12-ci-cd-deployment.md)
 - [11 — Testing Strategy](./11-testing-strategy.md)
+
+## Newsletter unsubscribe
+
+`GET /api/newsletter?unsubscribe=<token>` shows a confirmation page; `POST` to the
+same URL removes the address. The token is the address plus an HMAC keyed by
+`SESSION_SECRET`, and each broadcast email carries its own link. `SITE_URL`
+overrides the origin used in that link. A broadcast counts only the batches the
+mail service accepted, and answers 502 when none were.

@@ -6,6 +6,7 @@ import { handleAdminJobs, handleAdminJob, firePublishSideEffects } from './handl
 import { handleAdminCareers } from './handlers/admin-careers.js';
 import { handleAdminContacts } from './handlers/admin-contacts.js';
 import { handleAdminNewsletter } from './handlers/admin-newsletter.js';
+import { handleUnsubscribe, unsubscribeToken } from './handlers/unsubscribe.js';
 import * as jobs from './db/jobs.db.js';
 import * as careers from './db/careers.db.js';
 import * as contacts from './db/contacts.db.js';
@@ -293,5 +294,57 @@ describe('admin newsletter handler', () => {
   it('500s when the database fails', async () => {
     db.error = new Error('down');
     expect((await handleAdminNewsletter('GET', '', {}, cookie, env)).status).toBe(500);
+  });
+});
+
+describe('newsletter delivery and unsubscribe', () => {
+  const mail = { subject: 'News', message: 'Body' };
+  const broadcast = (e) => handleAdminNewsletter('POST', 'broadcast', mail, cookie, e);
+  const subscribers = (n) => Array.from({ length: n }, (_, i) => ({ email: `s${i}@example.test` }));
+
+  it('reports a refused broadcast as a failure', async () => {
+    db.rows = subscribers(2);
+    fetchMock.mockResolvedValue({ ok: false, status: 403 });
+    expect(await broadcast(mailEnv)).toEqual({ status: 502, body: { ok: false, error: 'delivery_failed' } });
+  });
+
+  it('counts only the accepted batches', async () => {
+    db.rows = subscribers(51);
+    fetchMock.mockResolvedValueOnce({ ok: true }).mockRejectedValueOnce(new Error('network'));
+    expect((await broadcast(mailEnv)).body).toEqual({ ok: true, count: 50, failed: 1 });
+  });
+
+  it('gives every recipient their own unsubscribe link', async () => {
+    db.rows = subscribers(2);
+    await broadcast({ ...mailEnv, SITE_URL: 'https://site.test' });
+    const [first, second] = sent(0);
+    const link = `https://site.test/api/newsletter?unsubscribe=${unsubscribeToken('s0@example.test', env)}`;
+    expect(first.text).toContain(link);
+    expect(first.headers['List-Unsubscribe']).toBe(`<${link}>`);
+    expect(second.text).not.toContain(link);
+  });
+
+  it('removes the address only on POST, and only with a genuine token', async () => {
+    const token = unsubscribeToken('s0@example.test', env);
+    const page = await handleUnsubscribe('GET', token, env);
+    expect(page.status).toBe(200);
+    expect(page.html).toContain('method="post"');
+    expect(db.queries).toHaveLength(0);
+
+    expect((await handleUnsubscribe('POST', token, env)).status).toBe(200);
+    expect(db.queries.at(-1).text).toMatch(/DELETE FROM newsletter_subscribers WHERE email/);
+    expect(db.queries.at(-1).values).toEqual(['s0@example.test']);
+
+    const forged = `${Buffer.from('other@example.test').toString('base64url')}.${token.split('.')[1]}`;
+    db.queries = [];
+    expect((await handleUnsubscribe('POST', forged, env)).status).toBe(400);
+    expect((await handleUnsubscribe('POST', '', env)).status).toBe(400);
+    expect(db.queries).toHaveLength(0);
+  });
+
+  it('says so when the address could not be removed', async () => {
+    db.error = new Error('down');
+    const token = unsubscribeToken('s0@example.test', env);
+    expect((await handleUnsubscribe('POST', token, env)).status).toBe(503);
   });
 });

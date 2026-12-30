@@ -227,14 +227,15 @@ function Dashboard({ a, login, onLogout }) {
 
   const updateStatus = async (id, type, status) => {
     try {
-      await fetch(`/api/admin/${type}/${id}`, { 
+      const res = await fetch(`/api/admin/${type}/${id}`, { 
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status })
       });
+      if (!res.ok) throw new Error('update_failed');
       refreshData();
     } catch {
-      /* network error: the list keeps showing the real state */
+      toast({ message: 'Durum güncellenemedi.', type: 'error' });
     }
   };
 
@@ -290,7 +291,7 @@ function Dashboard({ a, login, onLogout }) {
       });
       const data = await res.json();
       if (data.ok) {
-        alert(`Başarıyla ${data.count} aboneye gönderildi! ${data.demo ? '(Demo Mod)' : ''}`);
+        alert(`${data.count} aboneye gönderildi.${data.failed ? ` ${data.failed} adrese gönderilemedi.` : ''} ${data.demo ? '(Demo Mod)' : ''}`);
       } else {
         alert('Gönderim başarısız: ' + data.error);
       }
@@ -433,7 +434,7 @@ function Dashboard({ a, login, onLogout }) {
                 </div>
               </div>
               <div className="mt-2 text-[12px] uppercase tracking-widest text-slate-400 font-semibold">{c.purpose}</div>
-              <div className="mt-2 p-4 bg-slate-50 dark:bg-slate-900/50 rounded-xl text-[14px] text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">{c.message}</div>
+              <div className="mt-2 p-4 bg-slate-50 dark:bg-slate-900/50 rounded-xl text-[14px] text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">{c.message}</div>
             </div>
           ))}
         </div>
@@ -483,7 +484,7 @@ function Dashboard({ a, login, onLogout }) {
                 </div>
               </div>
               <div className="mt-2 text-[12px] uppercase tracking-widest text-slate-400 font-semibold">Pozisyon: {c.role}</div>
-              <div className="mt-2 p-4 bg-slate-50 dark:bg-slate-900/50 rounded-xl text-[14px] text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap">{c.note}</div>
+              <div className="mt-2 p-4 bg-slate-50 dark:bg-slate-900/50 rounded-xl text-[14px] text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">{c.note}</div>
             </div>
           ))}
         </div>

@@ -77,3 +77,16 @@ describe('CommandPalette', () => {
     expect(screen.getByText(/sonuç bulunamadı/i)).toBeTruthy();
   });
 });
+
+describe('search asked for before the palette had loaded', () => {
+  it('opens as soon as it mounts', async () => {
+    render(
+      <AppProvider>
+        <MemoryRouter>
+          <CommandPalette initialOpen />
+        </MemoryRouter>
+      </AppProvider>,
+    );
+    expect(await screen.findByRole('dialog')).toBeTruthy();
+  });
+});

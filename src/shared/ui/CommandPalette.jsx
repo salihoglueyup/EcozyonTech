@@ -14,7 +14,7 @@ import { buildCommands, filterCommands, orderByRecents } from './commands';
 
 // Site-wide ⌘K / Ctrl+K palette. Mounted once in the layout; renders nothing
 // until opened, so it adds nothing to the prerendered HTML.
-export default function CommandPalette() {
+export default function CommandPalette({ initialOpen = false }) {
   const { lang, t, theme, setTheme, setLang } = useApp();
   const navigate = useNavigate();
   const toast = useToast();
@@ -139,10 +139,12 @@ export default function CommandPalette() {
     const onOpen = () => { setRecentSlugs(readRecents()); setSavedSlugs(readSaved()); setOpen(true); };
     window.addEventListener('keydown', onKey);
     window.addEventListener('ecozyon:cmdk', onOpen);
+    if (initialOpen) onOpen();
     return () => {
       window.removeEventListener('keydown', onKey);
       window.removeEventListener('ecozyon:cmdk', onOpen);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- read once, at mount
   }, []);
 
   if (!open) return null;
