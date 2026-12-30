@@ -58,7 +58,7 @@ const postOgSvg = (post) =>
     eyebrow: 'Ecozyon Tech · Blog',
     title: post.title.tr,
     subtitle: post.excerpt.tr,
-    footerLeft: 'ECOZYON.TECH/BLOG',
+    footerLeft: `${SITE.domain.toUpperCase()}/BLOG`,
     footerRight: post.date || today,
     variant: 'post',
   });
@@ -70,7 +70,7 @@ const routeOgSvg = (route) =>
     eyebrow: 'Ecozyon Tech',
     title: route.navTitle,
     subtitle: route.desc,
-    footerLeft: 'ECOZYON.TECH',
+    footerLeft: SITE.domain.toUpperCase(),
     footerRight: OG_FOOTER,
     variant: ROUTE_VARIANT[route.key] || 'default',
   });
@@ -80,7 +80,7 @@ const caseOgSvg = (cs) =>
     eyebrow: `Ecozyon Tech · Örnek vaka · ${cs.city}`,
     title: cs.client.tr,
     subtitle: cs.summary.tr,
-    footerLeft: 'ECOZYON.TECH/CASES',
+    footerLeft: `${SITE.domain.toUpperCase()}/CASES`,
     footerRight: String(cs.year),
     variant: 'case',
   });
@@ -239,7 +239,7 @@ await writeFile(
       eyebrow: 'Ecozyon Tech',
       title: 'AI ile sürdürülebilirlik',
       subtitle: SITE.description,
-      footerLeft: 'ECOZYON.TECH',
+      footerLeft: SITE.domain.toUpperCase(),
       footerRight: OG_FOOTER,
     }),
   ),

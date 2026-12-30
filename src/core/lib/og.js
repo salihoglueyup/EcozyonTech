@@ -1,6 +1,8 @@
 // Pure builder for branded Open Graph cards (1200×630 SVG). Shared by the
 // prerender step for blog posts and every main route, so social previews
 // stay on-brand. Lives in src so it is unit-tested and counted in coverage.
+import { SITE } from '../config/site.js';
+
 const esc = (s) =>
   String(s ?? '')
     .replace(/&/g, '&amp;')
@@ -73,7 +75,7 @@ export function ogCardSvg({
   eyebrow = 'Ecozyon Tech',
   title = '',
   subtitle = '',
-  footerLeft = 'ECOZYON.TECH',
+  footerLeft = SITE.domain.toUpperCase(),
   footerRight = '',
   variant = 'default',
 } = {}) {
