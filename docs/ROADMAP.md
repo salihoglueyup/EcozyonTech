@@ -153,14 +153,15 @@ ekran okuyucu denenmedi. Bu yüzden "tüm hatalar" garantisi yoktur; Faz 16 yeni
   Private vulnerability reporting.
 
 ## Faz 8 — PWA ve önbellek (`public/sw.js`, `manifest.webmanifest`)
-- [ ] **F8.1** 🟠 [K] Hash'siz dosyalar **cache-first** ve sürüm sabit (`ecozyon-v3`): `feed.xml`,
+- [x] **F8.1** 🟠 [K] Hash'siz dosyalar **cache-first** ve sürüm sabit (`ecozyon-v3`): `feed.xml`,
   `sitemap.xml`, `/logos/*`, ekip fotoğrafları, yazı tipleri güncellense de eski kopya sunulur.
   Yalnız `/assets/*-hash` cache-first; diğerleri stale-while-revalidate; sürüm derlemede üretilsin.
-- [ ] **F8.2** 🟡 [K] Sayfa gezinmelerinde hatalı yanıtlar (500, 404) da önbelleğe yazılıyor → `res.ok` şartı.
-- [ ] **F8.3** 🟡 [D] Manifest ikonu 200×200 JPEG ama `512x512` diye bildiriliyor, `maskable` de aynı
+- [x] **F8.2** 🟡 [K] Sayfa gezinmelerinde hatalı yanıtlar (500, 404) da önbelleğe yazılıyor → `res.ok` şartı.
+- [x] **F8.3** 🟡 [D] Manifest ikonu 200×200 JPEG ama `512x512` diye bildiriliyor, `maskable` de aynı
   dosya → gerçek 192 ve 512 PNG + ayrı maskable.
-- [ ] **F8.4** ⚪ [?] `offline.html` CSP altında doğru görünüyor mu; TR/EN.
-- [ ] **F8.5** ⚪ Güncelleme bildirimi ("yeni sürüm var, yenile").
+  Not: ikonlar 200×200 logodan üretildi; 512'lik sürüm biraz yumuşak. Vektör ya da büyük logo gelirse yenilenir.
+- [x] **F8.4** ⚪ [?] `offline.html` CSP altında doğru görünüyor mu; TR/EN.
+- [x] **F8.5** ⚪ Güncelleme bildirimi ("yeni sürüm var, yenile").
 - **Test:** `src/test/pwa.test.js` genişlet; tarayıcıda çevrimdışı deneme.
 
 ## Faz 9 — Çalışmayan düğmeler ve bağlantılar

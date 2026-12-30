@@ -2,6 +2,7 @@ import { useState, useEffect, lazy, Suspense, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import { UpdateNotice } from './UpdateNotice';
 import CookieBanner from './CookieBanner';
 import { useApp } from '@/app/providers/AppProvider';
 import { ErrorBoundary } from '@/shared/ui/ErrorBoundary';
@@ -171,6 +172,7 @@ export default function MainLayout() {
       {import.meta.env.DEV && <VitalsHud />}
       {import.meta.env.DEV && <EventsHud />}
       <CookieBanner />
+      <UpdateNotice />
     </div>
   );
 }

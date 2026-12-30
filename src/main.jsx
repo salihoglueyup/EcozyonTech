@@ -28,6 +28,12 @@ import('./core/lib/vitals.js').then((vitals) => vitals.registerVitals())
 // never serves stale cached assets. Best-effort: failures are non-fatal.
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {})
+    import('./core/lib/appUpdate.js').then((update) => update.watchForUpdate(navigator.serviceWorker))
+    navigator.serviceWorker.register('/sw.js').then((registration) => {
+      // A tab left open for days would otherwise never ask for a newer worker.
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') registration.update().catch(() => {})
+      })
+    }).catch(() => {})
   })
 }
