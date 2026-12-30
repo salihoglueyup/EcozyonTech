@@ -1,6 +1,8 @@
 import React from 'react';
 import { Marquee } from '@/shared/ui/Marquee';
 import { SpotlightCard } from '@/shared/ui/SpotlightCard';
+import { useApp } from '@/app/providers/AppProvider';
+import { COPY } from './copy';
 
 const LOGOS = [
   { name: 'React', src: '/logos/react.svg' },
@@ -12,10 +14,11 @@ const LOGOS = [
 ];
 
 export function TechMarquee() {
+  const { lang } = useApp();
   return (
     <section className="relative py-12 lg:py-16 border-b border-slate-900/[.06] dark:border-white/[.06] overflow-hidden">
       <div className="text-center text-[10.5px] uppercase tracking-[.18em] font-semibold text-slate-500 mb-10">
-        Powered by industry-leading technologies
+        {COPY[lang].marquee}
       </div>
       
       <div className="relative flex w-full max-w-7xl mx-auto items-center">

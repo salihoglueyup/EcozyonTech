@@ -2,9 +2,11 @@ import React from 'react';
 import { useApp } from '@/app/providers/AppProvider';
 import { Reveal } from '@/shared/ui/useReveal';
 import { Sparkline } from '@/shared/ui/charts';
+import { COPY } from './copy';
 
 export function DashboardPreview() {
-  const { t } = useApp();
+  const { lang } = useApp();
+  const c = COPY[lang].preview;
   
   return (
     <section className="relative py-12 lg:py-16 -mt-10 lg:-mt-20 z-10 hidden sm:block">
@@ -28,13 +30,13 @@ export function DashboardPreview() {
                 {/* Panel 1 */}
                 <div className="col-span-2 rounded-xl border border-slate-200/50 dark:border-white/5 bg-white/40 dark:bg-white/[.02] p-5">
                    <div className="flex items-center justify-between mb-4">
-                     <div className="text-[13px] font-semibold text-slate-800 dark:text-slate-200">Global Traffic (Live)</div>
+                     <div className="text-[13px] font-semibold text-slate-800 dark:text-slate-200">{c.traffic}</div>
                      <div className="flex items-center gap-2 text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
                        <span className="relative flex h-2 w-2">
                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                        </span>
-                       System Nominal
+                       {c.nominal}
                      </div>
                    </div>
                    <Sparkline data={[12, 14, 18, 15, 22, 28, 25, 30, 35, 32, 40, 45]} color="#0EA5E9" height={60} width={400} className="w-full h-16 opacity-80" />
@@ -42,7 +44,7 @@ export function DashboardPreview() {
                 
                 {/* Panel 2 */}
                 <div className="rounded-xl border border-slate-200/50 dark:border-white/5 bg-white/40 dark:bg-white/[.02] p-5">
-                  <div className="text-[13px] font-semibold text-slate-800 dark:text-slate-200 mb-4">AI Inference Nodes</div>
+                  <div className="text-[13px] font-semibold text-slate-800 dark:text-slate-200 mb-4">{c.nodes}</div>
                   <div className="space-y-4 mt-6">
                      {[
                        { label: 'eu-central-1', load: 45, color: 'bg-emerald-500' },

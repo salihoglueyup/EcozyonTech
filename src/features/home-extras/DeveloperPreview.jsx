@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Reveal } from '@/shared/ui/useReveal';
 import { useInView } from '@/shared/ui/useInView';
+import { useApp } from '@/app/providers/AppProvider';
+import { COPY } from './copy';
 
 const LINES = [
   { text: "> ecozyon init --cloud", type: "input", delay: 0 },
@@ -16,6 +18,8 @@ const LINES = [
 ];
 
 export function DeveloperPreview() {
+  const { lang } = useApp();
+  const c = COPY[lang].developer;
   const [ref, seen] = useInView(0.5);
   const [visibleLines, setVisibleLines] = useState([]);
 
@@ -39,26 +43,26 @@ export function DeveloperPreview() {
         
         <Reveal>
           <div>
-            <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-cyan-600 dark:text-cyan-400 mb-3">Developer Experience</div>
+            <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-cyan-600 dark:text-cyan-400 mb-3">{c.eyebrow}</div>
             <h2 className="font-display text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.08] tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-              Built for modern engineering teams.
+              {c.title}
             </h2>
             <p className="mt-4 text-[15px] text-slate-600 dark:text-slate-400 leading-relaxed max-w-md">
-              Deploy your infrastructure globally in seconds. Our CLI and SDKs are designed to integrate seamlessly into your existing CI/CD pipelines, giving you full programmatic control over your cloud environment.
+              {c.text}
             </p>
             <div className="mt-8 flex gap-4">
                <Link to="/developers" className="rounded-full bg-slate-900 dark:bg-white px-5 py-2.5 text-[13px] font-medium text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 transition">
-                 Read the Docs
+                 {c.docs}
                </Link>
                <a href="https://github.com/salihoglueyup/EcozyonTech" target="_blank" rel="noreferrer" className="rounded-full bg-transparent px-5 py-2.5 text-[13px] font-medium text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 transition">
-                 View GitHub
+                 {c.github}
                </a>
             </div>
           </div>
         </Reveal>
 
         <Reveal delay={200}>
-          <div ref={ref} className="rounded-xl overflow-hidden border border-slate-800 bg-[#0d1117] shadow-2xl">
+          <div ref={ref} lang="en" className="rounded-xl overflow-hidden border border-slate-800 bg-[#0d1117] shadow-2xl">
             {/* Terminal Header */}
             <div className="flex items-center gap-2 px-4 py-3 bg-[#161b22] border-b border-slate-800">
                <div className="flex gap-1.5">

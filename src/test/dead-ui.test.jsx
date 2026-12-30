@@ -5,6 +5,7 @@ import { DeveloperPreview } from '@/features/home-extras/DeveloperPreview';
 import { UseCases } from '@/features/use-cases';
 import { DashboardPreview } from '@/features/dashboard';
 import { ECO_I18N } from '@/core/i18n/dictionary';
+import { AppProvider } from '@/app/providers/AppProvider';
 
 vi.mock('@/shared/3d/LazyGlobes', () => ({ WorldGlobe: () => null, EcoGlobe: () => null }));
 
@@ -14,9 +15,13 @@ const show = (ui) => render(<MemoryRouter>{ui}</MemoryRouter>);
 
 describe('developer section', () => {
   it('links to the docs and the repository', () => {
-    show(<DeveloperPreview />);
-    expect(screen.getByRole('link', { name: 'Read the Docs' })).toHaveAttribute('href', '/developers');
-    expect(screen.getByRole('link', { name: 'View GitHub' })).toHaveAttribute(
+    show(
+      <AppProvider>
+        <DeveloperPreview />
+      </AppProvider>,
+    );
+    expect(screen.getByRole('link', { name: 'Belgeleri oku' })).toHaveAttribute('href', '/developers');
+    expect(screen.getByRole('link', { name: 'GitHub’da gör' })).toHaveAttribute(
       'href',
       'https://github.com/salihoglueyup/EcozyonTech',
     );

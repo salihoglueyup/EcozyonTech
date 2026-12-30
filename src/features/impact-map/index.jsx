@@ -13,7 +13,7 @@ import { useApp } from '@/app/providers/AppProvider';
 
 function ImpactMap({ t }) {
   const m = t.impactMap;
-  const { isDark, accents } = useApp();
+  const { isDark, accents, lang } = useApp();
   const cities = useMemo(() => CITIES || [], []);
 
   const [layers, setLayers] = useState({
@@ -64,7 +64,7 @@ function ImpactMap({ t }) {
   }, []);
   // kg/sec rate (very small) shown as accumulating decimal
   const co2Rate = totalCo2 / 86400; // kg saved per second across the network
-  const liveCo2 = (liveTick * co2Rate).toFixed(2);
+  const liveCo2 = (liveTick * co2Rate).toLocaleString(lang, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
   // Nearest pilot — fake, picks closest by hash of locale
   // Picked after mount: the browser locale is unknown to the prerender.
@@ -238,6 +238,7 @@ function ImpactMap({ t }) {
 }
 
 function StatPill({ label, value, accent, live, trend }) {
+  const { lang } = useApp();
   const [ref, seen] = useInView(0.3);
   // Live counters update continuously — don't tween them, just render.
   return (
@@ -245,7 +246,7 @@ function StatPill({ label, value, accent, live, trend }) {
       {live && (
         <span className="absolute top-3 right-3 inline-flex items-center gap-1 text-[9px] uppercase tracking-wider font-semibold text-emerald-700">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          live
+          {lang === "tr" ? "canlı" : "live"}
         </span>
       )}
       <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400">{label}</div>
@@ -260,6 +261,7 @@ function StatPill({ label, value, accent, live, trend }) {
 }
 
 function HoverCard({ city, pos, m }) {
+  const { lang } = useApp();
   // Position is in pixels relative to globe container; clamp inside viewport.
   const style = pos ? {
     left: Math.max(8, Math.min(pos.x + 14, 9999)),
@@ -278,7 +280,7 @@ function HoverCard({ city, pos, m }) {
         <div className="font-display text-[16px] tracking-tight text-slate-900 dark:text-slate-100 leading-tight">{city.name}</div>
         {!city.capital && (
           <div className="mt-2 space-y-1 text-[11px] text-slate-600 dark:text-slate-400">
-            <div className="flex justify-between gap-3"><span>{m.details.users}</span><span className="font-mono text-slate-900 dark:text-slate-100">{city.users.toLocaleString()}</span></div>
+            <div className="flex justify-between gap-3"><span>{m.details.users}</span><span className="font-mono text-slate-900 dark:text-slate-100">{city.users.toLocaleString(lang)}</span></div>
             <div className="flex justify-between gap-3"><span>{m.details.co2}</span><span className="font-mono text-emerald-700">{city.co2} kg</span></div>
             <div className="flex justify-between gap-3"><span>{m.details.solar}</span><span className="font-mono text-amber-600">{city.solar}%</span></div>
           </div>
@@ -289,6 +291,7 @@ function HoverCard({ city, pos, m }) {
 }
 
 function LayerPanel({ layers, toggle, m, showTerminator, setShowTerminator }) {
+  const { lang } = useApp();
   const items = [
     { key: "active", spec: m.layers.active },
     { key: "partners", spec: m.layers.partners },
@@ -298,7 +301,7 @@ function LayerPanel({ layers, toggle, m, showTerminator, setShowTerminator }) {
   ];
   return (
     <div className="p-5">
-      <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400 mb-4">Veri katmanları</div>
+      <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400 mb-4">{lang === "tr" ? "Veri katmanları" : "Data layers"}</div>
       <div className="space-y-1.5">
         {items.map(({ key, spec }) => (
           <LayerRow key={key} on={layers[key]} onToggle={() => toggle(key)} spec={spec} />
@@ -333,6 +336,7 @@ function LayerRow({ on, onToggle, spec }) {
 }
 
 function CityDetail({ city, m, onClose }) {
+  const { lang } = useApp();
   const study = caseByCity(city.name);
   return (
     <div className="p-5 relative">
@@ -355,7 +359,7 @@ function CityDetail({ city, m, onClose }) {
       )}
 
       <div className="mt-5 grid grid-cols-2 gap-3">
-        <DetailStat label={m.details.users}   value={city.users.toLocaleString()} accent="#0EA5E9" />
+        <DetailStat label={m.details.users}   value={city.users.toLocaleString(lang)} accent="#0EA5E9" />
         <DetailStat label={m.details.co2}     value={`${city.co2} kg`}           accent="#10B981" />
         <DetailStat label={m.details.solar}   value={`${city.solar}%`}           accent="#F59E0B" />
         <DetailStat label={m.details.since}   value={city.since}                  accent="#7C3AED" />

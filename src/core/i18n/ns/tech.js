@@ -82,7 +82,7 @@ export default {
       ],
       "badges": [
         "Solar Pioneer",
-        "Bike Champion",
+        "Bisiklet şampiyonu",
         "Zero-Waste",
         "Local Sourcer",
         "Plant-Forward"

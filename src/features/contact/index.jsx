@@ -285,13 +285,13 @@ export function BentoStats({ t, lang }) {
         <div className="grid grid-cols-2 gap-6">
           <div>
             <div className="font-display text-[32px] lg:text-[40px] font-bold text-slate-900 dark:text-white leading-none">
-              <AnimatedNumber value={STATS.users} play={true} format={n => new Intl.NumberFormat().format(Math.floor(n))} />
+              <AnimatedNumber value={STATS.users} play={true} format={n => new Intl.NumberFormat(lang).format(Math.floor(n))} />
             </div>
             <div className="text-[13px] text-slate-500 mt-1">{t.contact.presence.members}</div>
           </div>
           <div>
             <div className="font-display text-[32px] lg:text-[40px] font-bold text-slate-900 dark:text-white leading-none">
-              <AnimatedNumber value={STATS.co2} play={true} format={n => new Intl.NumberFormat().format(Math.floor(n))} />
+              <AnimatedNumber value={STATS.co2} play={true} format={n => new Intl.NumberFormat(lang).format(Math.floor(n))} />
             </div>
             <div className="text-[13px] text-slate-500 mt-1">{t.contact.presence.co2}</div>
           </div>

@@ -76,7 +76,7 @@ export function Hero() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between">
                     <div className="text-[10.5px] uppercase tracking-[.12em] text-slate-500 font-semibold">{t.hero.live}</div>
-                    <div className="text-[10px] text-emerald-700 font-mono">●  LIVE</div>
+                    <div className="text-[10px] text-emerald-700 font-mono">●  {lang === "tr" ? "CANLI" : "LIVE"}</div>
                   </div>
                   <div className="mt-1 text-[13px] text-slate-800 dark:text-slate-200 leading-snug min-h-[2.6em]">
                     <Typewriter key={liveIdx} text={t.hero.liveItems[liveIdx]} />
@@ -152,7 +152,8 @@ function FloatChip({ className, delay, color, children }) {
 
 // ── VideoModal (placeholder for vision film) ───────────────────────────────
 function VideoModal({ onClose }) {
-  const { t } = useApp();
+  const { t, lang } = useApp();
+  const c = lang === 'tr' ? { tip: 'AI önerisi', apply: '✓ Uygula' } : { tip: 'AI tip', apply: '✓ Apply' };
   const [progress, setProgress] = useState(0);
   const [playing, setPlaying] = useState(true);
   const titleId = "video-modal-title";
@@ -269,11 +270,11 @@ function VideoModal({ onClose }) {
                     <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-cyan-500 to-emerald-500 text-white">
                       <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M10 2v3M10 15v3M2 10h3M15 10h3M4.6 4.6l2.1 2.1M13.3 13.3l2.1 2.1M4.6 15.4l2.1-2.1M13.3 6.7l2.1-2.1" strokeLinecap="round" /></svg>
                     </span>
-                    <span className="text-[10.5px] uppercase tracking-[.14em] text-emerald-300 font-semibold">AI tip</span>
+                    <span className="text-[10.5px] uppercase tracking-[.14em] text-emerald-300 font-semibold">{c.tip}</span>
                   </div>
                   <div className="mt-2 text-[14px] text-white">{t.hero.video.aiTip}</div>
                   <div className="mt-3 flex items-center gap-2">
-                    <span className="rounded-full bg-white text-slate-900 text-[11px] font-semibold px-3 py-1.5">✓ Apply</span>
+                    <span className="rounded-full bg-white text-slate-900 text-[11px] font-semibold px-3 py-1.5">{c.apply}</span>
                     <span className="text-[11px] text-slate-300">{t.hero.video.applied}</span>
                   </div>
                 </div>

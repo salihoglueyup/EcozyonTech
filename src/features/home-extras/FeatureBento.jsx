@@ -4,6 +4,7 @@ import { Reveal } from '@/shared/ui/useReveal';
 import { SpotlightCard } from '@/shared/ui/SpotlightCard';
 import { AnimatedIcon } from '@/shared/ui/AnimatedIcon';
 import { Sparkline } from '@/shared/ui/charts';
+import { COPY } from './copy';
 
 const BENTO_ICONS = [
   <g key="globe"><circle cx="10" cy="10" r="8" stroke="currentColor" strokeWidth="1.5" fill="none"/><ellipse cx="10" cy="10" rx="4" ry="8" stroke="currentColor" strokeWidth="1.5" fill="none"/><path d="M2 10h16" stroke="currentColor" strokeWidth="1.5"/></g>,
@@ -12,7 +13,8 @@ const BENTO_ICONS = [
 ];
 
 export function FeatureBento() {
-  const { t } = useApp();
+  const { t, lang } = useApp();
+  const c = COPY[lang].bento;
   const h = t.home; // Has whyTitle, whyEyebrow, and why[] (3 items)
   
   return (
@@ -81,8 +83,8 @@ export function FeatureBento() {
               <div className="relative z-10 md:w-1/2 h-full w-full flex items-center justify-center">
                  <div className="w-full max-w-sm rounded-xl border border-slate-900/10 dark:border-white/10 bg-slate-50 dark:bg-slate-900/50 p-6 shadow-inner">
                     <div className="flex items-center justify-between mb-2">
-                       <span className="text-[12px] font-mono text-slate-500">Security Scans</span>
-                       <span className="text-[12px] font-mono text-emerald-500">0 vulnerabilities</span>
+                       <span className="text-[12px] font-mono text-slate-500">{c.scans}</span>
+                       <span className="text-[12px] font-mono text-emerald-500">{c.clean}</span>
                     </div>
                     <Sparkline data={[5, 4, 6, 2, 8, 3, 4, 1, 3, 2, 5]} color="#6366f1" height={50} width={300} className="w-full h-12" />
                  </div>
