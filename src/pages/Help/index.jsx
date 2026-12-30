@@ -36,7 +36,7 @@ export default function HelpPage() {
   return (
     <section className="relative py-20 lg:py-28 pt-32">
       <div className="mx-auto max-w-3xl px-6">
-        <Reveal>
+        <div>
           <PageHeader
             eyebrow={t.help.eyebrow}
             title={t.help.title}
@@ -44,7 +44,7 @@ export default function HelpPage() {
             intro={t.help.intro}
             className="mb-10"
           />
-        </Reveal>
+        </div>
 
         <SearchInput
           className="mb-5"

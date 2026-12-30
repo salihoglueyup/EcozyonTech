@@ -92,7 +92,7 @@ export default function StyleguidePage() {
 
       <SectionNav sections={navSections} />
       <div className="relative mx-auto max-w-4xl px-6">
-        <Reveal>
+        <div>
           <PageHeader
             eyebrow={g.eyebrow}
             title={g.title}
@@ -100,7 +100,7 @@ export default function StyleguidePage() {
             intro={g.intro}
             className="max-w-3xl mb-12"
           />
-        </Reveal>
+        </div>
 
         <div className="space-y-12">
           {/* Colors */}

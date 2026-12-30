@@ -93,7 +93,7 @@ function ImpactMap({ t }) {
       </div>
 
       <div className="mx-auto max-w-7xl px-6">
-        <Reveal className="max-w-3xl mb-10">
+        <div className="max-w-3xl mb-10">
           <SectionHeader
             as="h1"
             color="emerald"
@@ -102,7 +102,7 @@ function ImpactMap({ t }) {
             titleAccent={m.titleAccent}
             sub={m.sub}
           />
-        </Reveal>
+        </div>
 
         <Reveal delay={100} className="eco-card relative overflow-hidden rounded-3xl shadow-[0_50px_120px_-50px_rgba(15,23,42,.45)]">
           {/* Header strip with stats */}

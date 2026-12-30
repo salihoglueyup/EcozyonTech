@@ -58,7 +58,7 @@ export default function BlogPage() {
   return (
     <section className="relative py-20 lg:py-28 pt-32">
       <div className="mx-auto max-w-5xl px-6">
-        <Reveal>
+        <div>
           <PageHeader
             color="emerald"
             eyebrow={tr ? 'Blog' : 'Blog'}
@@ -66,7 +66,7 @@ export default function BlogPage() {
             titleAccent={tr ? 'içgörüler' : 'insights'}
             className="max-w-3xl mb-12"
           />
-        </Reveal>
+        </div>
 
         {recents.length > 0 && (
           <Reveal delay={100}>

@@ -24,7 +24,7 @@ export default function CasesPage() {
   return (
     <section className="relative py-20 lg:py-28 pt-32">
       <div className="mx-auto max-w-6xl px-6">
-        <Reveal>
+        <div>
           <PageHeader
             eyebrow={t.cases.eyebrow}
             title={t.cases.title}
@@ -32,7 +32,7 @@ export default function CasesPage() {
             intro={t.cases.intro}
             className="max-w-3xl mb-10"
           />
-        </Reveal>
+        </div>
 
         <SearchInput
           className="mb-5 max-w-sm"

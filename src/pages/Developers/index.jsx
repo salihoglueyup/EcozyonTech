@@ -50,7 +50,7 @@ export default function DevelopersPage() {
     <section className="relative py-20 lg:py-28 pt-32">
       <SectionNav sections={navSections} />
       <div className="mx-auto max-w-3xl px-6">
-        <Reveal>
+        <div>
           <div className="mb-8">
             <PageHeader
               eyebrow={d.eyebrow}
@@ -63,7 +63,7 @@ export default function DevelopersPage() {
               <p className="mt-2">{API_INTRO.notes[lang]}</p>
             </div>
           </div>
-        </Reveal>
+        </div>
 
         <div className="space-y-10">
           {ENDPOINTS.map((e) => (
