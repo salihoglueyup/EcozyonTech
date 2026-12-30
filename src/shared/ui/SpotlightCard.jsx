@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { BRAND } from '@/core/tokens';
 import { prefersReducedMotion } from '@/core/motion';
 
@@ -20,20 +20,17 @@ export function SpotlightCard({
 }) {
   const ref = useRef(null);
 
-  // SSR-safe feature check: enable only for fine pointers with motion allowed.
-  const enabled =
-    typeof window !== 'undefined' &&
-    typeof window.matchMedia === 'function' &&
-    !window.matchMedia('(pointer: coarse)').matches &&
-    !prefersReducedMotion();
-
-  if (!enabled) {
-    return (
-      <Tag className={className} {...rest}>
-        {children}
-      </Tag>
+  // Enable only for fine pointers with motion allowed. Decided after mount so
+  // the first render matches the prerendered HTML.
+  const [enabled, setEnabled] = useState(false);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setEnabled(
+      typeof window.matchMedia === 'function' &&
+        !window.matchMedia('(pointer: coarse)').matches &&
+        !prefersReducedMotion(),
     );
-  }
+  }, []);
 
   const onPointerMove = (e) => {
     const el = ref.current;
@@ -44,19 +41,22 @@ export function SpotlightCard({
   };
 
   return (
+    // One element shape for both states, so enabling never remounts children.
     <Tag
       ref={ref}
-      onPointerMove={onPointerMove}
-      className={`group/spot relative ${className}`.trim()}
+      onPointerMove={enabled ? onPointerMove : undefined}
+      className={enabled ? `group/spot relative ${className}`.trim() : className}
       {...rest}
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover/spot:opacity-100"
-        style={{
-          background: `radial-gradient(${radius}px circle at var(--spot-x, 50%) var(--spot-y, 50%), ${color}1f, transparent 70%)`,
-        }}
-      />
+      {enabled && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover/spot:opacity-100"
+          style={{
+            background: `radial-gradient(${radius}px circle at var(--spot-x, 50%) var(--spot-y, 50%), ${color}1f, transparent 70%)`,
+          }}
+        />
+      )}
       {children}
     </Tag>
   );

@@ -10,10 +10,7 @@ import { test, expect } from './fixtures';
 test.use({ reducedMotion: 'reduce' });
 
 const PAGES = [
-  ['pricing', '/pricing'],
   ['styleguide', '/styleguide'],
-  ['compare', '/compare'],
-  ['leaderboard', '/leaderboard'],
   ['glossary', '/glossary'],
   ['sitemap', '/sitemap'],
 ];

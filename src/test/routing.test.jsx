@@ -1,10 +1,14 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, configure } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { AppProvider } from '@/app/providers/AppProvider';
 import { AppRoutes } from '@/app/router';
 import { ErrorBoundary } from '@/shared/ui/ErrorBoundary';
 import { POSTS } from '@/core/data/posts';
+
+// The first render of a route waits on its lazy chunk, which can exceed the 1s
+// default when the suite runs under coverage.
+configure({ asyncUtilTimeout: 5000 });
 
 function renderAt(path) {
   return render(

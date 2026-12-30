@@ -1,3 +1,4 @@
+import ImpactPage from '@/pages/Impact';
 import { describe, it, expect, vi } from 'vitest';
 // jsdom has no WebGL: stub the lazy globes so a resolved chunk cannot crash a page.
 vi.mock('@/shared/3d/LazyGlobes', () => ({ EcoGlobe: () => null, WorldGlobe: () => null }));
@@ -32,6 +33,7 @@ expect.extend(toHaveNoViolations);
 // router. (3D-globe pages are excluded: jsdom has no WebGL/IntersectionObserver
 // and the globe is decorative + aria-hidden anyway.)
 const PAGES = [
+  ['Impact', <ImpactPage />],
   ['Help', <HelpPage />],
   ['Search', <SearchPage />],
   ['Changelog', <ChangelogPage />],

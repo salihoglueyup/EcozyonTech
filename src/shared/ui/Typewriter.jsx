@@ -5,7 +5,7 @@ import { prefersReducedMotion } from '@/core/motion';
 // message so each instance types its own text once (matches a caller's key
 // rotation). Reduced-motion: shows the full text immediately.
 //
-// A11y: the wrapper exposes the full sentence via `aria-label` while the
+// A11y: a visually hidden copy exposes the full sentence while the
 // animated text + blinking cursor are aria-hidden — screen readers hear the
 // message once, not the partial, janky typing.
 export function Typewriter({ text, charMs = 26 }) {
@@ -30,7 +30,8 @@ export function Typewriter({ text, charMs = 26 }) {
   }, [text, charMs, reduceMotion]);
 
   return (
-    <span aria-label={text}>
+    <span>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">
         {text.slice(0, shown)}
         {shown < text.length && (

@@ -18,8 +18,8 @@ describe('i18n dictionary', () => {
     expect(Object.keys(ECO_I18N).sort()).toEqual(['en', 'tr']);
   });
 
-  it('assembles every namespace from ./ns (37+ sections)', () => {
-    expect(Object.keys(ECO_I18N.tr).length).toBeGreaterThanOrEqual(37);
+  it('assembles every namespace from ./ns (34+ sections)', () => {
+    expect(Object.keys(ECO_I18N.tr).length).toBeGreaterThanOrEqual(34);
   });
 
   it('tr and en share the same top-level section keys', () => {

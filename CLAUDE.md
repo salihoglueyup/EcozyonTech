@@ -20,9 +20,10 @@ npm test         # Vitest (run once)
 npm run test:watch
 ```
 
-Lint, test and build must stay green; CI enforces them
-(`.github/workflows/quality.yml`; coverage and bundle budget are report-only for
-now). `.github/workflows/ci.yml` is the WordPress.com deployment, not CI.
+Lint, test, build, coverage thresholds and the bundle budget must stay green; CI
+enforces them (`.github/workflows/quality.yml`). The same workflow runs the
+Playwright e2e job. Vercel is the live deployment; `.github/workflows/ci.yml` builds the
+WordPress.com theme and is manual-only (`/api` does not run there).
 
 ## Architecture (FSD)
 
@@ -146,6 +147,10 @@ prerender**: `npm run build` = client build → SSR build of
   `StaticRouter > AppShell`. `AppShell` = providers + routes (router-agnostic).
 - `main.jsx`: `hydrateRoot` if `#root` has children (prod), else `createRoot`
   (dev).
+- The CSP blocks inline scripts, so `entry-server.jsx` sets
+  `progressiveChunkSize: Infinity` (React would otherwise emit swap scripts).
+  A component's **first render must not read browser-only state** (window,
+  navigator, matchMedia); decide in an effect, or hydration fails.
 - Hydration safety: `AppProvider` starts from `DEFAULTS`, then applies saved
   prefs in a one-time mount effect (eslint-disabled `set-state-in-effect` on
   that line, intentional) so server HTML == client first render.
@@ -234,7 +239,8 @@ Outputs in `src/core/data/`:
   re-exports `latLonToXYZ`. The globe dot field uses this (not the old
   `ECO_GEO` ellipses) so dots align with borders. `atob` decode runs at
   module load (Node has `atob`, so prerender's lazy resolve is fine).
-- `borders.json` — 226 rings, 0.2° quantized → one merged `LineSegments`
+- `borders.json` — 226 rings, 0.2° quantized, stored as integer deltas
+  (decoded by `borders.js` → `BORDER_RINGS`) → one merged `LineSegments`
   (`borders` opt). ~30 KB gz; whole WorldGlobe lazy chunk ≈ 42 KB gz.
 - `capitals.json` — 215 Admin-0 capitals → dim shared-geo/mat dots
   (`capitals` opt). Hover reuses the raycaster but capitals are **not
