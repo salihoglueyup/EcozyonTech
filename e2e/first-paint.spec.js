@@ -5,13 +5,16 @@ import { readFileSync } from 'node:fs';
 
 const ROUTES = ['about', 'impact', 'blog', 'careers', 'cases', 'changelog', 'developers', 'glossary', 'help', 'legal', 'roi', 'search'];
 
-test('page titles are not waiting for a script to appear', async ({ page }) => {
+test('page titles are not waiting for a script to appear', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
   const hidden = [];
   for (const route of ROUTES) {
-    await page.setContent(readFileSync(`dist/${route}/index.html`, 'utf8').replace(/<script\b[^>]*><\/script>/gi, ''));
+    await page.setContent(readFileSync(`dist/${route}/index.html`, 'utf8'));
     if (await page.locator('[data-reveal] h1').count()) hidden.push(route);
   }
   expect(hidden).toEqual([]);
+  await context.close();
 });
 
 test('a page whose globe is off screen does not fetch the 3D library', async ({ page }) => {
