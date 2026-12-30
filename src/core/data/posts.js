@@ -645,10 +645,11 @@ export function slugify(s) {
 // POSTS: a DB post wins on slug clash, result is newest-first. Pure + client-safe
 // (the DB read happens elsewhere); used by useAllPosts so the public blog shows
 // CMS posts after mount without breaking the static-prerender first render.
-export function mergePosts(remote = [], statics = POSTS) {
+export function mergePosts(remote = [], statics = POSTS, hidden = []) {
+  const withheld = new Set(hidden); // taken back in the CMS
   const bySlug = new Map();
   for (const p of remote) bySlug.set(p.slug, p);
-  for (const p of statics) if (!bySlug.has(p.slug)) bySlug.set(p.slug, p);
+  for (const p of statics) if (!bySlug.has(p.slug) && !withheld.has(p.slug)) bySlug.set(p.slug, p);
   return [...bySlug.values()].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
 }
 

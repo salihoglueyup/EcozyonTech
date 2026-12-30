@@ -14,9 +14,10 @@ export function useAllPosts() {
   const [state, setState] = useState({ posts: POSTS, loaded: false });
   useEffect(() => {
     let alive = true;
-    fetchRemotePosts().then((remote) => {
+    fetchRemotePosts().then(({ posts, hidden }) => {
       if (!alive) return;
-      setState({ posts: remote.length ? mergePosts(remote, POSTS) : POSTS, loaded: true });
+      const changed = posts.length || hidden.length;
+      setState({ posts: changed ? mergePosts(posts, POSTS, hidden) : POSTS, loaded: true });
     });
     return () => {
       alive = false;

@@ -8,9 +8,12 @@ test.describe('search', () => {
     // The palette is mounted once the page is idle, so an early click can land
     // before anything listens: retry until it opens.
     const box = page.getByRole('combobox');
+    const trigger = page.getByRole('button', { name: /Her şeyde ara|Search everything/ });
+    // Under load the palette can take longer than one attempt. Once it is open it
+    // covers the button, so only click while it is still closed.
     await expect(async () => {
-      await page.getByRole('button', { name: /Her şeyde ara|Search everything/ }).click();
-      await expect(box).toBeVisible({ timeout: 1000 });
+      if (!(await box.isVisible())) await trigger.click({ timeout: 1000 });
+      await expect(box).toBeVisible({ timeout: 2000 });
     }).toPass();
     await box.fill('iletişim');
     const options = page.getByRole('option');

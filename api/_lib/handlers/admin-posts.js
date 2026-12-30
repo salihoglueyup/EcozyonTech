@@ -4,7 +4,8 @@
 // validates input through validatePost before touching the DB. With no DB the
 // create/update/remove calls throw db_unconfigured, which we surface as 503.
 import { requireAdmin } from '../auth/session.js';
-import { validatePost, listAll, create, update, remove } from '../db/posts.db.js';
+import { validatePost, listAll, create, update, remove, getById } from '../db/posts.db.js';
+import { rebuildSite, dbError } from './publishing.js';
 import { publishPost } from './social.js';
 
 const json = (status, body, headers = {}) => ({ status, headers, body });
@@ -15,42 +16,35 @@ const json = (status, body, headers = {}) => ({ status, headers, body });
  * the social providers (LinkedIn). Both degrade to a no-op / demo ack without
  * their secrets, so publishing always succeeds.
  */
-export async function firePublishSideEffects(post, env = process.env, fetchImpl = fetch) {
+export async function firePublishSideEffects(post, env = process.env, fetchImpl = fetch, { share = true } = {}) {
   const results = {};
-  if (env.DEPLOY_HOOK_URL && typeof fetchImpl === 'function') {
-    try {
-      await fetchImpl(env.DEPLOY_HOOK_URL, { method: 'POST', signal: AbortSignal.timeout(5_000) });
-      results.deploy = true;
-    } catch {
-      results.deploy = false;
-    }
-  }
-  results.social = await publishPost(post, env, fetchImpl);
+  const deploy = await rebuildSite(env, fetchImpl);
+  if (deploy !== undefined) results.deploy = deploy;
+  if (share) results.social = await publishPost(post, env, fetchImpl);
   return results;
 }
 
-async function onPublishIfNeeded(post, env, deps) {
-  if (post.status !== 'published') return undefined;
-  const onPublish = deps.onPublish || firePublishSideEffects;
+// `was` is the status before this write. A published post has to be rebuilt after
+// every change, and also when it stops being published.
+async function afterWrite(post, was, env, deps) {
   try {
-    return await onPublish(post, env);
+    if (post.status === 'published') {
+      const publish = deps.onPublish || ((p, e, options) => firePublishSideEffects(p, e, fetch, options));
+      return await publish(post, env, { share: was !== 'published' });
+    }
+    if (was === 'published') return { deploy: await (deps.onRemove || rebuildSite)(env) };
+    return undefined;
   } catch {
-    return undefined; // publishing the content must not fail on a side-effect hiccup
+    return undefined; // saving the content must not fail on a side-effect hiccup
   }
 }
 
 // The store functions default to the real posts-db ones but can be injected
 // through `deps` so the handler logic (success + publish paths) is unit-testable
 // without a live database.
-// The driver's message can name tables and columns, so it stays in the log.
-function dbError(e) {
-  console.error('[admin] database write failed', e);
-  const error = e.message === 'db_unconfigured' ? 'db_unconfigured' : 'db_error';
-  return { status: 503, body: { ok: false, error } };
-}
-
 const store = (deps) => ({
   listAll: deps.listAll || listAll,
+  getById: deps.getById || getById,
   create: deps.create || create,
   update: deps.update || update,
   remove: deps.remove || remove,
@@ -73,7 +67,7 @@ export async function handleAdminPosts(method, body, cookieHeader = '', env = pr
     } catch (e) {
       return dbError(e);
     }
-    const published = await onPublishIfNeeded(post, env, deps);
+    const published = await afterWrite(post, undefined, env, deps);
     return json(201, { ok: true, post, published });
   }
   return json(405, { ok: false, error: 'method_not_allowed' });
@@ -87,24 +81,36 @@ export async function handleAdminPost(method, id, body, cookieHeader = '', env =
   if (method === 'PUT') {
     const v = validatePost(body || {});
     if (!v.ok) return json(422, { ok: false, errors: v.errors });
+    let before;
     let post;
     try {
+      before = await db.getById(id, env);
       post = await db.update(id, v.data, env);
     } catch (e) {
       return dbError(e);
     }
     if (!post) return json(404, { ok: false, error: 'not_found' });
-    const published = await onPublishIfNeeded(post, env, deps);
+    const published = await afterWrite(post, before?.status, env, deps);
     return json(200, { ok: true, post, published });
   }
   if (method === 'DELETE') {
+    let before;
     let removed;
     try {
+      before = await db.getById(id, env);
       removed = await db.remove(id, env);
     } catch (e) {
       return dbError(e);
     }
-    return removed ? json(200, { ok: true }) : json(404, { ok: false, error: 'not_found' });
+    if (!removed) return json(404, { ok: false, error: 'not_found' });
+    if (before?.status === 'published') {
+      try {
+        await (deps.onRemove || rebuildSite)(env);
+      } catch {
+        /* the row is gone either way */
+      }
+    }
+    return json(200, { ok: true });
   }
   return json(405, { ok: false, error: 'method_not_allowed' });
 }

@@ -112,6 +112,13 @@ export async function listAll(env = process.env, injected) {
   return rows.map(mapRow);
 }
 
+export async function getById(id, env = process.env, injected) {
+  const sql = await resolveSql(env, injected);
+  if (!sql) return null;
+  const rows = await sql`SELECT id, status FROM jobs WHERE id = ${id}`;
+  return rows[0] || null;
+}
+
 export async function create(data, env = process.env, injected) {
   const sql = await resolveSql(env, injected);
   if (!sql) throw new Error('db_unconfigured');

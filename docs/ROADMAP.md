@@ -110,16 +110,16 @@ ekran okuyucu denenmedi. Bu yüzden "tüm hatalar" garantisi yoktur; Faz 16 yeni
 - **Test:** her biri için handler testi (boş DB, atan sahte `sql`, zaman aşımı).
 
 ## Faz 5 — Yayınlama akışı
-- [ ] **F5.1** 🟠 [K] `handleAdminPost` PUT: durum `published` ise **her kaydetmede** yan etkiler çalışır →
+- [x] **F5.1** 🟠 [K] `handleAdminPost` PUT: durum `published` ise **her kaydetmede** yan etkiler çalışır →
   yayımlanmış yazıda her düzeltme LinkedIn'de **yeni paylaşım** açar. Yalnız taslak→yayında geçişinde
   paylaş (önceki durumu oku).
-- [ ] **F5.2** 🟠 [K] Silme ve yayından kaldırma Deploy Hook tetiklemiyor: içerik, sonraki yayına kadar
+- [x] **F5.2** 🟠 [K] Silme ve yayından kaldırma Deploy Hook tetiklemiyor: içerik, sonraki yayına kadar
   statik HTML'de, sitemap'te ve `feed.xml`'de kalır. Yazı ve ilan için tetikle.
-- [ ] **F5.3** 🟡 [K] Deploy Hook HTTP hatası da `deploy: true` sayılıyor (`res.ok` bakılmıyor).
-- [ ] **F5.4** 🟡 [K] `DATE_RE` `2026-99-99`'u geçiriyor → veritabanı hatası → 503. Gerçek tarih doğrula (422).
-- [ ] **F5.5** 🟡 [K] Aynı `slug` ile kayıt 503 `db_error` dönüyor → 409 + alan hatası.
-- [ ] **F5.6** ⚪ [K] Aynı başlıklı ara başlıklar aynı `id`'yi alır (`normalizeBody`) → `-2`, `-3` ekle.
-- [ ] **F5.7** 🟡 [?] Yayından kaldırılan yazının statik kopyası ile `mergePosts` davranışı: statik
+- [x] **F5.3** 🟡 [K] Deploy Hook HTTP hatası da `deploy: true` sayılıyor (`res.ok` bakılmıyor).
+- [x] **F5.4** 🟡 [K] `DATE_RE` `2026-99-99`'u geçiriyor → veritabanı hatası → 503. Gerçek tarih doğrula (422).
+- [x] **F5.5** 🟡 [K] Aynı `slug` ile kayıt 503 `db_error` dönüyor → 409 + alan hatası.
+- [x] **F5.6** ⚪ [K] Aynı başlıklı ara başlıklar aynı `id`'yi alır (`normalizeBody`) → `-2`, `-3` ekle.
+- [x] **F5.7** 🟡 [?] Yayından kaldırılan yazının statik kopyası ile `mergePosts` davranışı: statik
   `POSTS` slug'ı DB'de taslaksa sitede hâlâ görünür mü? Testle, istenen davranışı belirle.
 
 ## Faz 6 — Admin paneli (`src/pages/Admin/index.jsx`, 837 satır)
@@ -222,7 +222,7 @@ Hepsi [K]: tıklanınca hiçbir şey yapmıyor. Her biri için karar: **bağla**
 - [ ] **F14.1** ⚪ [K] `src/shared/3d/EcoGlobe.backup.jsx` (253 satır) hiçbir yerden kullanılmıyor → sil.
 - [ ] **F14.2** ⚪ [D] CI aynı işi iki kez koşuyor (push `**` + PR) ve `npm test` + `test:coverage` testleri
   iki kez çalıştırıyor.
-- [ ] **F14.3** ⚪ [D] Arama paleti e2e testi bir kez rastgele düştü → nedenini bul, bekleme düzelt.
+- [x] **F14.3** ⚪ [D] Arama paleti e2e testi bir kez rastgele düştü → nedenini bul, bekleme düzelt.
 - [ ] **F14.4** ⚪ [K] Görsel testler (`@visual`) CI'da çalışmıyor → Linux referanslarıyla ayrı iş.
 - [ ] **F14.5** ⚪ Vitest "esbuild and oxc options" uyarısı; `vite.config.js` ayarını güncelle
   (JSX otomatik çalışma zamanı korunmalı).
