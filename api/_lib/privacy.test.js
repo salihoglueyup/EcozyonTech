@@ -202,7 +202,7 @@ describe('retention', () => {
 describe('structured data', () => {
   it('cannot close its script tag', () => {
     const html = ldScript({ headline: '</script><img src=x>' });
-    expect(html.match(/<\/script>/g)).toHaveLength(1);
-    expect(JSON.parse(html.replace(/^<script[^>]*>|<\/script>$/g, '')).headline).toBe('</script><img src=x>');
+    expect(html.match(/<\/script>/gi)).toHaveLength(1);
+    expect(JSON.parse(html.replace(/^<script[^>]*>|<\/script>$/gi, '')).headline).toBe('</script><img src=x>');
   });
 });
