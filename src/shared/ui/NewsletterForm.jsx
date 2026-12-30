@@ -4,6 +4,7 @@ import { ECO_I18N } from '@/core/i18n/dictionary';
 import { Spinner } from '@/shared/ui/Spinner';
 import { SuccessCheck } from '@/shared/ui/SuccessCheck';
 import { useNewsletter } from '@/shared/ui/useNewsletter';
+import { LIMITS } from '@/core/config/formLimits';
 
 // Newsletter subscribe form, posting to /api/newsletter with honeypot +
 // rate-limit handling. Shared between the footer and the end of blog posts,
@@ -50,6 +51,7 @@ export default function NewsletterForm({ lang, placeholder }) {
       <input
         id={fieldId}
         type="email"
+        maxLength={LIMITS.email}
         required
         value={email}
         onChange={(e) => setEmail(e.target.value)}

@@ -66,7 +66,7 @@ function apiMiddleware(req, res, next) {
     try { body = raw ? JSON.parse(raw) : {} } catch { body = {} }
     const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket?.remoteAddress || ''
     const query = Object.fromEntries(new URLSearchParams(req.url?.split('?')[1] || ''))
-    const { status, body: out } = isVitals
+    const { status, body: out, headers = {} } = isVitals
       ? await handleVitals(req.method, body, process.env, ip)
       : isTelemetry
         ? await handleEvent(req.method, body, process.env, ip)
@@ -76,6 +76,7 @@ function apiMiddleware(req, res, next) {
             ? await handleJobs(req.method, process.env)
             : await handle(kind, req.method, body, { FORMS_DEMO: '1', ...process.env }, ip)
     res.statusCode = status
+    for (const [name, value] of Object.entries(headers)) res.setHeader(name, value)
     if (out == null) { res.end(); return }
     res.setHeader('Content-Type', 'application/json')
     res.end(JSON.stringify(out))

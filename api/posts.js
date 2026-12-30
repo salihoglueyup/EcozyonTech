@@ -6,6 +6,7 @@ import { handlePosts } from './_lib/db/posts.db.js';
 export default async function handler(req, res) {
   const query = req.query || Object.fromEntries(new URL(req.url, 'http://localhost').searchParams);
   const cookieHeader = req.headers.cookie || '';
-  const { status, body } = await handlePosts(req.method, query, cookieHeader, process.env);
+  const { status, body, headers = {} } = await handlePosts(req.method, query, cookieHeader, process.env);
+  for (const [name, value] of Object.entries(headers)) res.setHeader(name, value);
   res.status(status).json(body);
 }

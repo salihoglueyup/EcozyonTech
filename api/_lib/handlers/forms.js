@@ -5,6 +5,7 @@ import { createApplication } from '../db/careers.db.js';
 import { addSubscriber } from '../db/newsletter.db.js';
 import { isConfigured, recordAttempt } from '../db/login-attempts.db.js';
 import { confirmToken, confirmUrl } from './unsubscribe.js';
+import { LIMITS } from '../../../src/core/config/formLimits.js';
 
 const EMAIL_RE = /^[\w.+-]+@[\w-]+\.[\w.-]+$/;
 
@@ -88,11 +89,11 @@ export async function limit(kind, caller, env = process.env) {
 export function processContact(input = {}) {
   if (input.company_website) return json(200, { ok: true }); // silent honeypot
 
-  const name = clamp(input.name, 80);
-  const company = clamp(input.company, 120);
-  const email = clamp(input.email, 160);
-  const message = clamp(input.message, 2000);
-  const purpose = clamp(input.purpose, 80);
+  const name = clamp(input.name, LIMITS.name);
+  const company = clamp(input.company, LIMITS.company);
+  const email = clamp(input.email, LIMITS.email);
+  const message = clamp(input.message, LIMITS.message);
+  const purpose = clamp(input.purpose, LIMITS.purpose);
 
   const errors = {};
   if (name.length < 2) errors.name = 'required';
@@ -112,10 +113,10 @@ export function processContact(input = {}) {
 export function processApply(input = {}) {
   if (input.company_website) return json(200, { ok: true }); // silent honeypot
 
-  const name = clamp(input.name, 80);
-  const email = clamp(input.email, 160);
-  const role = clamp(input.role, 120);
-  const note = clamp(input.note, 2000);
+  const name = clamp(input.name, LIMITS.name);
+  const email = clamp(input.email, LIMITS.email);
+  const role = clamp(input.role, LIMITS.role);
+  const note = clamp(input.note, LIMITS.message);
 
   const errors = {};
   if (name.length < 2) errors.name = 'required';
@@ -131,7 +132,7 @@ export function processApply(input = {}) {
 /** Validate a newsletter subscription. */
 export function processNewsletter(input = {}) {
   if (input.company_website) return json(200, { ok: true });
-  const email = clamp(input.email, 160);
+  const email = clamp(input.email, LIMITS.email);
   if (!EMAIL_RE.test(email)) {
     return json(422, { ok: false, errors: { email: 'invalid' } });
   }
@@ -149,6 +150,7 @@ export async function deliver(kind, data, env = process.env) {
   }
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
+    signal: AbortSignal.timeout(TIMEOUT_MS),
     headers: {
       Authorization: `Bearer ${env.RESEND_API_KEY}`,
       'Content-Type': 'application/json',
@@ -196,6 +198,7 @@ async function subscribePending(email, env) {
   if (!(await limit('confirm', email, env)).ok) return true;
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
+    signal: AbortSignal.timeout(TIMEOUT_MS),
     headers: {
       Authorization: `Bearer ${env.RESEND_API_KEY}`,
       'Content-Type': 'application/json',
@@ -246,16 +249,21 @@ export async function handle(kind, method, body, env, ip) {
     }
     let saved = false;
     let sent = false;
+    let known = false; // an address already on the list: the team has been told
     // Separate try blocks: a database failure must not stop the email.
     try {
-      saved = (await withTimeout(SAVE[kind](data, env))) !== null;
+      const row = await withTimeout(SAVE[kind](data, env));
+      saved = row !== null;
+      known = Boolean(row?.existing);
     } catch (err) {
       console.error(`[forms:${kind}] save error`, err);
     }
-    try {
-      sent = (await withTimeout(deliver(kind, data, env))).delivered;
-    } catch (err) {
-      console.error(`[forms:${kind}] delivery error`, err);
+    if (!known) {
+      try {
+        sent = (await withTimeout(deliver(kind, data, env))).delivered;
+      } catch (err) {
+        console.error(`[forms:${kind}] delivery error`, err);
+      }
     }
     if (!saved && !sent && env.FORMS_DEMO !== '1') {
       return json(503, { ok: false, error: 'not_saved' });

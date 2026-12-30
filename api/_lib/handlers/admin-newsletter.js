@@ -61,6 +61,7 @@ export async function handleAdminNewsletter(method, route = '', body = {}, cooki
         try {
           const res = await fetch('https://api.resend.com/emails/batch', {
             method: 'POST',
+            signal: AbortSignal.timeout(8_000),
             headers: {
               Authorization: `Bearer ${env.RESEND_API_KEY}`,
               'Content-Type': 'application/json',

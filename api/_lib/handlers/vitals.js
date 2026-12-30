@@ -44,6 +44,7 @@ export async function forwardVitals(metric, env = process.env) {
     const res = await fetch(env.VITALS_WEBHOOK_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(3_000),
       body: JSON.stringify(metric),
     });
     return { forwarded: res.ok, demo: false };
