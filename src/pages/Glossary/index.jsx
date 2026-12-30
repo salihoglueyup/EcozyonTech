@@ -47,7 +47,7 @@ export default function GlossaryPage() {
   return (
     <section className="relative py-20 lg:py-28 pt-32">
       <div className="mx-auto max-w-3xl px-6">
-        <Reveal>
+        <div>
           <PageHeader
             eyebrow={g.eyebrow}
             title={g.title}
@@ -55,7 +55,7 @@ export default function GlossaryPage() {
             intro={g.intro}
             className="mb-8"
           />
-        </Reveal>
+        </div>
 
         <input
           type="search"

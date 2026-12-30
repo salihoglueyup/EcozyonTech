@@ -1,7 +1,8 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { useApp } from '@/app/providers/AppProvider';
 
-// Defer Three.js: these dynamic imports become their own chunk and only
-// download when a globe actually renders.
+// Three.js is its own chunk, and by far the largest. It is only fetched when a
+// globe comes near the screen; readers saving data ask for it themselves.
 const EcoGlobeInner = lazy(() =>
   import('./EcoGlobe').then((m) => ({ default: m.EcoGlobe })),
 );
@@ -20,18 +21,49 @@ function GlobeFallback() {
   );
 }
 
+function Deferred({ children }) {
+  const { lang } = useApp();
+  const ref = useRef(null);
+  const [state, setState] = useState('waiting');
+
+  useEffect(() => {
+    if (state !== 'waiting') return;
+    const near = () => setState(navigator.connection?.saveData ? 'ask' : 'show');
+    if (typeof IntersectionObserver === 'undefined') {
+      queueMicrotask(near);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && near(), { rootMargin: '200px' });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [state]);
+
+  if (state === 'show') return <Suspense fallback={<GlobeFallback />}>{children}</Suspense>;
+  return (
+    <div ref={ref} className="h-full w-full">
+      {state === 'ask' ? (
+        <div className="grid place-items-center h-full w-full">
+          <button type="button" onClick={() => setState('show')} className="rounded-full px-4 py-2 text-[13px] font-medium eco-card text-slate-700 dark:text-slate-200">
+            {lang === 'tr' ? '3B küreyi göster' : 'Show the 3D globe'}
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
 export function EcoGlobe(props) {
   return (
-    <Suspense fallback={<GlobeFallback />}>
+    <Deferred>
       <EcoGlobeInner {...props} />
-    </Suspense>
+    </Deferred>
   );
 }
 
 export function WorldGlobe(props) {
   return (
-    <Suspense fallback={<GlobeFallback />}>
+    <Deferred>
       <WorldGlobeInner {...props} />
-    </Suspense>
+    </Deferred>
   );
 }

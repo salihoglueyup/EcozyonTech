@@ -52,7 +52,7 @@ export default {
       "members": [
         {
           "initials": "ME",
-          "image": "/assets/team/meryem.jpg",
+          "image": "/assets/team/meryem.webp",
           "name": "Meryem Erdoğdu",
           "role": "Kurucu Ortak & AI Mühendisi",
           "focus": "Yapay Zeka, Otomasyon",
@@ -68,7 +68,7 @@ export default {
         },
         {
           "initials": "HD",
-          "image": "/assets/team/hediye.jpg",
+          "image": "/assets/team/hediye.webp",
           "name": "Hediye Dağeşen",
           "role": "Kurucu Ortak & İş Geliştirme",
           "focus": "İş Geliştirme, STEM Elçisi",
@@ -84,7 +84,7 @@ export default {
         },
         {
           "initials": "ES",
-          "image": "/assets/team/eyup.jpg",
+          "image": "/assets/team/eyup.webp",
           "name": "Eyüp Zeki Salihoğlu",
           "role": "Kurucu Ortak & Full-Stack AI Müh.",
           "focus": "RAG Sistemleri, Sistem Mimarisi",
@@ -189,7 +189,7 @@ export default {
       "members": [
         {
           "initials": "ME",
-          "image": "/assets/team/meryem.jpg",
+          "image": "/assets/team/meryem.webp",
           "name": "Meryem Erdoğdu",
           "role": "Co-Founder & AI Engineer",
           "focus": "AI, Automation",
@@ -209,7 +209,7 @@ export default {
         },
         {
           "initials": "HD",
-          "image": "/assets/team/hediye.jpg",
+          "image": "/assets/team/hediye.webp",
           "name": "Hediye Dağeşen",
           "role": "Co-Founder & Business Developer",
           "focus": "Business Dev, STEM Ambassador",
@@ -229,7 +229,7 @@ export default {
         },
         {
           "initials": "ES",
-          "image": "/assets/team/eyup.jpg",
+          "image": "/assets/team/eyup.webp",
           "name": "Eyüp Zeki Salihoğlu",
           "role": "Co-Founder & Full-Stack AI Eng.",
           "focus": "RAG Systems, Architecture",

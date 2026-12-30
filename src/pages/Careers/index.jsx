@@ -82,7 +82,7 @@ export default function CareersPage() {
   return (
     <section className="relative py-20 lg:py-28 pt-32">
       <div className="mx-auto max-w-5xl px-6">
-        <Reveal className="max-w-3xl mb-10">
+        <div className="max-w-3xl mb-10">
           <PageHeader
             eyebrow={tr ? 'Kariyer' : 'Careers'}
             title={tr ? 'Daha akıllı, ' : 'Build a smarter, '}
@@ -98,7 +98,7 @@ export default function CareersPage() {
               <span key={p} className="rounded-full bg-slate-900/[.05] px-2.5 py-1 text-[12px] text-slate-700 dark:text-slate-300 font-medium">{p}</span>
             ))}
           </div>
-        </Reveal>
+        </div>
 
         {/* New Culture Grid Section */}
         <div className="mb-16">

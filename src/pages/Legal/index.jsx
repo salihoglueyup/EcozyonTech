@@ -22,14 +22,14 @@ export default function LegalPage() {
     <section className="relative py-20 lg:py-28 pt-32">
       <SectionNav sections={navSections} />
       <div className="mx-auto max-w-4xl px-6">
-        <Reveal>
+        <div>
           <PageHeader
             eyebrow={tr ? 'Yasal' : 'Legal'}
             title={tr ? 'Gizlilik & Şartlar' : 'Privacy & Terms'}
             intro={LEGAL_UPDATED[lang]}
             className="mb-12 max-w-3xl"
           />
-        </Reveal>
+        </div>
 
         <div className="space-y-8">
           {LEGAL_SECTIONS.map((s, i) => (

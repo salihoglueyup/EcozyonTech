@@ -23,7 +23,7 @@ export default function ChangelogPage() {
   return (
     <section className="relative py-20 lg:py-28 pt-32">
       <div className="mx-auto max-w-3xl px-6">
-        <Reveal>
+        <div>
           <PageHeader
             eyebrow={c.eyebrow}
             title={c.title}
@@ -31,7 +31,7 @@ export default function ChangelogPage() {
             intro={c.intro}
             className="mb-12"
           />
-        </Reveal>
+        </div>
 
         <ol className="relative border-l border-slate-900/[.1] dark:border-white/[.12] ml-2">
           {CHANGELOG.map((release, idx) => (

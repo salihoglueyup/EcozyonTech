@@ -21,7 +21,7 @@ export function AboutBento({ t, lang }) {
       <Parallax speed={0.18} className="absolute inset-0 -z-10 pointer-events-none opacity-60"
         style={{ backgroundImage: "radial-gradient(circle at 80% 30%, rgba(16,185,129,.10), transparent 50%)" }} />
       <div className="mx-auto max-w-7xl px-6">
-        <Reveal className="max-w-3xl mb-10">
+        <div className="max-w-3xl mb-10">
           <SectionHeader
             as="h1"
             color="emerald"
@@ -30,7 +30,7 @@ export function AboutBento({ t, lang }) {
             titleAccent={t.about.titleAccent}
             sub={t.about.sub}
           />
-        </Reveal>
+        </div>
 
         {/* Manifesto Section */}
         <div className="mt-16 lg:mt-24 mb-20">
@@ -258,7 +258,7 @@ function TeamGrid({ t, lang }) {
                 className="w-full text-left h-full rounded-3xl eco-card p-6 lg:p-8 flex flex-col items-center group hover:ring-cyan-500/30 transition hover:-translate-y-1 duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500"
               >
                 {m.image || m.avatar ? (
-                  <img src={m.image || m.avatar} alt={m.name} className="h-24 w-24 rounded-full object-cover shadow-xl ring-4 ring-transparent group-hover:ring-cyan-500/50 transition-all duration-300" />
+                  <img src={m.image || m.avatar} alt={m.name} width="96" height="96" loading="lazy" className="h-24 w-24 rounded-full object-cover shadow-xl ring-4 ring-transparent group-hover:ring-cyan-500/50 transition-all duration-300" />
                 ) : (
                   <InitialsAvatar
                     initials={m.initials}
@@ -303,7 +303,7 @@ function TeamMemberModal({ member, onClose, lang }) {
         <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center md:items-start">
           <div className="shrink-0 relative w-32 h-32 md:w-40 md:h-40 rounded-2xl overflow-hidden shadow-xl ring-2 ring-cyan-500/20">
             {member.image || member.avatar ? (
-              <img src={member.image || member.avatar} alt={member.name} className="absolute inset-0 w-full h-full object-cover" />
+              <img src={member.image || member.avatar} alt={member.name} width="160" height="160" className="absolute inset-0 w-full h-full object-cover" />
             ) : (
               <InitialsAvatar initials={member.initials} background="linear-gradient(135deg,#0EA5E9,#10B981)" className="absolute inset-0 w-full h-full font-display text-[48px] flex items-center justify-center" />
             )}

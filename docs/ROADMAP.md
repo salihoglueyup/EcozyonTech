@@ -216,12 +216,24 @@ Hepsi [K]: tıklanınca hiçbir şey yapmıyor. Her biri için karar: **bağla**
 - **Not:** büyük iş; kendi planı yazılsın (router ve hydration riski).
 
 ## Faz 13 — Performans
-- [ ] **F13.1** ⚪ Önce ölç: Lighthouse (mobil) `/`, `/services`, `/impact`; sonuçları buraya yaz.
-- [ ] **F13.2** ⚪ [D] `three` parçası ~704 KB ham: yalnız görünür olunca yükle; mobil/veri tasarrufunda
+- [x] **F13.1** ⚪ Önce ölç: Lighthouse (mobil) `/`, `/services`, `/impact`; sonuçları buraya yaz.
+- [x] **F13.2** ⚪ [D] `three` parçası ~704 KB ham: yalnız görünür olunca yükle; mobil/veri tasarrufunda
   statik görsel seçeneği.
-- [ ] **F13.3** ⚪ Ekip/kültür görselleri: WebP/AVIF, `width/height`, `loading="lazy"`.
-- [ ] **F13.4** ⚪ Ana sayfadaki sürekli animasyonları görünmezken durdur (IntersectionObserver).
-- [ ] **F13.5** ⚪ `public/fonts` için uzun önbellek başlığı.
+- [x] **F13.3** ⚪ Ekip/kültür görselleri: WebP/AVIF, `width/height`, `loading="lazy"`.
+- [x] **F13.4** ⚪ Ana sayfadaki sürekli animasyonları görünmezken durdur (IntersectionObserver).
+- [x] **F13.5** ⚪ `public/fonts` için uzun önbellek başlığı.
+
+Ölçüm (Pixel 5 taklidi, 4x yavaş işlemci, yavaş ağ, rotanın kendi HTML'i gzip ile; Lighthouse değil):
+
+| Sayfa | En büyük öğe (LCP) önce → sonra | İndirilen (ham) önce → sonra |
+|---|---|---|
+| `/` | 2,2 → 2,1 sn | 1745 → 1746 KB |
+| `/services` | 7,3 → 2,5 sn | 1029 → 1030 KB |
+| `/impact` | 3,6 → 1,8 sn | 1658 → 1659 KB |
+| `/about` | 4,6 → 1,8 sn | 2123 → 908 KB |
+
+`/services` sayfasının altında işlemci meşguliyeti yaklaşık %23 → %0. Ana sayfadaki küre ilk ekranda
+olduğu için 3D kütüphanesi orada hâlâ hemen iniyor.
 
 ## Faz 14 — Kod sağlığı, test ve CI
 - [ ] **F14.1** ⚪ [K] `src/shared/3d/EcoGlobe.backup.jsx` (253 satır) hiçbir yerden kullanılmıyor → sil.

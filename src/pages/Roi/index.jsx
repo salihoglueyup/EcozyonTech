@@ -56,7 +56,7 @@ export default function RoiPage() {
   return (
     <section className="relative py-20 lg:py-28 pt-32">
       <div className="mx-auto max-w-4xl px-6">
-        <Reveal>
+        <div>
           <PageHeader
             eyebrow={r.eyebrow}
             title={r.title}
@@ -64,7 +64,7 @@ export default function RoiPage() {
             intro={r.intro}
             className="max-w-3xl mb-10"
           />
-        </Reveal>
+        </div>
 
         <Reveal delay={100} className="grid gap-6 lg:grid-cols-2">
           {/* Inputs */}

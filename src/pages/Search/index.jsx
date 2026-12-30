@@ -108,7 +108,7 @@ export default function SearchPage() {
   return (
     <section className="relative py-20 lg:py-28 pt-32">
       <div className="mx-auto max-w-3xl px-6">
-        <Reveal>
+        <div>
           <PageHeader
             eyebrow={s.eyebrow}
             title={s.title}
@@ -116,7 +116,7 @@ export default function SearchPage() {
             intro={s.intro}
             className="mb-8"
           />
-        </Reveal>
+        </div>
 
         <div className="flex items-center gap-3 rounded-2xl eco-card px-4">
           <svg className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">

@@ -24,8 +24,10 @@ export function SectionHeader({
 }) {
   // Opt-in: the gradient accent sweeps a one-shot shimmer when it scrolls in.
   const [accentRef, accentSeen] = useInView(0.5);
+  // A page title is the first thing on screen: it must not wait for a script.
+  const Wrap = Heading === 'h1' ? 'div' : Reveal;
   return (
-    <Reveal className={center ? `text-center ${className}`.trim() : className}>
+    <Wrap className={center ? `text-center ${className}`.trim() : className}>
       <Tag color={color}>// {eyebrow}</Tag>
       <Heading className="mt-4 font-display text-[clamp(2rem,4vw,3.4rem)] leading-[1.04] tracking-[-0.02em] text-slate-900 dark:text-slate-100">
         {title}
@@ -46,7 +48,7 @@ export function SectionHeader({
           {sub}
         </p>
       )}
-    </Reveal>
+    </Wrap>
   );
 }
 
