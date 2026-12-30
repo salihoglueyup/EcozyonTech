@@ -13,14 +13,20 @@
   "categories": ["productivity", "lifestyle", "utilities"],
   "icons": [
     {
-      "src": "/assets/logo/logo.jpg",
-      "type": "image/jpeg",
+      "src": "/icons/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "type": "image/png",
       "sizes": "512x512",
       "purpose": "any"
     },
     {
-      "src": "/assets/logo/logo.jpg",
-      "type": "image/jpeg",
+      "src": "/icons/maskable-512.png",
+      "type": "image/png",
       "sizes": "512x512",
       "purpose": "maskable"
     }

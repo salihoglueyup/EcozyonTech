@@ -66,7 +66,7 @@ describe('vercel.json security headers', () => {
   });
 
   it('caches /assets/* immutably', () => {
-    const a = pickHeaders('/assets/(.*)');
+    const a = pickHeaders('/assets/:file');
     expect(a['Cache-Control']).toMatch(/immutable/);
   });
 });

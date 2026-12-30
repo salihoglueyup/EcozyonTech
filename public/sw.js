@@ -2,9 +2,12 @@
  * Strategy:
  *  - navigations: network-first, fall back to cached page, then /offline.html
  *  - /api/*: never cached (live data, including signed-in admin responses)
- *  - same-origin GET assets: cache-first, populate cache on first fetch
- * Bump CACHE to invalidate everything on the next activate. */
-const CACHE = 'ecozyon-v4';
+ *  - hashed build files: cache-first, their name changes with their content
+ *  - everything else: cached copy at once, refreshed behind for next time
+ * The build writes VERSION, so a release starts a fresh cache by itself. */
+const VERSION = '__VERSION__';
+const CACHE = `ecozyon-${VERSION}`;
+const HASHED = /^\/assets\/[^/]+-[\w-]{8}\.\w+$/;
 const PRECACHE = [
   '/',
   '/offline.html',
@@ -36,6 +39,17 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Keeps good answers only: an error page must not replace a working copy.
+function fetchAndKeep(request) {
+  return fetch(request).then((res) => {
+    if (res.ok && res.type === 'basic') {
+      const copy = res.clone();
+      caches.open(CACHE).then((c) => c.put(request, copy));
+    }
+    return res;
+  });
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -46,29 +60,18 @@ self.addEventListener('fetch', (event) => {
   // Page navigations: try the network, fall back to cache, then offline shell.
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(request, copy));
-          return res;
-        })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match('/offline.html'))),
+      fetchAndKeep(request).catch(() => caches.match(request).then((cached) => cached || caches.match('/offline.html'))),
     );
     return;
   }
 
-  // Static assets: serve from cache, populate on first successful fetch.
   event.respondWith(
-    caches.match(request).then(
-      (cached) =>
-        cached ||
-        fetch(request).then((res) => {
-          if (res.ok && res.type === 'basic') {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(request, copy));
-          }
-          return res;
-        }),
-    ),
+    caches.match(request).then((cached) => {
+      if (cached && HASHED.test(url.pathname)) return cached;
+      const fresh = fetchAndKeep(request);
+      if (!cached) return fresh;
+      event.waitUntil(fresh.catch(() => {}));
+      return cached;
+    }),
   );
 });

@@ -4,6 +4,7 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
+import { stampServiceWorker } from './stamp-sw.mjs';
 import { ROUTES, SITE, routeByKey } from '../src/core/config/site.js';
 import { POSTS, postTags, tagSlug } from '../src/core/data/posts.js';
 import { listPublished, listDraftSlugs, dedupBySlug } from '../api/_lib/db/posts.db.js';
@@ -300,5 +301,8 @@ await writeFile(
 
 // feed.xml — RSS 2.0 of every blog post (newest-first, as authored).
 await writeFile(join(distDir, 'feed.xml'), buildFeed({ posts: BLOG_POSTS, site: SITE, lang: 'tr' }));
+
+// Last: the cache name covers every file written above.
+await stampServiceWorker(distDir);
 
 console.log(`✓ prerendered ${count} routes + ${ogCount} OG cards + sitemap.xml + robots.txt + feed.xml`);
