@@ -2,12 +2,12 @@
 // dictionary; keep TR and EN keys in parity (enforced by the i18n test).
 export default {
   "tr": {
-    "trustEyebrow": "Sahadan",
+    "trustEyebrow": "Örnek veri",
     "trustUsers": "Aktif kullanıcı",
     "trustCities": "Şehir",
     "trustCo2": "Günlük CO₂ (kg)",
     "trustPartners": "Pilot partner",
-    "featuredEyebrow": "Öne çıkan vaka",
+    "featuredEyebrow": "Öne çıkan örnek vaka",
     "featuredCta": "Vakayı oku",
     "featuredAll": "Tüm vakalar",
     "whyEyebrow": "Neden Ecozyon",
@@ -15,7 +15,7 @@ export default {
     "why": [
       {
         "title": "Bulut ve Edge AI",
-        "desc": "Verileriniz güvenli bulut altyapısı ve yerel modellerle işlenir; tam gizlilik sağlanır."
+        "desc": "Hedef, verilerin bulutta ve mümkün oldukça cihaz üstündeki modellerle işlenmesi."
       },
       {
         "title": "Oyunlaştırılmış alışkanlık",
@@ -32,12 +32,12 @@ export default {
     "ctaSecondary": "Çözümleri gör"
   },
   "en": {
-    "trustEyebrow": "From the field",
+    "trustEyebrow": "Sample data",
     "trustUsers": "Active users",
     "trustCities": "Cities",
     "trustCo2": "Daily CO₂ (kg)",
     "trustPartners": "Pilot partners",
-    "featuredEyebrow": "Featured case",
+    "featuredEyebrow": "Featured sample case",
     "featuredCta": "Read case",
     "featuredAll": "All cases",
     "whyEyebrow": "Why Ecozyon",
@@ -45,7 +45,7 @@ export default {
     "why": [
       {
         "title": "Cloud & Edge AI",
-        "desc": "Your data is processed via secure cloud infrastructure and local models, ensuring full privacy."
+        "desc": "The aim is to process data in the cloud and, where possible, with models on the device."
       },
       {
         "title": "Gamified habit",

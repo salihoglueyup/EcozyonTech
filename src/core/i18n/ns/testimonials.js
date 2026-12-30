@@ -2,8 +2,8 @@
 // dictionary; keep TR and EN keys in parity (enforced by the i18n test).
 export default {
   "tr": {
-    "eyebrow": "Kullanıcılar ne diyor",
-    "title": "Pilot programından sesler",
+    "eyebrow": "Örnek yorumlar",
+    "title": "Kullanıcı yorumları burada duracak",
     "items": [
       {
         "quote": "İlk hafta günlük rutinlerimin ne kadar karbon ürettiğini görünce şoke oldum. Ecozyon önerileri sayesinde %22 azalttım.",
@@ -26,8 +26,8 @@ export default {
     ]
   },
   "en": {
-    "eyebrow": "What users say",
-    "title": "Voices from the pilot",
+    "eyebrow": "Sample quotes",
+    "title": "Where user quotes will go",
     "items": [
       {
         "quote": "I was shocked to see how much carbon my daily routines produced. Ecozyon nudges helped me cut 22% in the first week.",

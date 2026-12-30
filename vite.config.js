@@ -57,7 +57,7 @@ function apiMiddleware(req, res, next) {
           ? await handlePosts(req.method, query, req.headers.cookie || '', process.env)
           : isJobs
             ? await handleJobs(req.method, process.env)
-            : await handle(kind, req.method, body, process.env, ip)
+            : await handle(kind, req.method, body, { FORMS_DEMO: '1', ...process.env }, ip)
     res.statusCode = status
     if (out == null) { res.end(); return }
     res.setHeader('Content-Type', 'application/json')

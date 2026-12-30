@@ -12,7 +12,7 @@ export const CASES = [
     year: 2024,
     durationMonths: 12,
     teamSize: 14,
-    client: { tr: 'İstanbul Büyükşehir pilotu', en: 'Istanbul Metropolitan pilot' },
+    client: { tr: 'Büyükşehir belediyesi örneği', en: 'City municipality example' },
     sector: { tr: 'Kamu · Belediye', en: 'Public · Municipality' },
     summary: {
       tr: '1.840 çalışana giyilebilir karbon koçu; ilk yılda günde 412 kg CO₂ tasarrufu.',

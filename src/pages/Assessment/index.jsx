@@ -142,7 +142,7 @@ export default function AssessmentPage() {
   // Cinematic Full Screen Quiz
   if (!done) {
     return (
-      <div className="fixed inset-0 z-40 bg-slate-50 dark:bg-[#04080f] flex flex-col justify-center overflow-hidden">
+      <div className="fixed inset-x-0 bottom-0 top-7 z-40 bg-slate-50 dark:bg-[#04080f] flex flex-col justify-center overflow-hidden">
         <GridPattern className="absolute inset-0 opacity-20 dark:opacity-[0.07] mix-blend-overlay dark:mix-blend-screen pointer-events-none transition-colors duration-1000" />
         <GlowOrb color={glowColor} size={1000} blur={200} x="50%" y="0%" className="absolute opacity-20 dark:opacity-10 transition-colors duration-1000 pointer-events-none" />
 

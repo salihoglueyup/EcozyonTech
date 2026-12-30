@@ -51,6 +51,7 @@ export default function Footer() {
           <div className="col-span-12 lg:col-span-4">
             <EcoLogo />
             <p className="mt-4 max-w-sm text-[14px] text-slate-600 dark:text-slate-400 leading-relaxed">{t.footer.tagline}</p>
+            <p className="mt-3 max-w-sm text-[12.5px] text-slate-600 dark:text-slate-400 leading-relaxed">{t.sample.note}</p>
             <div className="mt-5 flex items-center gap-2">
               <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white/70 dark:bg-white/[.06] border border-slate-900/[.08] dark:border-white/[.1] px-3 py-1.5 text-[12px] text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
                 <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor"><path d="M3.5 5h2v8h-2zm1-3a1.2 1.2 0 1 1 0 2.4A1.2 1.2 0 0 1 4.5 2Zm3 3h2v1.2c.3-.5 1.1-1.4 2.6-1.4 1.8 0 2.4 1 2.4 2.7V13h-2V9.4c0-1.1-.3-1.7-1.2-1.7s-1.5.6-1.5 1.6V13h-2V5Z" /></svg>

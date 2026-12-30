@@ -180,13 +180,13 @@ yönlendirir (SPA fallback). Bu sayede:
 
 ## Ortam Değişkenleri
 
-Tümü opsiyoneldir — yoksa demo modunda çalışır:
+Tümü opsiyoneldir. Formların çalışması için `DATABASE_URL` ya da `RESEND_API_KEY` + `CONTACT_TO` gerekir:
 
 | Variable | Kullanım | Yoksa |
 |----------|---------|-------|
 | `DATABASE_URL` | Neon Postgres bağlantısı | Static data fallback |
-| `RESEND_API_KEY` | E-posta gönderimi | Log + demo ack |
-| `CONTACT_TO` | E-posta alıcısı | Demo ack |
+| `RESEND_API_KEY` | E-posta gönderimi | E-posta gitmez; veritabanı da yoksa formlar 503 |
+| `CONTACT_TO` | E-posta alıcısı | `RESEND_API_KEY` ile aynı |
 | `CONTACT_FROM` | E-posta göndericisi | Varsayılan Resend adresi |
 | `SESSION_SECRET` | HMAC oturum imzası (≥32 karakter) | Admin girişi kapalı |
 | `ADMIN_EMAIL` | Admin e-postası | Admin girişi kapalı |

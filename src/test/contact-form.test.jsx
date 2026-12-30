@@ -28,12 +28,13 @@ afterEach(() => globalThis.fetch.mockRestore?.());
 
 describe('Contact form', () => {
   it('sends the message to /api/contact and only then reports success', async () => {
-    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: true, status: 200 });
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: true, status: 200, json: async () => ({ ok: true }) });
     setup();
     await fillAndSubmit();
 
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/teşekkürler/i));
     const [url, init] = fetchMock.mock.calls[0];
+    expect(screen.getByPlaceholderText('Nasıl yardımcı olabiliriz?')).toHaveValue('');
     expect(url).toBe('/api/contact');
     expect(init.method).toBe('POST');
     expect(JSON.parse(init.body)).toMatchObject({
@@ -45,13 +46,33 @@ describe('Contact form', () => {
     });
   });
 
-  it('keeps the typed text and says so when the API rejects', async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: false, status: 422 });
+  it('keeps the typed text and says so when nothing was saved', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: false, status: 503, json: async () => ({ ok: false, error: 'not_saved' }) });
     setup();
     await fillAndSubmit();
 
     await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(t.contact.sendError));
     expect(screen.getByPlaceholderText('Nasıl yardımcı olabiliriz?')).toHaveValue('Merhaba');
+  });
+
+  it('says which field to fix when the API rejects the email', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: false, status: 422, json: async () => ({ errors: { email: 'invalid' } }) });
+    setup();
+    await fillAndSubmit();
+
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(t.contact.emailError));
+    const email = screen.getByPlaceholderText('E-posta');
+    expect(email).toHaveAttribute('aria-invalid', 'true');
+    await userEvent.type(email, 'x');
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
+
+  it('does not take a 200 that is not from the form handler for success', async () => {
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: true, status: 200, json: async () => { throw new Error('html'); } });
+    setup();
+    await fillAndSubmit();
+
+    await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(t.contact.sendError));
   });
 
   it('reports a network failure instead of success', async () => {

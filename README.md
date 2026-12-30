@@ -95,8 +95,10 @@ scrubber, etc.) are in [`CLAUDE.md`](./CLAUDE.md) under "WorldGlobe engine".
 
 `/api/contact`, `/api/newsletter` and `/api/apply` are Vercel serverless
 functions that share pure logic in `api/_lib/forms.js` — validation,
-honeypot, per-IP rate limiting, optional Resend email via `RESEND_API_KEY`
-+ `CONTACT_TO` (demo-mode otherwise).
+honeypot, per-IP rate limiting. A submission is saved to Postgres
+(`DATABASE_URL`) and/or emailed via Resend (`RESEND_API_KEY` + `CONTACT_TO`);
+if neither works the endpoint answers 503 `not_saved`. The Vite dev and
+preview servers set `FORMS_DEMO=1`, so forms succeed locally without secrets.
 
 `/api/vitals` ingests Web Vitals beacons via `api/_lib/vitals.js` —
 validates the metric and forwards it to `VITALS_WEBHOOK_URL` if set, else

@@ -164,7 +164,7 @@ ecozyon-tech/
 │   │   ├── index.jsx             # MainLayout (Navbar + Outlet + Footer + overlays)
 │   │   ├── Navbar.jsx            # Mega-menu, dil/tema toggle
 │   │   ├── Footer.jsx            # Sütunlu footer
-│   │   └── CookieBanner.jsx      # KVKK uyumlu çerez bildirimi
+│   │   └── CookieBanner.jsx      # Çerez bildirimi
 │   │
 │   ├── features/                 # 17 feature section
 │   │   ├── hero/                 # Ana sayfa hero section
@@ -464,7 +464,7 @@ graph TD
     subgraph NAV["Navbar Mega-Menu"]
         P["product<br/>Çözümler"]
         R["resources<br/>Kaynaklar"]
-        C["company<br/>Şirket"]
+        C["company<br/>Ekip"]
     end
 
     subgraph FOOTER["Footer Sütunları"]
@@ -488,7 +488,7 @@ Navbar, Footer ve Sitemap **tek bir kaynak**tan türetilir:
 export const NAV_GROUPS = [
   { id: 'product', label: { tr: 'Çözümler', en: 'Solutions' } },
   { id: 'resources', label: { tr: 'Kaynaklar', en: 'Resources' } },
-  { id: 'company', label: { tr: 'Şirket', en: 'Company' } },
+  { id: 'company', label: { tr: 'Ekip', en: 'Team' } },
 ];
 
 // FOOTER_GROUPS → Footer sütunları (NAV_GROUPS + legal)
@@ -2137,7 +2137,7 @@ Gelecekteki 3D çalışmaları için korunması gereken kurallar:
 # 08 — Backend API ve Serverless Fonksiyonlar
 
 > Vercel serverless fonksiyonları, Vite dev middleware, handler mimarisi,
-> rate limiting, honeypot spam koruması ve demo-mode fallback.
+> rate limiting, honeypot spam koruması ve kaydedilemeyen formda dürüst 503.
 
 ---
 
@@ -2166,7 +2166,7 @@ dev middleware tarafından çağrılır. Bu sayede:
 
 - Dev ortamda Vercel CLI gerekmez
 - Handler'lar doğrudan unit test edilebilir
-- Vercel ↔ lokal davranış %100 aynıdır
+- Vercel ve lokal aynı mantığı çalıştırır. Tek fark: lokalde `FORMS_DEMO=1` olduğu için formlar anahtarsız da başarılı olur
 
 ## Endpoint Haritası
 
@@ -2297,12 +2297,16 @@ sequenceDiagram
     H->>DB: createContact(data, env)
     H->>D: deliver('contact', data, env)
     D->>D: RESEND_API_KEY var mı?
-    alt Demo mode
-        D-->>H: console.log + demo ack
-    else Production
+    alt RESEND_API_KEY ya da CONTACT_TO yok
+        D-->>H: { delivered: false }
+    else İkisi de var
         D->>D: Resend API → e-posta gönder
     end
-    H-->>F: 200 { ok: true }
+    alt Kaydedildi ya da e-posta gitti
+        H-->>F: 200 { ok: true }
+    else İkisi de olmadı
+        H-->>F: 503 { error: not_saved }
+    end
 ```
 
 ### Validasyon
@@ -2352,9 +2356,9 @@ Bot'a başarı yanıtı döndürülür, gerçek işlem yapılmaz. Bot fark etmez
 
 ```javascript
 export async function deliver(kind, data, env) {
-  // Demo mode: secret yoksa sadece log + ack
+  // İkisinden biri eksikse e-posta gitmez, yalnızca log
   if (!env.RESEND_API_KEY || !env.CONTACT_TO) {
-    console.log(`[forms:${kind}] demo-mode, payload:`, data);
+    console.log(`[forms:${kind}] no email sent, payload:`, data);
     return { delivered: false, demo: true };
   }
 
@@ -2372,6 +2376,10 @@ export async function deliver(kind, data, env) {
   return { delivered: res.ok, demo: false };
 }
 ```
+
+Veritabanı kaydı ve e-posta ayrı ayrı denenir. İkisi de olmazsa uç 503
+`not_saved` döner ve form ziyaretçiye gönderilemediğini söyler. Yerel `dev` ve
+`preview` sunucuları `FORMS_DEMO=1` verir; formlar orada anahtarsız da başarılı olur.
 
 ## Telemetry ve Web Vitals
 
@@ -2416,13 +2424,13 @@ Detaylı admin auth ve CMS sistemi → [09 — Database & CMS](./09-database-cms
 
 ## Ortam Değişkenleri
 
-Tüm değişkenler **opsiyoneldir** — hiçbiri olmadan site demo modunda çalışır:
+Tüm değişkenler **opsiyoneldir** — hiçbiri olmadan site açılır, ama formlar kaydedilemediği için hata verir:
 
 | Variable | Açıklama | Yoksa |
 |----------|----------|-------|
-| `DATABASE_URL` | Neon Postgres connection string | Static fallback |
-| `RESEND_API_KEY` | Resend e-posta API key | Demo ack (log only) |
-| `CONTACT_TO` | E-posta alıcısı | Demo ack |
+| `DATABASE_URL` | Neon Postgres connection string | İçerik statik; e-posta da yoksa formlar 503 |
+| `RESEND_API_KEY` | Resend e-posta API key | E-posta gitmez; veritabanı da yoksa formlar 503 |
+| `CONTACT_TO` | E-posta alıcısı | `RESEND_API_KEY` ile aynı |
 | `CONTACT_FROM` | E-posta göndericisi | Varsayılan Resend |
 | `VITALS_WEBHOOK_URL` | Vitals webhook URL | Demo ack |
 | `SESSION_SECRET` | HMAC session key (≥32 karakter) | Admin girişi kapalı |
@@ -2483,7 +2491,7 @@ graph TD
 
     C --> G["Admin 'unconfigured' gösterir"]
     C --> H["Blog static POSTS'tan okunur"]
-    C --> I["Form demo-ack döner"]
+    C --> I["Form: e-posta ayarlıysa e-postayla gider, değilse 503"]
 ```
 
 ## DB-Optional Mimari
@@ -3502,13 +3510,13 @@ yönlendirir (SPA fallback). Bu sayede:
 
 ## Ortam Değişkenleri
 
-Tümü opsiyoneldir — yoksa demo modunda çalışır:
+Tümü opsiyoneldir. Formların çalışması için `DATABASE_URL` ya da `RESEND_API_KEY` + `CONTACT_TO` gerekir:
 
 | Variable | Kullanım | Yoksa |
 |----------|---------|-------|
 | `DATABASE_URL` | Neon Postgres bağlantısı | Static data fallback |
-| `RESEND_API_KEY` | E-posta gönderimi | Log + demo ack |
-| `CONTACT_TO` | E-posta alıcısı | Demo ack |
+| `RESEND_API_KEY` | E-posta gönderimi | E-posta gitmez; veritabanı da yoksa formlar 503 |
+| `CONTACT_TO` | E-posta alıcısı | `RESEND_API_KEY` ile aynı |
 | `CONTACT_FROM` | E-posta göndericisi | Varsayılan Resend adresi |
 | `SESSION_SECRET` | HMAC oturum imzası (≥32 karakter) | Admin girişi kapalı |
 | `ADMIN_EMAIL` | Admin e-postası | Admin girişi kapalı |

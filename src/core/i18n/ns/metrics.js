@@ -3,7 +3,7 @@
 export default {
   "tr": {
     "title": "Sayılarla etkimiz",
-    "sub": "Erken aşama pilotlarımızdan derlenen ölçülebilir veriler — büyüdükçe gerçek zamanlı güncellenecek.",
+    "sub": "Örnek rakamlar: platform çalışırken bu ekranın nasıl görüneceğini gösterir.",
     "items": [
       {
         "value": "8.4K",
@@ -77,7 +77,7 @@ export default {
   },
   "en": {
     "title": "Impact in numbers",
-    "sub": "Measurable data from our early-stage pilots — updated in real time as we scale.",
+    "sub": "Sample figures that show how this screen would look with the platform running.",
     "items": [
       {
         "value": "8.4K",
