@@ -112,7 +112,7 @@ export default function Navbar() {
             <nav className="flex flex-col max-h-[64vh] overflow-y-auto -mr-2 pr-2">
               {NAV_GROUPS.map((g) => (
                 <div key={g.id} className="mb-1">
-                  <div className="px-1 pt-3 pb-1 text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-400 dark:text-slate-500">
+                  <div className="px-1 pt-3 pb-1 text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400">
                     {g.label[lang] || g.label.en}
                   </div>
                   {routesInGroup(g.id, ['nav']).map((it) => (
@@ -124,7 +124,7 @@ export default function Navbar() {
                       className="py-2.5 border-b border-slate-900/[.05] dark:border-white/[.06] last:border-0 text-[14.5px] text-slate-800 dark:text-slate-200 flex items-center justify-between"
                     >
                       {it.nav[lang] || it.nav.en}
-                      <svg className="h-3.5 w-3.5 text-slate-400" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 6h6m-2-2 2 2-2 2" /></svg>
+                      <svg className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 6h6m-2-2 2 2-2 2" /></svg>
                     </NavLink>
                   ))}
                 </div>
@@ -236,7 +236,7 @@ function NavMenu({ group, lang, pathname, open, setOpen }) {
         {group.label[lang] || group.label.en}
         <svg
           viewBox="0 0 12 12"
-          className={`h-3 w-3 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`}
+          className={`h-3 w-3 text-slate-500 dark:text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`}
           fill="none"
           stroke="currentColor"
           strokeWidth="1.6"

@@ -89,12 +89,12 @@ export default function GlossaryPage() {
                     <a href={`#${term.id}`} className="font-display text-[17px] tracking-tight text-slate-900 dark:text-slate-100 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
                       <dfn className="not-italic">{term.term[lang]}</dfn>
                     </a>
-                    <span className="rounded-full bg-slate-900/[.05] dark:bg-white/[.06] px-2 py-0.5 text-[10.5px] font-medium text-slate-500 dark:text-slate-400">{term.category[lang]}</span>
+                    <span className="rounded-full bg-slate-900/[.05] dark:bg-white/[.06] px-2 py-0.5 text-[10.5px] font-medium text-slate-600 dark:text-slate-400">{term.category[lang]}</span>
                   </div>
                   <p className="mt-1.5 text-[14px] text-slate-600 dark:text-slate-300 leading-relaxed">{term.definition[lang]}</p>
                   {glossaryByIds(term.related).length > 0 && (
                     <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                      <span className="text-[10.5px] uppercase tracking-[.12em] font-semibold text-slate-400">{g.related}</span>
+                      <span className="text-[10.5px] uppercase tracking-[.12em] font-semibold text-slate-500 dark:text-slate-400">{g.related}</span>
                       {glossaryByIds(term.related).map((r) => (
                         <button
                           key={r.id}

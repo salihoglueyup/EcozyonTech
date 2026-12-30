@@ -133,7 +133,7 @@ function HelpItem({ entry, lang, relatedLabel, defaultOpen = false }) {
       {entry.a[lang]}
       {related.length > 0 && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="text-[11px] uppercase tracking-[.12em] font-semibold text-slate-400">{relatedLabel}</span>
+          <span className="text-[11px] uppercase tracking-[.12em] font-semibold text-slate-500 dark:text-slate-400">{relatedLabel}</span>
           {related.map((route) => (
             <Link
               key={route.key}

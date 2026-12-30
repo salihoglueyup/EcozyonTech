@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react';
+import { useReducedMotion } from './useReducedMotion';
 
 export function MouseTrail() {
   const [trail, setTrail] = useState([]);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
+    if (reduced) return;
     let timeoutId;
     const handleMouseMove = (e) => {
       const { clientX, clientY } = e;
@@ -22,7 +25,9 @@ export function MouseTrail() {
       window.removeEventListener('mousemove', handleMouseMove);
       clearTimeout(timeoutId);
     };
-  }, []);
+  }, [reduced]);
+
+  if (reduced) return null;
 
   return (
     <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">

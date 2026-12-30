@@ -71,7 +71,7 @@ export default function BlogPostPage() {
             <Tag color="emerald">{post.tag[lang]}</Tag>
           </Link>
           <time className="text-slate-500 dark:text-slate-400 font-mono">{post.date}</time>
-          <span className="text-slate-400 font-mono">· {readingTime(post, lang)} {t.blog.readMin}</span>
+          <span className="text-slate-500 dark:text-slate-400 font-mono">· {readingTime(post, lang)} {t.blog.readMin}</span>
         </div>
         <h1 className="mt-4 font-display text-[clamp(2rem,4.4vw,3.2rem)] leading-[1.06] tracking-[-0.02em] text-slate-900 dark:text-slate-100">
           {post.title[lang]}
@@ -84,7 +84,7 @@ export default function BlogPostPage() {
             </span>
             <span className="text-[13px] text-slate-600 dark:text-slate-300">
               <span className="font-medium text-slate-800 dark:text-slate-200">{post.author.name}</span>
-              <span className="text-slate-400"> · {post.author.role[lang]}</span>
+              <span className="text-slate-500 dark:text-slate-400"> · {post.author.role[lang]}</span>
             </span>
           </div>
         )}
@@ -227,7 +227,7 @@ function ShareBar({ post, lang, t }) {
 
   return (
     <div className="mt-5 flex items-center gap-2">
-      <span className="text-[11px] uppercase tracking-[.12em] font-semibold text-slate-400 mr-1">{t.blog.share}</span>
+      <span className="text-[11px] uppercase tracking-[.12em] font-semibold text-slate-500 dark:text-slate-400 mr-1">{t.blog.share}</span>
       <Tooltip label="X">
         <a href={links.x} target="_blank" rel="noreferrer" aria-label="X" className={iconBtn}>
           <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor" aria-hidden="true"><path d="M9.5 7l4-5h-1.2L9 6 6.4 2H3l4.2 6L3 14h1.2L8 9.4 10.8 14H14L9.5 7Zm-1 1.2-.5-.7L4.5 3h1.4l2.8 4 .5.7 3.7 5.3h-1.4L8.5 8.2Z" /></svg>
@@ -246,7 +246,7 @@ function ShareBar({ post, lang, t }) {
       >
         {copied ? (
           <>
-            <svg viewBox="0 0 12 12" className="h-3 w-3 text-emerald-600" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M2 6.4l2.8 2.6L10 3" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            <svg viewBox="0 0 12 12" className="h-3 w-3 text-emerald-700 dark:text-emerald-400" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M2 6.4l2.8 2.6L10 3" strokeLinecap="round" strokeLinejoin="round" /></svg>
             {t.blog.copied}
           </>
         ) : (

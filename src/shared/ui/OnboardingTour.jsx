@@ -84,10 +84,10 @@ export default function OnboardingTour() {
         className="relative w-full max-w-sm rounded-2xl border border-white/70 dark:border-slate-700/50 bg-white dark:bg-slate-900 shadow-[0_40px_120px_-30px_rgba(15,23,42,.55)] p-6 animate-enter"
       >
         <div className="flex items-center justify-between mb-3">
-          <span className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-cyan-600 dark:text-cyan-400">
+          <span className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-cyan-700 dark:text-cyan-400">
             {tour.badge.replace('{n}', step + 1).replace('{total}', steps.length)}
           </span>
-          <button type="button" onClick={finish} className="text-[12px] text-slate-400 hover:text-slate-700 dark:hover:text-white transition">
+          <button type="button" onClick={finish} className="text-[12px] text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-white transition">
             {tour.skip}
           </button>
         </div>

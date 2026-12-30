@@ -65,7 +65,7 @@ export function AboutBento({ t, lang }) {
         <div ref={statsRef} className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-20">
           <Reveal delay={100}>
             <SpotlightCard className="eco-card h-full rounded-2xl p-6 text-center flex flex-col justify-center">
-              <div className="font-display text-4xl lg:text-5xl text-emerald-600 dark:text-emerald-400 mb-2">
+              <div className="font-display text-4xl lg:text-5xl text-emerald-700 dark:text-emerald-400 mb-2">
                 <AnimatedNumber value={Number(b.stat1.value)} play={statsSeen} />
               </div>
               <div className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">{b.stat1.label}</div>
@@ -73,7 +73,7 @@ export function AboutBento({ t, lang }) {
           </Reveal>
           <Reveal delay={200}>
             <SpotlightCard className="eco-card h-full rounded-2xl p-6 text-center flex flex-col justify-center">
-              <div className="font-display text-4xl lg:text-5xl text-cyan-600 dark:text-cyan-400 mb-2">
+              <div className="font-display text-4xl lg:text-5xl text-cyan-700 dark:text-cyan-400 mb-2">
                 <AnimatedNumber value={Number(b.stat2.value)} play={statsSeen} />
               </div>
               <div className="text-[11px] uppercase tracking-wider font-semibold text-slate-500 dark:text-slate-400">{b.stat2.label}</div>
@@ -105,7 +105,7 @@ export function AboutBento({ t, lang }) {
           </Reveal>
           <Reveal delay={400}>
             <SpotlightCard className="eco-card h-full rounded-2xl p-6 text-center flex flex-col justify-center items-center">
-              <div className="h-12 w-12 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
+              <div className="h-12 w-12 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mb-3">
                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
                 </svg>
@@ -118,7 +118,7 @@ export function AboutBento({ t, lang }) {
         {/* Values Cards */}
         <div className="mb-24">
           <div className="text-center mb-10">
-            <div className="text-[11px] uppercase tracking-[.15em] font-semibold text-emerald-600 dark:text-emerald-400 mb-2">{b.values.tag}</div>
+            <div className="text-[11px] uppercase tracking-[.15em] font-semibold text-emerald-700 dark:text-emerald-400 mb-2">{b.values.tag}</div>
             <h2 className="font-display text-2xl lg:text-3xl text-slate-900 dark:text-white">{lang === "tr" ? "Prensiplerimiz" : "Principles we stand by"}</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -145,12 +145,12 @@ export function AboutBento({ t, lang }) {
              <div className="absolute top-0 right-0 p-8 opacity-10">
                 <svg className="w-32 h-32" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" /></svg>
              </div>
-             <div className="text-[11px] uppercase tracking-[.15em] font-semibold text-cyan-600 dark:text-cyan-400 mb-4">{b.partners.tag}</div>
+             <div className="text-[11px] uppercase tracking-[.15em] font-semibold text-cyan-700 dark:text-cyan-400 mb-4">{b.partners.tag}</div>
              <p className="text-[16px] text-slate-700 dark:text-slate-300 leading-relaxed max-w-md relative z-10">{b.partners.text}</p>
           </Reveal>
           
           <Link to="/careers" className="group eco-card rounded-[2rem] p-8 lg:p-10 flex flex-col justify-center relative overflow-hidden bg-emerald-50/50 dark:bg-emerald-900/10 hover:ring-2 hover:ring-emerald-500/30 transition-all">
-             <div className="text-[11px] uppercase tracking-[.15em] font-semibold text-emerald-600 dark:text-emerald-400 mb-4">{b.careers.tag}</div>
+             <div className="text-[11px] uppercase tracking-[.15em] font-semibold text-emerald-700 dark:text-emerald-400 mb-4">{b.careers.tag}</div>
              <h3 className="font-display text-2xl lg:text-3xl text-slate-900 dark:text-white mb-3 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                {b.careers.title} <span className="inline-block transition-transform group-hover:translate-x-2">→</span>
              </h3>
@@ -268,7 +268,7 @@ function TeamGrid({ t, lang }) {
                 )}
                 <div className="mt-6 text-center">
                   <h3 className="font-display text-[20px] tracking-tight text-slate-900 dark:text-slate-100 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">{m.name}</h3>
-                  <div className="mt-1.5 text-[14px] font-medium text-emerald-600 dark:text-emerald-400">{m.role}</div>
+                  <div className="mt-1.5 text-[14px] font-medium text-emerald-700 dark:text-emerald-400">{m.role}</div>
                   <div className="mt-3 text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed max-w-[220px] mx-auto">{m.focus}</div>
                 </div>
               </button>
@@ -293,7 +293,7 @@ function TeamMemberModal({ member, onClose, lang }) {
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-emerald-500/10 dark:bg-emerald-500/5 blur-[80px] rounded-full -translate-x-1/2 translate-y-1/2"></div>
       </div>
 
-      <button onClick={onClose} className="absolute top-5 right-5 z-20 p-2.5 rounded-full bg-slate-100/80 dark:bg-slate-800/80 backdrop-blur-sm text-slate-500 hover:text-slate-900 dark:hover:text-white transition">
+      <button onClick={onClose} className="absolute top-5 right-5 z-20 p-2.5 rounded-full bg-slate-100/80 dark:bg-slate-800/80 backdrop-blur-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
 
@@ -329,7 +329,7 @@ function TeamMemberModal({ member, onClose, lang }) {
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-10">
           <div className="space-y-8">
             <div>
-              <h4 className="text-[11px] uppercase tracking-[.14em] font-bold text-slate-400 dark:text-slate-500 mb-3">// {isTr ? "Biyografi" : "Biography"}</h4>
+              <h4 className="text-[11px] uppercase tracking-[.14em] font-bold text-slate-500 dark:text-slate-400 mb-3">// {isTr ? "Biyografi" : "Biography"}</h4>
               <p className="text-[15px] text-slate-600 dark:text-slate-300 leading-relaxed">
                 {member.bio}
               </p>
@@ -337,11 +337,11 @@ function TeamMemberModal({ member, onClose, lang }) {
 
             {member.achievements && member.achievements.length > 0 && (
               <div>
-                <h4 className="text-[11px] uppercase tracking-[.14em] font-bold text-slate-400 dark:text-slate-500 mb-4">// {isTr ? "Başarılar & Ödüller" : "Achievements & Awards"}</h4>
+                <h4 className="text-[11px] uppercase tracking-[.14em] font-bold text-slate-500 dark:text-slate-400 mb-4">// {isTr ? "Başarılar & Ödüller" : "Achievements & Awards"}</h4>
                 <ul className="space-y-3">
                   {member.achievements.map((ach, i) => (
                     <li key={i} className="flex gap-3 text-[14px] text-slate-700 dark:text-slate-200 bg-cyan-50/50 dark:bg-cyan-900/10 p-3 rounded-xl border border-cyan-100 dark:border-cyan-800/30">
-                      <span className="text-cyan-500 mt-0.5">✧</span>
+                      <span className="text-cyan-700 dark:text-cyan-400 mt-0.5">✧</span>
                       <span>{ach}</span>
                     </li>
                   ))}
@@ -353,7 +353,7 @@ function TeamMemberModal({ member, onClose, lang }) {
           <div className="space-y-8">
             {member.skills && member.skills.length > 0 && (
               <div>
-                <h4 className="text-[11px] uppercase tracking-[.14em] font-bold text-slate-400 dark:text-slate-500 mb-3">// {isTr ? "Uzmanlık Alanları" : "Areas of Expertise"}</h4>
+                <h4 className="text-[11px] uppercase tracking-[.14em] font-bold text-slate-500 dark:text-slate-400 mb-3">// {isTr ? "Uzmanlık Alanları" : "Areas of Expertise"}</h4>
                 <div className="flex flex-wrap gap-2">
                   {member.skills.map((s, i) => (
                     <span key={i} className="inline-flex items-center rounded-md bg-white dark:bg-slate-800/80 px-3 py-1.5 text-[12.5px] font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/60 shadow-sm">
@@ -366,7 +366,7 @@ function TeamMemberModal({ member, onClose, lang }) {
 
             {member.experience && member.experience.length > 0 && (
               <div>
-                <h4 className="text-[11px] uppercase tracking-[.14em] font-bold text-slate-400 dark:text-slate-500 mb-4">// {isTr ? "Öne Çıkan Deneyimler" : "Key Experiences"}</h4>
+                <h4 className="text-[11px] uppercase tracking-[.14em] font-bold text-slate-500 dark:text-slate-400 mb-4">// {isTr ? "Öne Çıkan Deneyimler" : "Key Experiences"}</h4>
                 <div className="relative border-l border-slate-200 dark:border-slate-800 ml-2 space-y-6">
                   {member.experience.map((ex, i) => (
                     <div key={i} className="relative pl-6">

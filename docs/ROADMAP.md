@@ -191,15 +191,16 @@ Hepsi [K]: tıklanınca hiçbir şey yapmıyor. Her biri için karar: **bağla**
 - [x] **F10.5** ⚪ Tarih/sayı/para biçimi `Intl` ile dile göre.
 
 ## Faz 11 — Erişilebilirlik ve hareket
-- [ ] **F11.1** 🟡 [K] "Azaltılmış hareket" CSS'te var ama JS/SVG hareketleri yok sayıyor:
+- [x] **F11.1** 🟡 [K] "Azaltılmış hareket" CSS'te var ama JS/SVG hareketleri yok sayıyor:
   `HeroVariants` tuvali, `hero` ve `tech-ecosystem` SMIL `<animate>`, `CustomCursor`, `MouseTrail`,
   `TiltCard` → `useReducedMotion()`.
-- [ ] **F11.2** 🟡 [K] Render sırasında `Math.random()` (`hero/index.jsx:240`,
+- [x] **F11.2** 🟡 [K] Render sırasında `Math.random()` (`hero/index.jsx:240`,
   `tech-ecosystem/index.jsx:133,135`): sunucu ve istemci farklı değer üretir → sabit dizi/indeks tabanlı.
-- [ ] **F11.3** ⚪ [?] Kontrast: açık temada `text-slate-500` küçük metinler; koyu temada dashboard.
-- [ ] **F11.4** ⚪ [?] Klavye turu: mega menü, komut paleti, modal, onboarding, sekmeler.
+- [x] **F11.3** ⚪ [?] Kontrast: açık temada `text-slate-500` küçük metinler; koyu temada dashboard.
+- [x] **F11.4** ⚪ [?] Klavye turu: mega menü, komut paleti, modal, onboarding, sekmeler.
 - [ ] **F11.5** ⚪ [?] NVDA ile bir kez elle dinle (rota duyurusu, form hataları).
-- [ ] **F11.6** ⚪ [?] 320 px genişlik ve %200 yakınlaştırmada taşma taraması.
+- [x] **F11.6** ⚪ [?] 320 px genişlik ve %200 yakınlaştırmada taşma taraması.
+  Not: ekran okuyucuyla elle deneme yapılmadı; bu adım sende.
 
 ## Faz 12 — İngilizce için gerçek sayfalar ve SEO
 - [ ] **F12.1** 🟡 [D] `?lang=en` adresinde sunulan HTML Türkçe (`<html lang="tr">`): hreflang "en" alternatifi

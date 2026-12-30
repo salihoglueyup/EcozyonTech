@@ -80,7 +80,7 @@ export default function Footer() {
         </div>
         <div className="mt-12 pt-6 border-t border-slate-900/[.06] dark:border-white/[.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="text-[11.5px] text-slate-500 dark:text-slate-400">{t.footer.rights}</div>
-          <div className="text-[11px] text-slate-400 dark:text-slate-500 font-mono">v1.0.0 · build 2026.05</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">v1.0.0 · build 2026.05</div>
         </div>
       </div>
     </footer>

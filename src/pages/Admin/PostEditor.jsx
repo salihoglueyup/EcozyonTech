@@ -139,8 +139,8 @@ export function PostEditor({ a, initial, onCancel, onSaved }) {
           {form.rows.map((row, i) => (
             <li key={i} className="rounded-xl ring-1 ring-slate-900/[.08] dark:ring-white/[.08] p-3">
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-[11px] uppercase tracking-wide font-semibold text-slate-400">{row.type === 'heading' ? e.heading : e.paragraph}</span>
-                <div className="flex gap-1.5 text-[11px] text-slate-400">
+                <span className="text-[11px] uppercase tracking-wide font-semibold text-slate-500 dark:text-slate-400">{row.type === 'heading' ? e.heading : e.paragraph}</span>
+                <div className="flex gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
                   <button type="button" aria-label={e.moveUp} onClick={() => moveRow(i, -1)} className="hover:text-slate-700 dark:hover:text-slate-200">↑</button>
                   <button type="button" aria-label={e.moveDown} onClick={() => moveRow(i, 1)} className="hover:text-slate-700 dark:hover:text-slate-200">↓</button>
                   <button type="button" aria-label={e.remove} onClick={() => removeRow(i)} className="hover:text-rose-600">✕</button>

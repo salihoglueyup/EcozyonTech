@@ -82,7 +82,7 @@ export default function CasesPage() {
                   className="group flex flex-col h-full rounded-2xl eco-card p-6 lg:p-7 hover:ring-cyan-500/30 transition hover:-translate-y-1 duration-300"
                 >
                 <div className="flex items-center gap-2 text-[11px]">
-                  <span className="inline-flex items-center rounded-full px-2 py-0.5 font-semibold" style={{ backgroundColor: `${c.accent}1f`, color: c.accent }}>
+                  <span className="ink inline-flex items-center rounded-full px-2 py-0.5 font-semibold" style={{ backgroundColor: `${c.accent}1f`, '--ink': c.accent }}>
                     {c.city}
                   </span>
                   <span className="text-slate-500 dark:text-slate-400">{c.sector[lang]}</span>
@@ -91,9 +91,9 @@ export default function CasesPage() {
                 <p className="mt-1.5 flex-1 text-[13.5px] text-slate-600 dark:text-slate-400 leading-relaxed">{c.summary[lang]}</p>
                 <div className="mt-4 flex items-end justify-between">
                   <div>
-                    <div className="font-display text-[26px] leading-none tracking-tight tabular-nums" style={{ color: c.accent }}>
+                    <div className="ink font-display text-[26px] leading-none tracking-tight tabular-nums" style={{ '--ink': c.accent }}>
                       {headline.value}
-                      {headline.unit[lang] && <span className="ml-1 text-[12px] font-medium text-slate-400">{headline.unit[lang]}</span>}
+                      {headline.unit[lang] && <span className="ml-1 text-[12px] font-medium text-slate-500 dark:text-slate-400">{headline.unit[lang]}</span>}
                     </div>
                     <div className="mt-1 text-[11.5px] text-slate-500 dark:text-slate-400">{headline.label[lang]}</div>
                   </div>

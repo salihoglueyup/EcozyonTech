@@ -6,6 +6,7 @@ import { EcoGlobe } from '@/shared/3d/LazyGlobes';
 import { Modal } from '@/shared/ui/Modal';
 import { Typewriter } from '@/shared/ui/Typewriter';
 import { HeroParticles, HeroDataGrid } from './HeroVariants';
+import { Animate } from '@/shared/ui/Animate';
 
 // ── Hero ───────────────────────────────────────────────────────────────────
 export function Hero() {
@@ -75,7 +76,7 @@ export function Hero() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between">
-                    <div className="text-[10.5px] uppercase tracking-[.12em] text-slate-500 font-semibold">{t.hero.live}</div>
+                    <div className="text-[10.5px] uppercase tracking-[.12em] text-slate-500 dark:text-slate-400 font-semibold">{t.hero.live}</div>
                     <div className="text-[10px] text-emerald-700 font-mono">●  {lang === "tr" ? "CANLI" : "LIVE"}</div>
                   </div>
                   <div className="mt-1 text-[13px] text-slate-800 dark:text-slate-200 leading-snug min-h-[2.6em]">
@@ -121,7 +122,7 @@ export function Hero() {
 
         {/* Organisations that supported the team or ran its programmes */}
         <div className="mt-16 lg:mt-24 relative">
-          <div className="text-[11px] uppercase tracking-[.18em] text-slate-500 font-semibold mb-4 text-center">
+          <div className="text-[11px] uppercase tracking-[.18em] text-slate-500 dark:text-slate-400 font-semibold mb-4 text-center">
             {t.hero.partnersTag}
           </div>
           <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-3">
@@ -184,7 +185,7 @@ function VideoModal({ onClose }) {
           <div>
             <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-emerald-700">{t.hero.video.intro}</div>
             <h3 id={titleId} className="mt-1 font-display text-[22px] tracking-tight text-slate-900">{t.hero.videoTitle}</h3>
-            <p id={descId} className="text-[12.5px] text-slate-500 mt-0.5">{t.hero.videoSub}</p>
+            <p id={descId} className="text-[12.5px] text-slate-500 dark:text-slate-400 mt-0.5">{t.hero.videoSub}</p>
           </div>
           <button onClick={onClose} aria-label={t.hero.video.close} className="h-8 w-8 rounded-full grid place-items-center text-slate-600 hover:bg-slate-900/[.05]">
             <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" strokeLinecap="round"/></svg>
@@ -214,7 +215,7 @@ function VideoModal({ onClose }) {
                   <rect x="180" y="20" width="50" height="64" rx="10" fill="none" stroke="#10B981" strokeWidth="1.4" />
                   {[80, 110, 140, 170].map((x, i) => (
                     <circle key={i} cx={x} cy="56" r="3" fill="#0EA5E9">
-                      <animate attributeName="opacity" values="0;1;0" dur="1.4s" begin={`${i * 0.2}s`} repeatCount="indefinite" />
+                      <Animate attributeName="opacity" values="0;1;0" dur="1.4s" begin={`${i * 0.2}s`} repeatCount="indefinite" />
                     </circle>
                   ))}
                   <path d="M195 50 l4 4 8-8" stroke="#10B981" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
@@ -238,7 +239,7 @@ function VideoModal({ onClose }) {
                         r="3.5"
                         fill={layer === 0 || layer === 3 ? "#0EA5E9" : "#10B981"}
                       >
-                        <animate attributeName="opacity" values="0.3;1;0.3" dur={`${1.4 + Math.random()}s`} repeatCount="indefinite" />
+                        <Animate attributeName="opacity" values="0.3;1;0.3" dur={`${1.4 + ((layer * 5 + n * 3) % 10) / 10}s`} repeatCount="indefinite" />
                       </circle>
                     ))
                   )}
@@ -322,7 +323,7 @@ function VideoModal({ onClose }) {
               </button>
             ))}
           </div>
-          <button onClick={onClose} className="text-[12px] text-slate-500 hover:text-slate-900">{t.hero.videoClose} <span className="text-[10px] font-mono ml-1">ESC</span></button>
+          <button onClick={onClose} className="text-[12px] text-slate-500 dark:text-slate-400 hover:text-slate-900">{t.hero.videoClose} <span className="text-[10px] font-mono ml-1">ESC</span></button>
         </div>
     </Modal>
   );

@@ -56,7 +56,7 @@ export default function SitemapPage() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {pageGroups.map((g) => (
             <SpotlightCard key={g.id} className="p-6">
-              <h2 className="flex items-center gap-2 text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-400 border-b border-slate-900/[.06] dark:border-white/[.06] pb-3 mb-3">
+              <h2 className="flex items-center gap-2 text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-900/[.06] dark:border-white/[.06] pb-3 mb-3">
                 {g.title}
                 <span className="ml-auto rounded-full bg-slate-900/[.05] dark:bg-white/[.06] px-2 py-0.5 text-[9px] tabular-nums text-slate-500 dark:text-slate-400">{g.items.length}</span>
               </h2>
@@ -68,7 +68,7 @@ export default function SitemapPage() {
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
           {dynamicGroups.map((g) => (
             <SpotlightCard key={g.id} className="p-6">
-              <h2 className="flex items-center gap-2 text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-400 border-b border-slate-900/[.06] dark:border-white/[.06] pb-3 mb-3">
+              <h2 className="flex items-center gap-2 text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400 border-b border-slate-900/[.06] dark:border-white/[.06] pb-3 mb-3">
                 {g.title}
                 <span className="ml-auto rounded-full bg-slate-900/[.05] dark:bg-white/[.06] px-2 py-0.5 text-[9px] tabular-nums text-slate-500 dark:text-slate-400">{g.items.length}</span>
               </h2>

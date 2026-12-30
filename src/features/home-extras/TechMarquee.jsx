@@ -17,7 +17,7 @@ export function TechMarquee() {
   const { lang } = useApp();
   return (
     <section className="relative py-12 lg:py-16 border-b border-slate-900/[.06] dark:border-white/[.06] overflow-hidden">
-      <div className="text-center text-[10.5px] uppercase tracking-[.18em] font-semibold text-slate-500 mb-10">
+      <div className="text-center text-[10.5px] uppercase tracking-[.18em] font-semibold text-slate-500 dark:text-slate-400 mb-10">
         {COPY[lang].marquee}
       </div>
       

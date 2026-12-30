@@ -11,14 +11,14 @@ const COPY = {
     nav: { overview: "Genel bakış", devices: "Cihazlar", insights: "İçgörüler", budget: "Karbon bütçesi", team: "Takım", report: "ESG raporu" },
     workspace: "Çalışma alanı", personal: "Kişisel", apply: "Öneriyi uygula", applied: "✓ Uygulandı", similar: "Benzerlerini göster",
     week: "hafta", month: "ay", transport: "Ulaşım CO₂", devices: "Aktif cihaz", suggestions: "AI önerisi", streak: "Seri",
-    streaks: ["14 gün", "9 hf", "6 ay"], share: "PAY", hint: "AI: bisikletle gidersen %12 daha az",
+    streaks: ["14 gün", "9 hf", "6 ay"], share: "PAY", actual: "Gerçekleşen", target: "Hedef", hint: "AI: bisikletle gidersen %12 daha az",
   },
   en: {
     days: ["M", "T", "W", "T", "F", "S", "S"], toggle: "Toggle live data", live: "LIVE", paused: "PAUSED",
     nav: { overview: "Overview", devices: "Devices", insights: "Insights", budget: "Carbon budget", team: "Team", report: "ESG report" },
     workspace: "Workspace", personal: "Personal", apply: "Apply suggestion", applied: "✓ Applied", similar: "Show similar",
     week: "week", month: "month", transport: "Transport CO₂", devices: "Active devices", suggestions: "AI suggestions", streak: "Streak",
-    streaks: ["14 days", "9 wks", "6 mo"], share: "SHARE", hint: "AI: cycling cuts it by 12%",
+    streaks: ["14 days", "9 wks", "6 mo"], share: "SHARE", actual: "Actual", target: "Target", hint: "AI: cycling cuts it by 12%",
   },
 };
 
@@ -95,27 +95,27 @@ function DashboardPreview({ t, lang }) {
         {/* Browser-frame style dashboard */}
         <Reveal delay={100} className="eco-card relative overflow-hidden rounded-3xl shadow-[0_50px_120px_-50px_rgba(15,23,42,.45)]">
           {/* Window chrome */}
-          <div className="flex items-center gap-3 px-4 py-2.5 border-b border-slate-900/[.06] bg-gradient-to-b from-white/80 to-white/40">
+          <div className="flex items-center gap-3 px-4 py-2.5 border-b border-slate-900/[.06] bg-gradient-to-b from-white/80 dark:from-slate-800/80 to-white/40">
             <div className="flex gap-1.5">
               <span className="h-3 w-3 rounded-full bg-[#FF5F57] hover:brightness-90" />
               <span className="h-3 w-3 rounded-full bg-[#FEBC2E] hover:brightness-90" />
               <span className="h-3 w-3 rounded-full bg-[#28C840] hover:brightness-90" />
             </div>
             <div className="flex items-center gap-1 ml-2">
-              <span aria-hidden="true" className="h-6 w-6 rounded-md grid place-items-center text-slate-400">
+              <span aria-hidden="true" className="h-6 w-6 rounded-md grid place-items-center text-slate-500 dark:text-slate-400">
                 <svg viewBox="0 0 14 14" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M9 4L5 7l4 3" strokeLinecap="round" strokeLinejoin="round"/></svg>
               </span>
-              <span aria-hidden="true" className="h-6 w-6 rounded-md grid place-items-center text-slate-400">
+              <span aria-hidden="true" className="h-6 w-6 rounded-md grid place-items-center text-slate-500 dark:text-slate-400">
                 <svg viewBox="0 0 14 14" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M5 4l4 3-4 3" strokeLinecap="round" strokeLinejoin="round"/></svg>
               </span>
-              <button onClick={() => setTick((t) => t + 1)} aria-label={lang === 'tr' ? 'Yenile' : 'Refresh'} className="h-6 w-6 rounded-md grid place-items-center text-slate-400 hover:bg-slate-900/[.05] hover:text-slate-700 dark:hover:text-slate-300">
+              <button onClick={() => setTick((t) => t + 1)} aria-label={lang === 'tr' ? 'Yenile' : 'Refresh'} className="h-6 w-6 rounded-md grid place-items-center text-slate-500 dark:text-slate-400 hover:bg-slate-900/[.05] hover:text-slate-700 dark:hover:text-slate-300">
                 <svg viewBox="0 0 14 14" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 7a4 4 0 0 1 7-2.5M11 7a4 4 0 0 1-7 2.5M3 4v2.5h2.5M11 9.5V7H8.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </button>
             </div>
             <div className="flex-1 flex justify-center">
               <div className="inline-flex items-center gap-2 rounded-md bg-white/70 dark:bg-white/[.04] px-3 py-1 text-[11px] text-slate-600 dark:text-slate-400 ring-1 ring-slate-900/[.06] min-w-[280px] justify-center">
-                <svg viewBox="0 0 16 16" className="h-3 w-3 text-emerald-500" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M11 7V5a3 3 0 0 0-6 0v2M4 7h8v6H4z" /></svg>
-                <span className="text-slate-400">app.ecozyon.tech</span>
+                <svg viewBox="0 0 16 16" className="h-3 w-3 text-emerald-700 dark:text-emerald-400" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M11 7V5a3 3 0 0 0-6 0v2M4 7h8v6H4z" /></svg>
+                <span className="text-slate-500 dark:text-slate-400">app.ecozyon.tech</span>
                 <span className="text-slate-900 dark:text-slate-100">/dashboard</span>
               </div>
             </div>
@@ -128,14 +128,14 @@ function DashboardPreview({ t, lang }) {
                 <span className={`h-1.5 w-1.5 rounded-full ${live ? "bg-emerald-500 animate-pulse" : "bg-slate-400"}`} />
                 {live ? c.live : c.paused}
               </button>
-              <span className="text-[10px] text-slate-400 font-mono hidden sm:inline">{lang === "tr" ? `Son güncel: ${tick}s·` : `Last update: ${tick}s·`}</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono hidden sm:inline">{lang === "tr" ? `Son güncel: ${tick}s·` : `Last update: ${tick}s·`}</span>
             </div>
           </div>
 
           {/* Body */}
           <div className="grid grid-cols-[220px_1fr]">
             {/* Sidebar */}
-            <aside className="border-r border-slate-900/[.06] bg-white/30 p-4 hidden md:block">
+            <aside className="border-r border-slate-900/[.06] bg-white/30 dark:bg-white/[.02] p-4 hidden md:block">
               <div className="flex items-center gap-2 mb-5 px-2">
                 <EcoLogo />
               </div>
@@ -175,7 +175,7 @@ function DashboardPreview({ t, lang }) {
             </aside>
 
             {/* Main panel */}
-            <div className="p-5 lg:p-7 bg-gradient-to-br from-white/30 via-white/40 to-white/60">
+            <div className="p-5 lg:p-7 bg-gradient-to-br from-white/30 dark:from-slate-900/40 via-white/40 to-white/60 dark:to-slate-900/60">
               {/* Tabs + greeting */}
               <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-5">
                 <div>
@@ -232,12 +232,12 @@ function DashOverview({ t, d, dayLabels, weekHover, setWeekHover, donutHover, se
   return (
     <div className="grid grid-cols-12 gap-3">
                 {/* Carbon budget — radial gauge */}
-                <div className="col-span-12 lg:col-span-5 rounded-2xl bg-white border border-slate-900/[.05] dark:border-white/[.06] p-5">
+                <div className="col-span-12 lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-900/[.05] dark:border-white/[.06] p-5">
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="text-[11px] uppercase tracking-[.14em] text-slate-500 dark:text-slate-400 font-semibold">{t.dash.budgetTitle}</div>
                       <div className="mt-1 font-display text-[34px] leading-none tracking-tight text-slate-900 dark:text-slate-100">
-                        <span className={live ? "transition-all duration-500" : ""}>{liveUsed}</span><span className="text-slate-400 text-[18px] ml-0.5">/{d.budget.total}</span>
+                        <span className={live ? "transition-all duration-500" : ""}>{liveUsed}</span><span className="text-slate-500 dark:text-slate-400 text-[18px] ml-0.5">/{d.budget.total}</span>
                       </div>
                       <div className="text-[12px] text-slate-500 dark:text-slate-400 mt-1">{d.budget.unit}</div>
                     </div>
@@ -257,15 +257,15 @@ function DashOverview({ t, d, dayLabels, weekHover, setWeekHover, donutHover, se
                 </div>
 
                 {/* Weekly bars */}
-                <div className="col-span-12 lg:col-span-7 rounded-2xl bg-white border border-slate-900/[.05] dark:border-white/[.06] p-5">
+                <div className="col-span-12 lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-900/[.05] dark:border-white/[.06] p-5">
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="text-[11px] uppercase tracking-[.14em] text-slate-500 dark:text-slate-400 font-semibold">{t.dash.weekTitle}</div>
                       <div className="mt-1 font-display text-[20px] tracking-tight text-slate-900 dark:text-slate-100">{t.dash.weekSub}</div>
                     </div>
                     <div className="flex items-center gap-3 text-[11px]">
-                      <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400"><span className="h-2 w-2 rounded-full bg-cyan-500" />Actual</span>
-                      <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400"><span className="h-0.5 w-3 rounded bg-emerald-500" />Target</span>
+                      <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400"><span className="h-2 w-2 rounded-full bg-cyan-500" />{c.actual}</span>
+                      <span className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400"><span className="h-0.5 w-3 rounded bg-emerald-500" />{c.target}</span>
                     </div>
                   </div>
 
@@ -273,7 +273,7 @@ function DashOverview({ t, d, dayLabels, weekHover, setWeekHover, donutHover, se
                 </div>
 
                 {/* Category donut */}
-                <div className="col-span-12 md:col-span-6 lg:col-span-5 rounded-2xl bg-white border border-slate-900/[.05] dark:border-white/[.06] p-5">
+                <div className="col-span-12 md:col-span-6 lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-900/[.05] dark:border-white/[.06] p-5">
                   <div className="text-[11px] uppercase tracking-[.14em] text-slate-500 dark:text-slate-400 font-semibold">{t.dash.catTitle}</div>
                   <div className="mt-3 flex items-center gap-5">
                     <Donut values={d.cats} hover={donutHover} setHover={setDonutHover} share={c.share} />
@@ -286,7 +286,7 @@ function DashOverview({ t, d, dayLabels, weekHover, setWeekHover, donutHover, se
                             key={i}
                             onMouseEnter={() => setDonutHover(i)}
                             onMouseLeave={() => setDonutHover(null)}
-                            className={`flex items-center justify-between px-1.5 py-1 rounded-md cursor-default transition ${isHov ? "bg-slate-50" : ""}`}
+                            className={`flex items-center justify-between px-1.5 py-1 rounded-md cursor-default transition ${isHov ? "bg-slate-50 dark:bg-slate-800/60" : ""}`}
                           >
                             <span className="flex items-center gap-2"><span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: colors[i] }} /><span className="text-slate-700 dark:text-slate-300">{c}</span></span>
                             <span className="font-mono text-slate-900 dark:text-slate-100 font-medium">{d.cats[i]}%</span>
@@ -298,7 +298,7 @@ function DashOverview({ t, d, dayLabels, weekHover, setWeekHover, donutHover, se
                 </div>
 
                 {/* AI insight */}
-                <div className="col-span-12 md:col-span-6 lg:col-span-7 rounded-2xl border border-emerald-500/15 bg-gradient-to-br from-emerald-50/70 to-cyan-50/40 p-5 relative overflow-hidden">
+                <div className="col-span-12 md:col-span-6 lg:col-span-7 rounded-2xl border border-emerald-500/15 bg-gradient-to-br from-emerald-50/70 dark:from-emerald-500/10 to-cyan-50/40 dark:to-cyan-500/10 p-5 relative overflow-hidden">
                   <div className="absolute -top-10 -right-10 h-32 w-32 rounded-full blur-3xl opacity-50" style={{ background: "radial-gradient(circle, rgba(16,185,129,.55), transparent)" }} />
                   <div className="flex items-start gap-3">
                     <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 text-white shadow-inner">
@@ -312,18 +312,18 @@ function DashOverview({ t, d, dayLabels, weekHover, setWeekHover, donutHover, se
                       <p className="mt-1.5 text-[13.5px] text-slate-800 dark:text-slate-200 leading-snug">{t.dash.insightText}</p>
                       <div className="mt-3 flex items-center gap-2">
                         <ApplyButton label={c.apply} done={c.applied} />
-                        <button type="button" onClick={onShowSimilar} className="rounded-full bg-white text-slate-700 dark:text-slate-300 text-[11.5px] font-medium px-3 py-1.5 border border-slate-900/[.08] dark:border-white/[.1]">{c.similar}</button>
+                        <button type="button" onClick={onShowSimilar} className="rounded-full bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 text-[11.5px] font-medium px-3 py-1.5 border border-slate-900/[.08] dark:border-white/[.1]">{c.similar}</button>
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="font-display text-[28px] leading-none tracking-tight text-emerald-600">{d.headline}</div>
+                      <div className="font-display text-[28px] leading-none tracking-tight text-emerald-700 dark:text-emerald-400">{d.headline}</div>
                       <div className="text-[10.5px] text-slate-500 dark:text-slate-400">/ {tab === 2 ? c.month : c.week}</div>
                     </div>
                   </div>
                 </div>
 
                 {/* Sparklines row */}
-                <div className="col-span-12 rounded-2xl bg-white border border-slate-900/[.05] dark:border-white/[.06] p-5">
+                <div className="col-span-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-900/[.05] dark:border-white/[.06] p-5">
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
                     {[
                       { label: c.transport, val: d.line, color: "#0EA5E9", series: [12, 14, 11, 9, 10, 8.4, 7.8] },
@@ -366,7 +366,7 @@ function DashDevices({ t, lang, tab }) {
     <div className="grid grid-cols-12 gap-3">
       <div className="col-span-12 grid grid-cols-2 sm:grid-cols-4 gap-3">
         {stats.map((s, i) => (
-          <div key={i} className="rounded-2xl bg-white border border-slate-900/[.05] dark:border-white/[.06] p-4">
+          <div key={i} className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-900/[.05] dark:border-white/[.06] p-4">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full" style={{ backgroundColor: s.color }} />
               <span className="text-[10.5px] uppercase tracking-[.12em] text-slate-500 dark:text-slate-400 font-semibold">{s.label}</span>
@@ -376,14 +376,14 @@ function DashDevices({ t, lang, tab }) {
         ))}
       </div>
 
-      <div className="col-span-12 rounded-2xl bg-white border border-slate-900/[.05] dark:border-white/[.06] overflow-hidden">
+      <div className="col-span-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-900/[.05] dark:border-white/[.06] overflow-hidden">
         <div className="flex items-center justify-between px-5 py-3 border-b border-slate-900/[.05] dark:border-white/[.06]">
           <div className="text-[12px] font-semibold text-slate-700 dark:text-slate-300">{lang === "tr" ? "Son senkronizasyon" : "Recent sync"}</div>
           <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono">{devices.length} {lang === "tr" ? "satır" : "rows"}</div>
         </div>
         <div className="divide-y divide-slate-900/[.04]">
           {devices.map((dv, i) => (
-            <div key={i} className="grid grid-cols-12 items-center px-5 py-3.5 text-[12.5px] hover:bg-slate-50/40">
+            <div key={i} className="grid grid-cols-12 items-center px-5 py-3.5 text-[12.5px] hover:bg-slate-50/40 dark:bg-slate-800/40">
               <div className="col-span-5 flex items-center gap-3">
                 <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-cyan-500/15 to-emerald-500/15 ring-1 ring-slate-900/[.05] dark:ring-white/[.06] grid place-items-center">
                   <svg viewBox="0 0 20 20" className="h-4 w-4 text-slate-700 dark:text-slate-300" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="6" y="3" width="8" height="14" rx="2.5"/><path d="M8 6h4M8 14h4"/></svg>
@@ -395,7 +395,7 @@ function DashDevices({ t, lang, tab }) {
               </div>
               <div className="col-span-3 hidden sm:block">
                 <div className="flex items-center gap-2">
-                  <div className="relative h-1.5 w-20 rounded-full bg-slate-100 overflow-hidden">
+                  <div className="relative h-1.5 w-20 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                     <div className="absolute inset-y-0 left-0 rounded-full" style={{
                       width: `${dv.battery}%`,
                       background: dv.battery > 50 ? "#10B981" : dv.battery > 20 ? "#F59E0B" : "#E11D48",
@@ -410,7 +410,7 @@ function DashDevices({ t, lang, tab }) {
                 <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${
                   dv.status === "online" ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-500/15"
                   : dv.status === "low"  ? "bg-amber-50 text-amber-700 ring-1 ring-amber-500/20"
-                  : "bg-slate-100 text-slate-600 dark:text-slate-400 ring-1 ring-slate-900/10"
+                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 ring-1 ring-slate-900/10"
                 }`}>
                   <span className="h-1 w-1 rounded-full bg-current" />
                   {dv.status}
@@ -421,7 +421,7 @@ function DashDevices({ t, lang, tab }) {
         </div>
       </div>
 
-      <div className="col-span-12 lg:col-span-7 rounded-2xl bg-white border border-slate-900/[.05] dark:border-white/[.06] p-5">
+      <div className="col-span-12 lg:col-span-7 rounded-2xl bg-white dark:bg-slate-900 border border-slate-900/[.05] dark:border-white/[.06] p-5">
         <div className="flex items-center justify-between">
           <div className="text-[11px] uppercase tracking-[.14em] text-slate-500 dark:text-slate-400 font-semibold">{lang === "tr" ? "Filo dağılımı" : "Fleet distribution"}</div>
           <div className="flex items-center gap-2 text-[10.5px]">
@@ -445,7 +445,7 @@ function DashDevices({ t, lang, tab }) {
               ariaLabel={t.a11y.globeCompact}
             />
           ) : (
-            <div className="grid place-items-center h-full text-slate-400 text-[12px]">Loading globe…</div>
+            <div className="grid place-items-center h-full text-slate-500 dark:text-slate-400 text-[12px]">Loading globe…</div>
           )}
           {/* Caption */}
           <div className="absolute bottom-2 right-3 text-[10px] text-slate-500 dark:text-slate-400 font-mono bg-white/70 dark:bg-white/[.04] backdrop-blur px-2 py-0.5 rounded ring-1 ring-slate-900/[.05] dark:ring-white/[.06]">
@@ -454,7 +454,7 @@ function DashDevices({ t, lang, tab }) {
         </div>
       </div>
 
-      <div className="col-span-12 lg:col-span-5 rounded-2xl bg-white border border-slate-900/[.05] dark:border-white/[.06] p-5">
+      <div className="col-span-12 lg:col-span-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-900/[.05] dark:border-white/[.06] p-5">
         <div className="text-[11px] uppercase tracking-[.14em] text-slate-500 dark:text-slate-400 font-semibold">{lang === "tr" ? "Sistem sağlığı" : "System health"}</div>
         <div className="mt-3 space-y-3">
           {[
@@ -468,7 +468,7 @@ function DashDevices({ t, lang, tab }) {
                 <span className="text-slate-700 dark:text-slate-300">{it.label}</span>
                 <span className="font-mono text-slate-900 dark:text-slate-100">{it.val}%</span>
               </div>
-              <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
+              <div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                 <div className="h-full rounded-full" style={{ width: `${it.val}%`, background: it.color }} />
               </div>
             </div>
@@ -495,7 +495,7 @@ function DashInsights({ lang }) {
 
   return (
     <div className="grid grid-cols-12 gap-3">
-      <div className="col-span-12 rounded-2xl bg-white border border-slate-900/[.05] dark:border-white/[.06] p-5">
+      <div className="col-span-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-900/[.05] dark:border-white/[.06] p-5">
         <div className="flex items-start justify-between">
           <div>
             <div className="text-[11px] uppercase tracking-[.14em] text-slate-500 dark:text-slate-400 font-semibold">{lang === "tr" ? "30 günlük trend" : "30-day trend"}</div>
@@ -511,9 +511,9 @@ function DashInsights({ lang }) {
 
       <div className="col-span-12 grid grid-cols-1 md:grid-cols-2 gap-3">
         {insights.map((ins, i) => (
-          <div key={i} className="relative overflow-hidden rounded-2xl bg-white border border-slate-900/[.05] dark:border-white/[.06] p-5">
+          <div key={i} className="relative overflow-hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-900/[.05] dark:border-white/[.06] p-5">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10.5px] font-semibold ring-1" style={{ color: ins.color, backgroundColor: `${ins.color}14`, borderColor: `${ins.color}30` }}>
+              <span className="ink inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10.5px] font-semibold ring-1" style={{ '--ink': ins.color, backgroundColor: `${ins.color}14`, borderColor: `${ins.color}30` }}>
                 <span className="h-1 w-1 rounded-full" style={{ backgroundColor: ins.color }} />
                 {ins.tag}
               </span>
@@ -524,7 +524,7 @@ function DashInsights({ lang }) {
             <div className="mt-4 flex items-center justify-between">
               <div>
                 <div className="text-[10.5px] uppercase tracking-[.12em] text-slate-500 dark:text-slate-400 font-semibold">{lang === "tr" ? "Tahmini tasarruf" : "Est. saving"}</div>
-                <div className="font-display text-[18px] tracking-tight" style={{ color: ins.color }}>{ins.save}</div>
+                <div className="ink font-display text-[18px] tracking-tight" style={{ '--ink': ins.color }}>{ins.save}</div>
               </div>
               <ApplyButton label={lang === "tr" ? "Uygula" : "Apply"} done={lang === "tr" ? "✓ Uygulandı" : "✓ Applied"} />
             </div>
@@ -585,7 +585,7 @@ function RadialGauge({ pct }) {
         strokeLinecap="round" strokeDasharray={C} strokeDashoffset={off}
         style={{ transition: "stroke-dashoffset .8s cubic-bezier(.22,1,.36,1)" }}
       />
-      <text x="50" y="56" textAnchor="middle" transform="rotate(90 50 50)" fontSize="18" fontWeight="700" fill="#0F172A" fontFamily="ui-sans-serif">{pct}%</text>
+      <text x="50" y="56" textAnchor="middle" transform="rotate(90 50 50)" fontSize="18" fontWeight="700" fill="currentColor" className="text-slate-900 dark:text-slate-100" fontFamily="ui-sans-serif">{pct}%</text>
     </svg>
   );
 }
@@ -666,7 +666,7 @@ function Donut({ values, hover, setHover, share }) {
           />
         );
       })}
-      <text x="50" y="48" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0F172A">
+      <text x="50" y="48" textAnchor="middle" fontSize="11" fontWeight="700" fill="currentColor" className="text-slate-900 dark:text-slate-100">
         {hover === null ? `${total}%` : `${values[hover]}%`}
       </text>
       <text x="50" y="58" textAnchor="middle" fontSize="6" fill="#64748B" letterSpacing="1">{share}</text>

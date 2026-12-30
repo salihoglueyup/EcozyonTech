@@ -127,11 +127,11 @@ export default function AssessmentPage() {
         <GlowOrb color="#10b981" size={800} blur={160} className="absolute opacity-30 animate-pulse pointer-events-none" />
         <div className="relative z-10 text-center">
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500/10 mb-6">
-            <svg className="h-6 w-6 text-emerald-500 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg className="h-6 w-6 text-emerald-700 dark:text-emerald-400 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
           </div>
-          <h2 className="font-mono text-xl tracking-widest text-emerald-600 dark:text-emerald-400 uppercase animate-pulse">
+          <h2 className="font-mono text-xl tracking-widest text-emerald-700 dark:text-emerald-400 uppercase animate-pulse">
             {lang === 'tr' ? 'Veriler Analiz Ediliyor...' : 'Analyzing Data...'}
           </h2>
         </div>
@@ -155,7 +155,7 @@ export default function AssessmentPage() {
         </div>
 
         <div className="absolute top-8 left-8">
-          <button onClick={() => window.history.back()} className="text-[12px] font-mono text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+          <button onClick={() => window.history.back()} className="text-[12px] font-mono text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
             ← {lang === 'tr' ? 'Geri Dön' : 'Go Back'}
           </button>
         </div>
@@ -163,7 +163,7 @@ export default function AssessmentPage() {
         <div className="relative z-10 w-full max-w-4xl mx-auto px-6">
           <Reveal key={`q-${step}`}>
             <div className="mb-4">
-              <span className="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 px-3 py-1 text-[11px] font-bold uppercase tracking-widest mb-6">
+              <span className="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 px-3 py-1 text-[11px] font-bold uppercase tracking-widest mb-6">
                 <span className="h-1.5 w-1.5 rounded-full bg-cyan-500 animate-pulse" />
                 {a.cat[q.id]} • {step + 1}/{TOTAL}
               </span>
@@ -208,7 +208,7 @@ export default function AssessmentPage() {
           </Reveal>
 
           {/* Footer Hint */}
-          <div className="mt-12 text-center text-[13px] font-mono text-slate-400 dark:text-slate-500">
+          <div className="mt-12 text-center text-[13px] font-mono text-slate-500 dark:text-slate-400">
             {lang === 'tr' ? "Şıkları klavyeden A, B, C, D tuşlarına basarak seçebilirsiniz." : "Press A, B, C, D on your keyboard to select an option."}
           </div>
         </div>
@@ -237,7 +237,7 @@ export default function AssessmentPage() {
                 <span className="text-[40px] font-display font-semibold text-slate-900 dark:text-slate-100 tabular-nums">{score}</span>
               </Donut>
               <div className="text-center sm:text-left">
-                <div className="text-[12px] uppercase tracking-[.2em] font-bold text-slate-400 mb-2">{a.result.scoreLabel}</div>
+                <div className="text-[12px] uppercase tracking-[.2em] font-bold text-slate-500 dark:text-slate-400 mb-2">{a.result.scoreLabel}</div>
                 <div className="text-[28px] font-display font-bold text-slate-900 dark:text-slate-100 mb-3">{a.result.profiles[profile].t}</div>
                 <p className="text-[15px] text-slate-600 dark:text-slate-400 leading-relaxed max-w-md">{a.result.profiles[profile].d}</p>
               </div>
@@ -248,7 +248,7 @@ export default function AssessmentPage() {
             <div className="grid sm:grid-cols-2 gap-12">
               {/* Category breakdown */}
               <div>
-                <div className="text-[11px] uppercase tracking-[.14em] font-semibold text-slate-400 mb-5">{a.result.breakdownTitle}</div>
+                <div className="text-[11px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400 mb-5">{a.result.breakdownTitle}</div>
                 <ul className="space-y-4">
                   {breakdown.map((c) => (
                     <li key={c.id} className="flex items-center gap-4">
@@ -264,7 +264,7 @@ export default function AssessmentPage() {
 
               {/* Recommendations */}
               <div>
-                <div className="text-[11px] uppercase tracking-[.14em] font-semibold text-slate-400 mb-5">{a.result.recsTitle}</div>
+                <div className="text-[11px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400 mb-5">{a.result.recsTitle}</div>
                 <ol className="space-y-4">
                   {recs.map((id, i) => (
                     <li key={id} className="flex gap-4">

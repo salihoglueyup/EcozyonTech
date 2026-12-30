@@ -119,7 +119,7 @@ export default function SearchPage() {
         </Reveal>
 
         <div className="flex items-center gap-3 rounded-2xl eco-card px-4">
-          <svg className="h-4 w-4 shrink-0 text-slate-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+          <svg className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
             <circle cx="7" cy="7" r="4.5" /><path d="m11 11 3 3" strokeLinecap="round" />
           </svg>
           <input
@@ -166,7 +166,7 @@ export default function SearchPage() {
                       to={r.to}
                       className="group flex items-center gap-3 rounded-xl eco-card px-4 py-3 hover:ring-cyan-500/30 transition"
                     >
-                      <span className="shrink-0 text-slate-400 group-hover:text-cyan-500" aria-hidden="true">{tm.icon}</span>
+                      <span className="shrink-0 text-slate-500 dark:text-slate-400 group-hover:text-cyan-500" aria-hidden="true">{tm.icon}</span>
                       <span className="flex-1 truncate text-[14px] font-medium text-slate-800 dark:text-slate-200">
                         {highlightSegments(r.title, query).map((seg, idx) =>
                           seg.hit ? (
@@ -176,8 +176,8 @@ export default function SearchPage() {
                           ),
                         )}
                       </span>
-                      {r.hint && <span className="shrink-0 text-[11.5px] text-slate-400">{r.hint}</span>}
-                      <span className="shrink-0 text-[10.5px] uppercase tracking-wide text-slate-300 dark:text-slate-500">{t.cmd[tm.key]}</span>
+                      {r.hint && <span className="shrink-0 text-[11.5px] text-slate-500 dark:text-slate-400">{r.hint}</span>}
+                      <span className="shrink-0 text-[10.5px] uppercase tracking-wide text-slate-300 dark:text-slate-400">{t.cmd[tm.key]}</span>
                     </Link>
                   </Reveal>
                 </li>

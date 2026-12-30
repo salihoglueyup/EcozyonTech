@@ -22,17 +22,17 @@ export default function EventsHud() {
       {open ? (
         <div className="rounded-xl border border-white/10 bg-slate-900/90 text-slate-200 backdrop-blur-xl shadow-2xl p-2.5 min-w-[180px] max-w-[260px]">
           <div className="flex items-center justify-between gap-3 mb-1.5">
-            <span className="uppercase tracking-[.12em] text-[9.5px] text-slate-400">Events</span>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close events" className="text-slate-400 hover:text-white">×</button>
+            <span className="uppercase tracking-[.12em] text-[9.5px] text-slate-500 dark:text-slate-400">Events</span>
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close events" className="text-slate-500 dark:text-slate-400 hover:text-white">×</button>
           </div>
           {events.length === 0 ? (
-            <div className="text-slate-500 py-1">no events yet…</div>
+            <div className="text-slate-500 dark:text-slate-400 py-1">no events yet…</div>
           ) : (
             <ul className="space-y-1">
               {events.map((e) => (
                 <li key={e.key} className="flex items-center justify-between gap-3">
                   <span className="text-cyan-300 truncate">{e.name}</span>
-                  <span className="text-slate-400 truncate max-w-[120px]">{Object.entries(e.props).map(([k, v]) => `${k}:${v}`).join(' ') || '—'}</span>
+                  <span className="text-slate-500 dark:text-slate-400 truncate max-w-[120px]">{Object.entries(e.props).map(([k, v]) => `${k}:${v}`).join(' ') || '—'}</span>
                 </li>
               ))}
             </ul>

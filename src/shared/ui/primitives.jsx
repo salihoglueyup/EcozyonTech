@@ -116,7 +116,7 @@ export function SearchInput({
   };
   return (
     <div className={`relative ${className}`.trim()}>
-      <svg className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <svg className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 dark:text-slate-400" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
         <circle cx="7" cy="7" r="4.5" /><path d="m11 11 3 3" strokeLinecap="round" />
       </svg>
       <input
@@ -134,7 +134,7 @@ export function SearchInput({
           type="button"
           onClick={clear}
           aria-label={clearLabel}
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-full text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-900/[.05] dark:hover:bg-white/[.08] transition"
+          className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex h-6 w-6 items-center justify-center rounded-full text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-900/[.05] dark:hover:bg-white/[.08] transition"
         >
           <svg viewBox="0 0 14 14" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" strokeLinecap="round" /></svg>
         </button>
@@ -214,7 +214,7 @@ export function FilterPills({
 export function EmptyState({ children, icon, action, className = 'rounded-2xl p-8 text-center' }) {
   return (
     <div className={`eco-card text-[13.5px] text-slate-500 dark:text-slate-400 ${className}`.trim()}>
-      {icon && <div className="mx-auto mb-3 flex h-8 w-8 items-center justify-center text-slate-400">{icon}</div>}
+      {icon && <div className="mx-auto mb-3 flex h-8 w-8 items-center justify-center text-slate-500 dark:text-slate-400">{icon}</div>}
       {children}
       {action && <div className="mt-4">{action}</div>}
     </div>
@@ -226,7 +226,7 @@ export function EmptyState({ children, icon, action, className = 'rounded-2xl p-
 // spacing (default `mb-4`; Glossary uses `mt-4 mb-2`).
 export function ResultCount({ children, className = 'mb-4' }) {
   return (
-    <div className={`text-[12px] uppercase tracking-[.14em] font-semibold text-slate-400 ${className}`.trim()} aria-live="polite">
+    <div className={`text-[12px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400 ${className}`.trim()} aria-live="polite">
       {children}
     </div>
   );
@@ -238,7 +238,7 @@ export function ResultCount({ children, className = 'mb-4' }) {
 // size (default `text-[12.5px]`; pass '' to inherit), `dotClassName` the dot.
 export function StatusBadge({ accent, label, pulse = false, className = 'text-[12.5px]', dotClassName = 'h-2 w-2' }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 font-semibold ${className}`.trim()} style={{ color: accent }}>
+    <span className={`ink inline-flex items-center gap-1.5 font-semibold ${className}`.trim()} style={{ '--ink': accent }}>
       <span className={`relative inline-flex ${dotClassName} rounded-full`} style={{ backgroundColor: accent }} aria-hidden="true">
         {pulse && (
           <span className="absolute inset-0 rounded-full animate-ping motion-reduce:animate-none opacity-70" style={{ backgroundColor: accent }} />
@@ -265,7 +265,7 @@ export function RelatedRoutes({ title, routeKeys, lang, className = 'mt-14' }) {
           <Reveal key={route.key} delay={i * 50}>
             <Link to={route.path} className="group flex items-center justify-between gap-3 rounded-2xl eco-card p-5 hover:ring-cyan-500/30 transition">
               <span className="font-display text-[16px] tracking-tight text-slate-900 dark:text-slate-100">{route.nav[lang]}</span>
-              <span className="shrink-0 text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200">
+              <span className="shrink-0 text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200">
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </span>
             </Link>
@@ -342,7 +342,7 @@ export function EcoLogo({ accent = "emerald", to = "/" }) {
         <img src="/assets/logo/logo.jpg" alt="Ecozyon Logo" className="h-full w-full object-cover" />
       </span>
       <span className="font-display text-[15px] tracking-tight text-slate-900 dark:text-slate-100">
-        Ecozyon<span className="text-slate-400 dark:text-slate-500 font-normal"> Tech</span>
+        Ecozyon<span className="text-slate-500 dark:text-slate-400 font-normal"> Tech</span>
       </span>
     </Link>
   );

@@ -47,7 +47,7 @@ export function TrustBand() {
     <section ref={ref} className="relative py-10 lg:py-14 border-y border-slate-900/[.06] dark:border-white/[.06]">
       <div className="mx-auto max-w-7xl px-6">
         <Reveal>
-          <div className="text-[10.5px] uppercase tracking-[.16em] font-semibold text-slate-400 mb-6 text-center lg:text-left">
+          <div className="text-[10.5px] uppercase tracking-[.16em] font-semibold text-slate-500 dark:text-slate-400 mb-6 text-center lg:text-left">
             {h.trustEyebrow}
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
@@ -56,8 +56,8 @@ export function TrustBand() {
                 <AnimatedNumber
                   value={tile.value}
                   play={seen}
-                  className="font-display text-[clamp(1.8rem,4vw,2.6rem)] leading-none tracking-tight tabular-nums"
-                  style={{ color: tile.accent }}
+                  className="ink font-display text-[clamp(1.8rem,4vw,2.6rem)] leading-none tracking-tight tabular-nums"
+                  style={{ '--ink': tile.accent }}
                 />
                 <div className="mt-1.5 text-[12px] text-slate-500 dark:text-slate-400">{tile.label}</div>
                 <Sparkline data={tile.trend} color={tile.accent} width={120} height={20} dot={false} play={seen} className="mt-2 h-5 w-24 mx-auto lg:mx-0" />
@@ -89,7 +89,7 @@ export function WhyEcozyon() {
       <div className="mx-auto max-w-7xl px-6">
         <Reveal>
           <div className="max-w-2xl mb-12">
-            <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-cyan-600 dark:text-cyan-400 mb-3">{h.whyEyebrow}</div>
+            <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-cyan-700 dark:text-cyan-400 mb-3">{h.whyEyebrow}</div>
             <h2 className="font-display text-[clamp(1.8rem,3.4vw,2.6rem)] leading-[1.08] tracking-[-0.02em] text-slate-900 dark:text-slate-100">{h.whyTitle}</h2>
           </div>
         </Reveal>
@@ -97,7 +97,7 @@ export function WhyEcozyon() {
           {h.why.map((item, i) => (
             <Reveal key={item.title} delay={i * 80}>
               <SpotlightCard className="h-full rounded-2xl eco-card p-7">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-cyan-500/10 text-cyan-700 dark:text-cyan-400">
                   <AnimatedIcon stagger={120}>
                     <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.4">{WHY_ICONS[i]}</svg>
                   </AnimatedIcon>
@@ -158,9 +158,9 @@ export function FeaturedCase() {
         <Reveal>
           <div className="rounded-3xl eco-card p-7 lg:p-10 grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <div>
-              <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-400 mb-3">{h.featuredEyebrow}</div>
+              <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400 mb-3">{h.featuredEyebrow}</div>
               <div className="flex items-center gap-2 text-[11.5px] mb-3">
-                <span className="inline-flex items-center rounded-full px-2.5 py-0.5 font-semibold" style={{ backgroundColor: `${c.accent}1f`, color: c.accent }}>{c.city}</span>
+                <span className="ink inline-flex items-center rounded-full px-2.5 py-0.5 font-semibold" style={{ backgroundColor: `${c.accent}1f`, '--ink': c.accent }}>{c.city}</span>
                 <span className="text-slate-500 dark:text-slate-400">{c.sector[lang]}</span>
               </div>
               <h2 className="font-display text-[clamp(1.6rem,3vw,2.4rem)] leading-tight tracking-[-0.02em] text-slate-900 dark:text-slate-100">{c.client[lang]}</h2>
@@ -185,9 +185,9 @@ export function FeaturedCase() {
             <div className="grid grid-cols-3 gap-3">
                 {c.results.map((r) => (
                 <div key={r.label.en} className="rounded-2xl bg-white/60 dark:bg-white/[.04] ring-1 ring-slate-900/[.06] dark:ring-white/[.06] p-4 text-center">
-                  <div className="font-display text-[clamp(1.3rem,3.5vw,1.9rem)] leading-none tracking-tight tabular-nums" style={{ color: c.accent }}>
+                  <div className="ink font-display text-[clamp(1.3rem,3.5vw,1.9rem)] leading-none tracking-tight tabular-nums" style={{ '--ink': c.accent }}>
                     <AnimatedNumber value={r.value} play={seen} />
-                    {r.unit[lang] && <span className="ml-0.5 text-[10.5px] font-medium text-slate-400">{r.unit[lang]}</span>}
+                    {r.unit[lang] && <span className="ml-0.5 text-[10.5px] font-medium text-slate-500 dark:text-slate-400">{r.unit[lang]}</span>}
                   </div>
                   <div className="mt-1.5 text-[10.5px] text-slate-500 dark:text-slate-400 leading-tight">{r.label[lang]}</div>
                 </div>

@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useReducedMotion } from './useReducedMotion';
 
 export function CustomCursor() {
   const [position, setPosition] = useState({ x: -100, y: -100 });
@@ -7,6 +8,7 @@ export function CustomCursor() {
   const [hidden, setHidden] = useState(true);
   const location = useLocation();
   const cursorRef = useRef(null);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     // Disable on touch devices
@@ -59,7 +61,7 @@ export function CustomCursor() {
     setIsHovering(false); // eslint-disable-line react-hooks/set-state-in-effect
   }, [location.pathname]);
 
-  if (hidden) return null;
+  if (hidden || reduced) return null;
 
   return (
     <div

@@ -30,7 +30,7 @@ export function ContentList({ a, lang, list, press, onEdit, onDelete }) {
                   </div>
                 </div>
                 <div className="flex gap-4">
-                  <a href={press ? `/press/${p.slug}?preview=true` : `/blog/${p.slug}?preview=true`} target="_blank" rel="noreferrer" className="text-[12.5px] text-slate-500 hover:text-slate-900 dark:hover:text-slate-100 transition-colors">{a.list.preview}</a>
+                  <a href={press ? `/press/${p.slug}?preview=true` : `/blog/${p.slug}?preview=true`} target="_blank" rel="noreferrer" className="text-[12.5px] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors">{a.list.preview}</a>
                   <button type="button" onClick={() => onEdit(formFromPost(p))} className={linkCls}>{a.list.edit}</button>
                   {p.id && <button type="button" onClick={() => onDelete(p.id, 'posts')} className={dangerLinkCls}>{a.list.delete}</button>}
                 </div>

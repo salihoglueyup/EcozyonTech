@@ -81,7 +81,7 @@ export function ProcessTimeline() {
                         <div className="absolute inset-0 rounded-3xl opacity-0 hover:opacity-10 transition-opacity duration-300" style={{ background: 'radial-gradient(circle at center, #0EA5E9 0%, transparent 70%)' }} />
                         
                         <div className="relative z-10">
-                          <span className="inline-flex items-center rounded-full bg-slate-900/[.04] dark:bg-white/[.06] px-2.5 py-1 text-[11px] font-semibold tracking-wide text-cyan-600 dark:text-cyan-400 uppercase mb-3">
+                          <span className="inline-flex items-center rounded-full bg-slate-900/[.04] dark:bg-white/[.06] px-2.5 py-1 text-[11px] font-semibold tracking-wide text-cyan-700 dark:text-cyan-400 uppercase mb-3">
                             {step.date}
                           </span>
                           <h3 className="font-display text-[18px] tracking-tight text-slate-900 dark:text-slate-100 mb-2">

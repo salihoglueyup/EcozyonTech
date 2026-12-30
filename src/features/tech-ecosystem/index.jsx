@@ -5,6 +5,7 @@ import { Reveal } from '@/shared/ui/useReveal';
 import { SpotlightCard } from '@/shared/ui/SpotlightCard';
 import { TechMarquee } from '@/features/home-extras/TechMarquee';
 import { useApp } from '@/app/providers/AppProvider';
+import { Animate } from '@/shared/ui/Animate';
 
 const VIZ = {
   tr: { sensors: "SENSÖRLER", net: "SİNİR AĞI", insight: "İÇGÖRÜ", challenge: "Bisiklet haftası yarışı", top: "En çok katkı sağlayanlar", live: "CANLI", next: "Sıradaki:", food: "Yerel gıda haftası", left: "3g 12s" },
@@ -114,7 +115,7 @@ function AIDataFlow() {
           <g key={i}>
             <rect x="22" y={y - 6} width="76" height="12" rx="3" fill="#F1F5F9" />
             <rect x="22" y={y - 6} width={[68, 42, 56, 30][i]} height="12" rx="3" fill="#0EA5E9" opacity={[.6, .4, .5, .3][i]}>
-              <animate attributeName="width" values={`${[68, 42, 56, 30][i]};${[40, 65, 30, 70][i]};${[68, 42, 56, 30][i]}`} dur={`${3 + i * 0.4}s`} repeatCount="indefinite" />
+              <Animate attributeName="width" values={`${[68, 42, 56, 30][i]};${[40, 65, 30, 70][i]};${[68, 42, 56, 30][i]}`} dur={`${3 + i * 0.4}s`} repeatCount="indefinite" />
             </rect>
           </g>
         ))}
@@ -122,7 +123,7 @@ function AIDataFlow() {
 
       {/* Arrows 1 */}
       <line x1="115" y1="100" x2="165" y2="100" stroke="url(#ai-line)" strokeWidth="2">
-        <animate attributeName="stroke-dasharray" values="0 60;60 0" dur="1.6s" repeatCount="indefinite" />
+        <Animate attributeName="stroke-dasharray" values="0 60;60 0" dur="1.6s" repeatCount="indefinite" />
       </line>
 
       {/* Stage 2: Neural net */}
@@ -137,9 +138,9 @@ function AIDataFlow() {
               cy={55 + n * 22}
               r="4.5"
               fill={layer === 1 ? "#10B981" : "#0EA5E9"}
-              opacity={0.5 + Math.random() * 0.5}
+              opacity={0.5 + (((layer * 4 + n) * 3) % 10) / 20}
             >
-              <animate attributeName="opacity" values="0.3;1;0.3" dur={`${1.5 + Math.random()}s`} repeatCount="indefinite" />
+              <Animate attributeName="opacity" values="0.3;1;0.3" dur={`${1.5 + (((layer * 4 + n) * 7) % 10) / 10}s`} repeatCount="indefinite" />
             </circle>
           ))
         ))}
@@ -163,7 +164,7 @@ function AIDataFlow() {
 
       {/* Arrows 2 */}
       <line x1="295" y1="100" x2="345" y2="100" stroke="url(#ai-line2)" strokeWidth="2">
-        <animate attributeName="stroke-dasharray" values="0 60;60 0" dur="1.6s" begin="0.6s" repeatCount="indefinite" />
+        <Animate attributeName="stroke-dasharray" values="0 60;60 0" dur="1.6s" begin="0.6s" repeatCount="indefinite" />
       </line>
 
       {/* Stage 3: Insight card */}
@@ -176,7 +177,7 @@ function AIDataFlow() {
         <rect x="362" y="122" width="76" height="6" rx="3" fill="#F1F5F9" />
         <rect x="362" y="134" width="58" height="6" rx="3" fill="#F1F5F9" />
         <rect x="362" y="122" width="50" height="6" rx="3" fill="#10B981" opacity=".7">
-          <animate attributeName="width" values="0;76;76" dur="3.2s" repeatCount="indefinite" />
+          <Animate attributeName="width" values="0;76;76" dur="3.2s" repeatCount="indefinite" />
         </rect>
       </g>
     </svg>
@@ -204,7 +205,7 @@ function IntegrationPanel({ t }) {
           </span>
           <span className="text-[11px] uppercase tracking-[.14em] font-semibold text-emerald-700">{w.tag}</span>
         </div>
-        <span className="text-[10px] uppercase tracking-[.14em] text-slate-400 font-medium">
+        <span className="text-[10px] uppercase tracking-[.14em] text-slate-500 dark:text-slate-400 font-medium">
           {hover ? "connected" : w.hint}
         </span>
       </div>
@@ -224,11 +225,11 @@ function IntegrationPanel({ t }) {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-[10px] text-emerald-700 font-semibold">API</span>
-                  <span className="text-[13px] font-medium text-slate-800">{l.name}</span>
+                  <span className="text-[13px] font-medium text-slate-800 dark:text-slate-200">{l.name}</span>
                 </div>
                 <span className={`inline-block h-1.5 w-1.5 rounded-full ${hover ? "bg-emerald-500" : "bg-slate-300"}`} />
               </div>
-              <div className="mt-0.5 text-[11.5px] text-slate-500 leading-snug">{l.note}</div>
+              <div className="mt-0.5 text-[11.5px] text-slate-500 dark:text-slate-400 leading-snug">{l.note}</div>
             </li>
           ))}
         </ul>
@@ -264,9 +265,9 @@ function CloudIntegrationViz({ layers, hover }) {
         
         {/* Moving data packets */}
         <circle cx="120" cy="140" r="3" fill="#10B981">
-          <animate attributeName="cx" values="60;120;60" dur="2s" repeatCount="indefinite" />
-          <animate attributeName="cy" values="100;140;100" dur="2s" repeatCount="indefinite" />
-          <animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" />
+          <Animate attributeName="cx" values="60;120;60" dur="2s" repeatCount="indefinite" />
+          <Animate attributeName="cy" values="100;140;100" dur="2s" repeatCount="indefinite" />
+          <Animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite" />
         </circle>
       </svg>
     </div>
@@ -352,7 +353,7 @@ function CommunityPanel({ t }) {
                 <span className="text-slate-600 dark:text-slate-400">{v.next} <span className="font-medium text-slate-900 dark:text-slate-100">{v.food}</span></span>
                 <span className="font-mono text-slate-500 dark:text-slate-400">{v.left}</span>
               </div>
-              <div className="relative h-1.5 rounded-full bg-slate-100 overflow-hidden">
+              <div className="relative h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
                 <div className="absolute inset-y-0 left-0 w-[68%] rounded-full" style={{ background: "linear-gradient(90deg, #7C3AED, #10B981)" }} />
               </div>
             </div>
@@ -373,8 +374,8 @@ function BadgeChip({ label, idx }) {
   const glyphs = ["☀", "🚲", "♻", "🌿", "🌱"];
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ring-1"
-      style={{ color: c, backgroundColor: `${c}12`, borderColor: `${c}30` }}
+      className="ink inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium ring-1"
+      style={{ '--ink': c, backgroundColor: `${c}12`, borderColor: `${c}30` }}
     >
       <span className="text-[10px]" style={{ filter: "grayscale(0)" }}>{glyphs[idx % glyphs.length]}</span>
       {label}
@@ -408,7 +409,7 @@ function LeaderboardRow({ m, i }) {
       />
       <div className="flex-1 min-w-0">
         <div className="text-[12.5px] font-medium text-slate-800 dark:text-slate-200 leading-tight">{m.name}</div>
-        <div className="relative h-1.5 rounded-full bg-slate-100 mt-1 overflow-hidden">
+        <div className="relative h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 mt-1 overflow-hidden">
           <div
             className="absolute inset-y-0 left-0 rounded-full"
             style={{ width: `${pct}%`, background: `linear-gradient(90deg, #7C3AED, ${ac})` }}

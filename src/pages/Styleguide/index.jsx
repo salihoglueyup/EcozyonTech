@@ -38,7 +38,7 @@ function Swatch({ hex, name }) {
       <span className="h-9 w-9 rounded-lg ring-1 ring-black/[.08] dark:ring-white/[.12]" style={{ backgroundColor: hex }} aria-hidden="true" />
       <div className="leading-tight">
         <div className="text-[12.5px] font-medium text-slate-900 dark:text-slate-100">{name}</div>
-        <div className="text-[11px] tabular-nums text-slate-400">{hex}</div>
+        <div className="text-[11px] tabular-nums text-slate-500 dark:text-slate-400">{hex}</div>
       </div>
     </div>
   );
@@ -59,7 +59,7 @@ function Section({ id, title, desc, children }) {
 
 // Small group label inside a section.
 function GroupLabel({ children }) {
-  return <div className="mb-3 text-[11px] uppercase tracking-[.14em] font-semibold text-slate-400">{children}</div>;
+  return <div className="mb-3 text-[11px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400">{children}</div>;
 }
 
 export default function StyleguidePage() {
@@ -140,10 +140,10 @@ export default function StyleguidePage() {
           <Section id="typography" title={sc.typography.title} desc={sc.typography.desc}>
             <GroupLabel>{g.displayScale}</GroupLabel>
             <div className="space-y-2 font-display text-slate-900 dark:text-slate-100 tracking-tight">
-              <div className="flex items-baseline gap-4"><span className="w-12 shrink-0 text-[11px] tabular-nums text-slate-400">3.4r</span><span className="text-[clamp(2rem,4vw,3.4rem)] leading-none">Aa</span></div>
-              <div className="flex items-baseline gap-4"><span className="w-12 shrink-0 text-[11px] tabular-nums text-slate-400">28px</span><span className="text-[28px] leading-none">Aa</span></div>
-              <div className="flex items-baseline gap-4"><span className="w-12 shrink-0 text-[11px] tabular-nums text-slate-400">20px</span><span className="text-[20px] leading-none">Aa</span></div>
-              <div className="flex items-baseline gap-4"><span className="w-12 shrink-0 text-[11px] tabular-nums text-slate-400">16px</span><span className="text-[16px] leading-none">Aa</span></div>
+              <div className="flex items-baseline gap-4"><span className="w-12 shrink-0 text-[11px] tabular-nums text-slate-500 dark:text-slate-400">3.4r</span><span className="text-[clamp(2rem,4vw,3.4rem)] leading-none">Aa</span></div>
+              <div className="flex items-baseline gap-4"><span className="w-12 shrink-0 text-[11px] tabular-nums text-slate-500 dark:text-slate-400">28px</span><span className="text-[28px] leading-none">Aa</span></div>
+              <div className="flex items-baseline gap-4"><span className="w-12 shrink-0 text-[11px] tabular-nums text-slate-500 dark:text-slate-400">20px</span><span className="text-[20px] leading-none">Aa</span></div>
+              <div className="flex items-baseline gap-4"><span className="w-12 shrink-0 text-[11px] tabular-nums text-slate-500 dark:text-slate-400">16px</span><span className="text-[16px] leading-none">Aa</span></div>
             </div>
 
             <div className="mt-6">
@@ -151,7 +151,7 @@ export default function StyleguidePage() {
               <div className="space-y-1.5 text-slate-700 dark:text-slate-300">
                 <p className="text-[15px] leading-relaxed">{g.intro}</p>
                 <p className="text-[13.5px] leading-relaxed text-slate-600 dark:text-slate-400">{g.intro}</p>
-                <p className="text-[11.5px] uppercase tracking-[.14em] text-slate-400">{g.body} · caption</p>
+                <p className="text-[11.5px] uppercase tracking-[.14em] text-slate-500 dark:text-slate-400">{g.body} · caption</p>
               </div>
             </div>
 

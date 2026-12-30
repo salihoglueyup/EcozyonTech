@@ -81,9 +81,9 @@ const ICONS = {
 };
 
 const TYPE_STYLES = {
-  success: 'text-emerald-600 dark:text-emerald-400',
+  success: 'text-emerald-700 dark:text-emerald-400',
   error: 'text-rose-600 dark:text-rose-400',
-  info: 'text-cyan-600 dark:text-cyan-400',
+  info: 'text-cyan-700 dark:text-cyan-400',
 };
 
 function ToastContainer({ toasts, dismiss }) {
@@ -110,7 +110,7 @@ function ToastContainer({ toasts, dismiss }) {
           <button
             type="button"
             onClick={() => dismiss(t.id)}
-            className="shrink-0 h-5 w-5 rounded-full grid place-items-center text-slate-400 hover:text-slate-700 dark:hover:text-white transition"
+            className="shrink-0 h-5 w-5 rounded-full grid place-items-center text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-white transition"
             aria-label="Dismiss"
           >
             <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.6">

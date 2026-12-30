@@ -30,9 +30,9 @@ export default function CaseStudyPage() {
 
           <div className="mt-5 flex flex-wrap items-center gap-2 text-[11.5px]">
             <span className="inline-flex items-center rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-2.5 py-0.5 font-semibold">{t.sample.tag}</span>
-            <span className="inline-flex items-center rounded-full px-2.5 py-0.5 font-semibold" style={{ backgroundColor: `${item.accent}1f`, color: item.accent }}>{item.city}</span>
+            <span className="ink inline-flex items-center rounded-full px-2.5 py-0.5 font-semibold" style={{ backgroundColor: `${item.accent}1f`, '--ink': item.accent }}>{item.city}</span>
             <span className="inline-flex items-center rounded-full bg-slate-900/[.05] dark:bg-white/[.06] text-slate-600 dark:text-slate-300 px-2.5 py-0.5 font-medium">{item.sector[lang]}</span>
-            <span className="text-slate-400">·</span>
+            <span className="text-slate-500 dark:text-slate-400">·</span>
             <span className="text-slate-500 dark:text-slate-400 tabular-nums">{item.year}</span>
           </div>
 
@@ -46,14 +46,14 @@ export default function CaseStudyPage() {
             <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[12.5px] text-slate-500 dark:text-slate-400">
               {item.durationMonths && (
                 <span className="inline-flex items-center gap-1.5">
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M8 4.5V8l2.5 1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M8 4.5V8l2.5 1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   <span className="tabular-nums">{item.durationMonths}</span> {c.durationUnit}
                 </span>
               )}
               {item.durationMonths && item.teamSize && <span className="text-slate-300 dark:text-slate-600">·</span>}
               {item.teamSize && (
                 <span className="inline-flex items-center gap-1.5">
-                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-slate-400" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="6" cy="6" r="2.4" /><path d="M2 13c0-2.2 1.8-3.6 4-3.6S10 10.8 10 13M11 5.2a2.2 2.2 0 0 1 0 4.2M14 13c0-1.8-1-3-2.6-3.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                  <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="6" cy="6" r="2.4" /><path d="M2 13c0-2.2 1.8-3.6 4-3.6S10 10.8 10 13M11 5.2a2.2 2.2 0 0 1 0 4.2M14 13c0-1.8-1-3-2.6-3.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   <span className="tabular-nums">{item.teamSize}</span>{c.teamLabel}
                 </span>
               )}
@@ -65,9 +65,9 @@ export default function CaseStudyPage() {
         <Reveal delay={100} className="mt-8 grid grid-cols-3 gap-3">
           {item.results.map((r) => (
             <div key={r.label.en} className="rounded-2xl eco-card p-4 text-center">
-              <div className="font-display text-[clamp(1.4rem,4vw,2rem)] leading-none tracking-tight tabular-nums" style={{ color: item.accent }}>
+              <div className="ink font-display text-[clamp(1.4rem,4vw,2rem)] leading-none tracking-tight tabular-nums" style={{ '--ink': item.accent }}>
                 {r.value}
-                {r.unit[lang] && <span className="ml-0.5 text-[11px] font-medium text-slate-400">{r.unit[lang]}</span>}
+                {r.unit[lang] && <span className="ml-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">{r.unit[lang]}</span>}
               </div>
               <div className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400 leading-tight">{r.label[lang]}</div>
             </div>
@@ -81,7 +81,7 @@ export default function CaseStudyPage() {
             { heading: c.approach, body: item.approach[lang] },
           ].map((sec) => (
             <section key={sec.heading}>
-              <h2 className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-400 mb-3">{sec.heading}</h2>
+              <h2 className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400 mb-3">{sec.heading}</h2>
               <div className="space-y-4">
                 {sec.body.map((p, i) => (
                   <p key={i} className="text-[15px] text-slate-700 dark:text-slate-300 leading-[1.75]">{p}</p>
@@ -124,7 +124,7 @@ export default function CaseStudyPage() {
         {/* Related case studies */}
         {related.length > 0 && (
           <div className="mt-12">
-            <h2 className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-400 mb-4">{c.related}</h2>
+            <h2 className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400 mb-4">{c.related}</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               {related.map((r) => (
                 <Link
@@ -133,7 +133,7 @@ export default function CaseStudyPage() {
                   className="eco-lift group rounded-2xl eco-card p-5 hover:ring-cyan-500/30 transition"
                 >
                   <div className="flex items-center gap-2 text-[11px]">
-                    <span className="inline-flex items-center rounded-full px-2 py-0.5 font-semibold" style={{ backgroundColor: `${r.accent}1f`, color: r.accent }}>{r.city}</span>
+                    <span className="ink inline-flex items-center rounded-full px-2 py-0.5 font-semibold" style={{ backgroundColor: `${r.accent}1f`, '--ink': r.accent }}>{r.city}</span>
                     <span className="text-slate-500 dark:text-slate-400">{r.sector[lang]}</span>
                   </div>
                   <h3 className="mt-2 font-display text-[16px] tracking-tight text-slate-900 dark:text-slate-100 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">{r.client[lang]}</h3>

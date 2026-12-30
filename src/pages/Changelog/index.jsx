@@ -45,12 +45,12 @@ export default function ChangelogPage() {
                     className="group/anchor inline-flex items-center gap-1.5 rounded-md font-display text-[20px] tracking-tight text-slate-900 dark:text-slate-100 tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50"
                   >
                     v{release.version}
-                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-slate-400 opacity-0 group-hover/anchor:opacity-100 group-focus-visible/anchor:opacity-100 transition" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1" strokeLinecap="round" strokeLinejoin="round" /><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400 opacity-0 group-hover/anchor:opacity-100 group-focus-visible/anchor:opacity-100 transition" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1" strokeLinecap="round" strokeLinejoin="round" /><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   </a>
                   {idx === 0 && (
-                    <span className="rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 text-[10.5px] font-semibold">{c.latest}</span>
+                    <span className="rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 px-2 py-0.5 text-[10.5px] font-semibold">{c.latest}</span>
                   )}
-                  <span className="text-[12.5px] text-slate-400 tabular-nums">{fmtDate(release.date)}</span>
+                  <span className="text-[12.5px] text-slate-500 dark:text-slate-400 tabular-nums">{fmtDate(release.date)}</span>
                 </div>
                 <h2 className="mt-1 text-[15px] font-medium text-slate-700 dark:text-slate-300">{release.title[lang]}</h2>
 
@@ -60,8 +60,8 @@ export default function ChangelogPage() {
                     return (
                       <li key={i} className="flex items-start gap-3 text-[14px] text-slate-700 dark:text-slate-300 leading-relaxed">
                         <span
-                          className="mt-0.5 shrink-0 rounded-md px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide"
-                          style={{ backgroundColor: `${m.accent}1f`, color: m.accent }}
+                          className="ink mt-0.5 shrink-0 rounded-md px-2 py-0.5 text-[10.5px] font-semibold uppercase tracking-wide"
+                          style={{ backgroundColor: `${m.accent}1f`, '--ink': m.accent }}
                         >
                           {m.label[lang]}
                         </span>

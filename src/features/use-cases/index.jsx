@@ -67,8 +67,8 @@ export function UseCases({ t, lang }) {
             {/* Left: copy + features */}
             <div className="p-7 lg:p-10 border-b lg:border-b-0 lg:border-r border-slate-900/[.05] dark:border-white/[.06]">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10.5px] font-semibold ring-1"
-                  style={{ color: p.color, backgroundColor: `${p.color}14`, borderColor: `${p.color}30` }}>
+                <span className="ink inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10.5px] font-semibold ring-1"
+                  style={{ '--ink': p.color, backgroundColor: `${p.color}14`, borderColor: `${p.color}30` }}>
                   <span className="h-1 w-1 rounded-full" style={{ backgroundColor: p.color }} />
                   {p.label}
                 </span>
@@ -117,7 +117,7 @@ export function UseCases({ t, lang }) {
             {p.metrics.map((m, i) => (
               <div key={i} className="px-6 py-4">
                 <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400">{m.label}</div>
-                <div className="mt-1 font-display text-[24px] tracking-tight" style={{ color: p.color }}>{m.val}</div>
+                <div className="ink mt-1 font-display text-[24px] tracking-tight" style={{ '--ink': p.color }}>{m.val}</div>
               </div>
             ))}
             <div className="px-6 py-4">
@@ -158,7 +158,7 @@ function IndividualMock({ color, lang }) {
       <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400 mb-3">
         {lang === "tr" ? "Kişisel uygulama" : "Personal app"}
       </div>
-      <div className="relative mx-auto max-w-[280px] rounded-[36px] border border-slate-900/[.08] bg-white shadow-[0_30px_70px_-30px_rgba(15,23,42,.3)] overflow-hidden">
+      <div className="relative mx-auto max-w-[280px] rounded-[36px] border border-slate-900/[.08] bg-white dark:bg-slate-900 shadow-[0_30px_70px_-30px_rgba(15,23,42,.3)] overflow-hidden">
         {/* phone notch */}
         <div className="h-6 bg-slate-900 relative">
           <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-20 h-3 rounded-full bg-black" />
@@ -166,8 +166,8 @@ function IndividualMock({ color, lang }) {
         <div className="p-4 bg-gradient-to-b from-white to-cyan-50/30">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[10.5px] text-slate-500">{lang === "tr" ? "Selam Emre" : "Hi Emre"}</div>
-              <div className="text-[15px] font-display tracking-tight text-slate-900">{lang === "tr" ? "Bugünkü hedef" : "Today's goal"}</div>
+              <div className="text-[10.5px] text-slate-500 dark:text-slate-400">{lang === "tr" ? "Selam Emre" : "Hi Emre"}</div>
+              <div className="text-[15px] font-display tracking-tight text-slate-900 dark:text-slate-100">{lang === "tr" ? "Bugünkü hedef" : "Today's goal"}</div>
             </div>
             <div className="h-8 w-8 rounded-full bg-gradient-to-br from-cyan-500 to-emerald-500" />
           </div>
@@ -177,7 +177,7 @@ function IndividualMock({ color, lang }) {
             <svg viewBox="0 0 120 120" className="h-32 w-32 -rotate-90">
               <circle cx="60" cy="60" r="48" stroke="#F1F5F9" strokeWidth="10" fill="none" />
               <circle cx="60" cy="60" r="48" stroke={color} strokeWidth="10" fill="none" strokeLinecap="round" strokeDasharray="301" strokeDashoffset="120" />
-              <text x="60" y="60" textAnchor="middle" transform="rotate(90 60 60)" fontSize="18" fontWeight="700" fill="#0F172A">2.4 kg</text>
+              <text x="60" y="60" textAnchor="middle" transform="rotate(90 60 60)" fontSize="18" fontWeight="700" fill="currentColor" className="text-slate-900 dark:text-slate-100">2.4 kg</text>
               <text x="60" y="74" textAnchor="middle" transform="rotate(90 60 60)" fontSize="9" fill="#64748B">/ 5 kg</text>
             </svg>
           </div>
@@ -185,14 +185,14 @@ function IndividualMock({ color, lang }) {
           {/* Suggestion */}
           <div className="mt-3 rounded-xl p-3 text-[11px]" style={{ backgroundColor: `${color}10` }}>
             <div className="flex items-center justify-between">
-              <div className="font-semibold text-slate-700">🚲 {lang === "tr" ? "Öğle gezisi" : "Lunch ride"}</div>
-              <span className="font-mono text-[10px]" style={{ color }}>-1.4 kg</span>
+              <div className="font-semibold text-slate-700 dark:text-slate-300">🚲 {lang === "tr" ? "Öğle gezisi" : "Lunch ride"}</div>
+              <span className="ink font-mono text-[10px]" style={{ '--ink': color }}>-1.4 kg</span>
             </div>
-            <div className="text-slate-500 mt-0.5">{lang === "tr" ? "AI bugünkü için öneriyor" : "AI recommends for today"}</div>
+            <div className="text-slate-500 dark:text-slate-400 mt-0.5">{lang === "tr" ? "AI bugünkü için öneriyor" : "AI recommends for today"}</div>
           </div>
 
           {/* Bottom nav */}
-          <div className="mt-3 grid grid-cols-4 gap-1 text-center text-[9px] text-slate-500">
+          <div className="mt-3 grid grid-cols-4 gap-1 text-center text-[9px] text-slate-500 dark:text-slate-400">
             {["Home", "Stats", "Friends", "More"].map((l, i) => (
               <div key={l} className={`py-1.5 rounded-md ${i === 0 ? "bg-slate-900 text-white" : ""}`}>{l}</div>
             ))}
@@ -219,20 +219,20 @@ function TeamMock({ color, lang }) {
         </div>
         <div className="text-[10.5px] text-emerald-700 font-mono">● {lang === "tr" ? "canlı" : "live"}</div>
       </div>
-      <div className="rounded-2xl border border-slate-900/[.06] bg-white p-4 space-y-2.5">
+      <div className="rounded-2xl border border-slate-900/[.06] bg-white dark:bg-slate-900 p-4 space-y-2.5">
         {team.map((m, i) => (
-          <div key={i} className={`flex items-center gap-3 ${m.me ? "ring-1 ring-emerald-500/30 rounded-lg px-2 py-1 -mx-2 bg-emerald-50/40" : ""}`}>
-            <div className="w-5 text-[11px] text-slate-500 font-mono">{i + 1}</div>
+          <div key={i} className={`flex items-center gap-3 ${m.me ? "ring-1 ring-emerald-500/30 rounded-lg px-2 py-1 -mx-2 bg-emerald-50/40 dark:bg-emerald-500/10" : ""}`}>
+            <div className="w-5 text-[11px] text-slate-500 dark:text-slate-400 font-mono">{i + 1}</div>
             <div className="h-7 w-7 rounded-full grid place-items-center text-[10px] font-semibold text-white" style={{ background: `linear-gradient(135deg, ${["#0EA5E9", "#10B981", "#7C3AED", "#F59E0B", "#E11D48"][i]}, ${["#0EA5E9", "#10B981", "#7C3AED", "#F59E0B", "#E11D48"][i]}cc)` }}>
               {m.name.split(" ").map((p) => p[0]).join("")}
             </div>
             <div className="flex-1">
-              <div className="text-[12px] font-medium text-slate-800">{m.name}{m.me && <span className="ml-1.5 text-[9px] font-mono text-emerald-700">{lang === "tr" ? "SEN" : "YOU"}</span>}</div>
-              <div className="relative h-1.5 rounded-full bg-slate-100 mt-1 overflow-hidden">
+              <div className="text-[12px] font-medium text-slate-800 dark:text-slate-200">{m.name}{m.me && <span className="ml-1.5 text-[9px] font-mono text-emerald-700">{lang === "tr" ? "SEN" : "YOU"}</span>}</div>
+              <div className="relative h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 mt-1 overflow-hidden">
                 <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${m.pct}%`, background: `linear-gradient(90deg, #0EA5E9, ${color})` }} />
               </div>
             </div>
-            <div className="text-[11px] font-mono tabular-nums text-slate-700">{m.kg} kg</div>
+            <div className="text-[11px] font-mono tabular-nums text-slate-700 dark:text-slate-300">{m.kg} kg</div>
           </div>
         ))}
       </div>
@@ -240,7 +240,7 @@ function TeamMock({ color, lang }) {
       {/* Challenge banner */}
       <div className="mt-3 rounded-2xl border border-slate-900/[.06] p-3 flex items-center justify-between" style={{ backgroundColor: `${color}10` }}>
         <div>
-          <div className="text-[10px] uppercase tracking-wider font-semibold" style={{ color }}>{lang === "tr" ? "Aktif challenge" : "Active challenge"}</div>
+          <div className="ink text-[10px] uppercase tracking-wider font-semibold" style={{ '--ink': color }}>{lang === "tr" ? "Aktif challenge" : "Active challenge"}</div>
           <div className="text-[13px] font-medium text-slate-800 dark:text-slate-200 mt-0.5">{lang === "tr" ? "Bisiklet haftası" : "Bike week"}</div>
         </div>
         <div className="text-right">
@@ -288,16 +288,16 @@ function EnterpriseMock({ color, lang }) {
         <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400">
           {lang === "tr" ? "ESG raporu (Q1 2026)" : "ESG report (Q1 2026)"}
         </div>
-        <div className="inline-flex items-center gap-1.5 text-[10px] rounded-full px-2 py-0.5 ring-1" style={{ color, borderColor: `${color}40`, backgroundColor: `${color}10` }}>
+        <div className="ink inline-flex items-center gap-1.5 text-[10px] rounded-full px-2 py-0.5 ring-1" style={{ '--ink': color, borderColor: `${color}40`, backgroundColor: `${color}10` }}>
           GHG · Scope 1-2-3
         </div>
       </div>
-      <div className="rounded-2xl border border-slate-900/[.06] bg-white p-4">
+      <div className="rounded-2xl border border-slate-900/[.06] bg-white dark:bg-slate-900 p-4">
         <div className="grid grid-cols-3 gap-3 text-center">
           {REPORT_SCOPES.map((s, i) => (
             <div key={i} className="rounded-xl p-3" style={{ backgroundColor: `${s.color}10` }}>
-              <div className="text-[10px] uppercase tracking-wider font-semibold" style={{ color: s.color }}>{s.label}</div>
-              <div className="mt-1 font-display text-[18px] tracking-tight text-slate-900">{s.val}</div>
+              <div className="ink text-[10px] uppercase tracking-wider font-semibold" style={{ '--ink': s.color }}>{s.label}</div>
+              <div className="mt-1 font-display text-[18px] tracking-tight text-slate-900 dark:text-slate-100">{s.val}</div>
             </div>
           ))}
         </div>
@@ -306,14 +306,14 @@ function EnterpriseMock({ color, lang }) {
         <div className="mt-4 space-y-2">
           {REPORT_ROWS.map((r, i) => (
             <div key={i} className="flex items-center justify-between text-[11.5px] py-1.5 border-b border-slate-900/[.04] last:border-0">
-              <span className="text-slate-700">{r.label[lang]}</span>
-              <span className="font-mono text-[10.5px]" style={{ color: r.color }}>{r.status[lang] ?? r.status}</span>
+              <span className="text-slate-700 dark:text-slate-300">{r.label[lang]}</span>
+              <span className="ink font-mono text-[10.5px]" style={{ '--ink': r.color }}>{r.status[lang] ?? r.status}</span>
             </div>
           ))}
         </div>
 
         {/* Download */}
-        <button type="button" onClick={() => downloadReport(lang)} className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-full px-3 py-2 text-[11.5px] font-medium border border-slate-900/[.08] text-slate-700 hover:bg-slate-50">
+        <button type="button" onClick={() => downloadReport(lang)} className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-full px-3 py-2 text-[11.5px] font-medium border border-slate-900/[.08] text-slate-700 dark:text-slate-300 hover:bg-slate-50">
           <svg viewBox="0 0 14 14" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M7 2v8m-3-3 3 3 3-3M3 12h8" strokeLinecap="round" /></svg>
           {lang === "tr" ? "CSV indir" : "Download CSV"}
         </button>

@@ -47,7 +47,7 @@ function MetricCard({ m, idx }) {
       >
 
       <div className="flex items-start justify-between">
-        <div className="text-[11px] uppercase tracking-[.14em] text-slate-500 font-semibold flex items-center gap-1.5">
+        <div className="text-[11px] uppercase tracking-[.14em] text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1.5">
           <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ backgroundColor: accent }} />
           0{idx + 1}
         </div>
@@ -56,7 +56,7 @@ function MetricCard({ m, idx }) {
 
       <div className={`mt-4 font-display text-[44px] leading-none tracking-[-0.03em] text-slate-900 dark:text-slate-100 transition-all duration-700 ${seen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"}`}>
         <AnimatedNumber value={m.value} play={seen} />
-        <span style={{ color: accent }}>{m.suffix}</span>
+        <span className="ink" style={{ '--ink': accent }}>{m.suffix}</span>
       </div>
       <div className="mt-2 text-[14px] text-slate-800 dark:text-slate-200 font-medium">{m.label}</div>
       <div className="mt-1 text-[12px] text-slate-500 dark:text-slate-400 leading-snug">{m.note}</div>
@@ -64,13 +64,13 @@ function MetricCard({ m, idx }) {
       {(m.delta || m.compare) && (
         <div className="mt-4 pt-3 border-t border-slate-900/[.05] dark:border-white/[.06] flex items-center justify-between text-[11px] gap-2">
           {m.delta && (
-            <span className="inline-flex items-center gap-1 font-mono" style={{ color: accent }}>
+            <span className="ink inline-flex items-center gap-1 font-mono" style={{ '--ink': accent }}>
               <svg className="h-2.5 w-2.5" viewBox="0 0 10 10" fill="currentColor"><path d="M5 2l4 5H1z" /></svg>
               {m.delta}
             </span>
           )}
           {m.compare && (
-            <span className="text-slate-500 font-mono text-right">{m.compare}</span>
+            <span className="text-slate-500 dark:text-slate-400 font-mono text-right">{m.compare}</span>
           )}
         </div>
       )}
