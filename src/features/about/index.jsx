@@ -396,7 +396,8 @@ function CultureGallery({ t }) {
       probe.src = img;
     });
   }, [c]);
-  if (!c) return null;
+  // With no photo at all the heading would sit over an empty grid.
+  if (!c || c.gallery?.every(({ img }) => missing.includes(img))) return null;
   return (
     <div className="mt-20 lg:mt-32">
       <Reveal>

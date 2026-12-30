@@ -3,12 +3,12 @@ import { Marquee } from '@/shared/ui/Marquee';
 import { SpotlightCard } from '@/shared/ui/SpotlightCard';
 
 const LOGOS = [
-  { name: 'React', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
-  { name: 'Node.js', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
-  { name: 'PostgreSQL', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg' },
-  { name: 'AWS', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg' },
-  { name: 'Vercel', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg' },
-  { name: 'Docker', src: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg' },
+  { name: 'React', src: '/logos/react.svg' },
+  { name: 'Node.js', src: '/logos/nodejs.svg' },
+  { name: 'PostgreSQL', src: '/logos/postgresql.svg' },
+  { name: 'AWS', src: '/logos/aws.svg' },
+  { name: 'Vercel', src: '/logos/vercel.svg' },
+  { name: 'Docker', src: '/logos/docker.svg' },
 ];
 
 export function TechMarquee() {

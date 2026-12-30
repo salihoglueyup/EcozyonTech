@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy, Suspense } from 'react';
+import { useState, useEffect, lazy, Suspense, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Navbar from './Navbar';
 import Footer from './Footer';
@@ -71,13 +71,26 @@ function ScrollToTop() {
 
 // Announces the new page to assistive tech on SPA navigation. Screen readers
 // don't re-announce on client-side route changes, so we mirror the freshly-set
-// document title into a polite live region (after the page's title effect runs).
+// document title into a polite live region. A lazy page sets it only once its
+// chunk arrives, so watch for the change instead of reading at a fixed moment.
 function RouteAnnouncer() {
   const { pathname } = useLocation();
   const [msg, setMsg] = useState('');
+  // Not on the first load: the page itself is read then, and the title may still
+  // be the prerendered Turkish one for an English visitor.
+  const landed = useRef(pathname);
   useEffect(() => {
-    const id = setTimeout(() => setMsg(document.title), 150);
-    return () => clearTimeout(id);
+    if (landed.current === pathname) return undefined;
+    landed.current = null;
+    const read = () => setMsg(document.title);
+    const watcher = new MutationObserver(read);
+    watcher.observe(document.head, { subtree: true, childList: true, characterData: true });
+    // For a title already in place, or one shared with the previous page.
+    const id = setTimeout(read, 1000);
+    return () => {
+      watcher.disconnect();
+      clearTimeout(id);
+    };
   }, [pathname]);
   return (
     <div aria-live="polite" aria-atomic="true" className="sr-only">
