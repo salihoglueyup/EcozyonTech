@@ -4,10 +4,11 @@
  *  - /api/*: never cached (live data, including signed-in admin responses)
  *  - same-origin GET assets: cache-first, populate cache on first fetch
  * Bump CACHE to invalidate everything on the next activate. */
-const CACHE = 'ecozyon-v3';
+const CACHE = 'ecozyon-v4';
 const PRECACHE = [
   '/',
   '/offline.html',
+  '/offline.css',
   '/manifest.webmanifest',
   '/icon.svg',
   '/favicon.svg',

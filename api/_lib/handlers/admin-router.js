@@ -53,8 +53,21 @@ function foreignWrite(method, origin, host) {
   }
 }
 
+// One line per write: what was asked and how it ended, never what was typed.
+// Only paths of known shapes are written out.
+const KNOWN = /^(login|logout|(posts|jobs|contacts|careers|newsletter)(\/\d+)?(\/reply)?|newsletter\/broadcast)$/;
+
 /** `path` is everything after `/api/admin/`. Returns `{ status, headers?, body }`. */
-export async function handleAdmin(
+export async function handleAdmin(request, options) {
+  const res = await dispatch(request, options);
+  const { method, path = '' } = request;
+  if (method !== 'GET' && method !== 'HEAD') {
+    console.log(`[audit] ${method} ${KNOWN.test(path) ? path : 'unknown'} ${res.status}`);
+  }
+  return res;
+}
+
+async function dispatch(
   { method, path = '', body, cookie = '', env = process.env, ip, origin, host },
   { ensureSchema = ensureResourceSchema } = {},
 ) {
