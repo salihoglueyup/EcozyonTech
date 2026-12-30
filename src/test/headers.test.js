@@ -42,6 +42,19 @@ describe('vercel.json security headers', () => {
     expect(h['Permissions-Policy']).toContain('geolocation=()');
   });
 
+  it('loads images only from the site and the logo CDN, and no third-party styles', () => {
+    const csp = h['Content-Security-Policy'];
+    expect(csp).toContain("img-src 'self' data: https://cdn.jsdelivr.net;");
+    expect(csp).toContain("style-src 'self' 'unsafe-inline';");
+    expect(csp).toContain("font-src 'self';");
+    expect(csp).not.toMatch(/googleapis|gstatic/);
+  });
+
+  it('isolates the window from cross-origin openers', () => {
+    expect(h['Cross-Origin-Opener-Policy']).toBe('same-origin');
+    expect(h['Permissions-Policy']).not.toContain('interest-cohort');
+  });
+
   it('caches /assets/* immutably', () => {
     const a = pickHeaders('/assets/(.*)');
     expect(a['Cache-Control']).toMatch(/immutable/);
