@@ -273,7 +273,7 @@ function VideoModal({ onClose }) {
                   </div>
                   <div className="mt-2 text-[14px] text-white">{t.hero.video.aiTip}</div>
                   <div className="mt-3 flex items-center gap-2">
-                    <button className="rounded-full bg-white text-slate-900 text-[11px] font-semibold px-3 py-1.5">✓ Apply</button>
+                    <span className="rounded-full bg-white text-slate-900 text-[11px] font-semibold px-3 py-1.5">✓ Apply</span>
                     <span className="text-[11px] text-slate-300">{t.hero.video.applied}</span>
                   </div>
                 </div>

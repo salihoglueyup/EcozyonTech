@@ -181,7 +181,7 @@ function DashboardPreview({ t, lang }) {
               </div>
 
               {view === "overview" && (
-                <DashOverview t={t} d={d} dayLabels={dayLabels} weekHover={weekHover} setWeekHover={setWeekHover} donutHover={donutHover} setDonutHover={setDonutHover} tab={tab} live={live} tick={tick} />
+                <DashOverview t={t} d={d} dayLabels={dayLabels} weekHover={weekHover} setWeekHover={setWeekHover} donutHover={donutHover} setDonutHover={setDonutHover} tab={tab} live={live} tick={tick} onShowSimilar={() => setView("insights")} />
               )}
               {view === "devices" && <DashDevices t={t} lang={lang} tab={tab} />}
               {view === "insights" && <DashInsights lang={lang} />}
@@ -193,8 +193,23 @@ function DashboardPreview({ t, lang }) {
   );
 }
 
+// Sample data: applying only marks the suggestion, and can be undone.
+function ApplyButton({ label, done }) {
+  const [applied, setApplied] = useState(false);
+  return (
+    <button
+      type="button"
+      aria-pressed={applied}
+      onClick={() => setApplied((v) => !v)}
+      className={`rounded-full text-white text-[11.5px] font-medium px-3 py-1.5 ${applied ? "bg-emerald-600 hover:bg-emerald-700" : "bg-slate-900 hover:bg-slate-800"}`}
+    >
+      {applied ? done : label}
+    </button>
+  );
+}
+
 // ── Dashboard subviews ─────────────────────────────────────────────────────
-function DashOverview({ t, d, dayLabels, weekHover, setWeekHover, donutHover, setDonutHover, tab, live, tick }) {
+function DashOverview({ t, d, dayLabels, weekHover, setWeekHover, donutHover, setDonutHover, tab, live, tick, onShowSimilar }) {
   // Subtle live-mode mutations
   const liveUsed = live ? Math.min(d.budget.total, d.budget.used + (tick % 4)) : d.budget.used;
   const livePct = Math.round((liveUsed / d.budget.total) * 100);
@@ -280,8 +295,8 @@ function DashOverview({ t, d, dayLabels, weekHover, setWeekHover, donutHover, se
                       </div>
                       <p className="mt-1.5 text-[13.5px] text-slate-800 dark:text-slate-200 leading-snug">{t.dash.insightText}</p>
                       <div className="mt-3 flex items-center gap-2">
-                        <button className="rounded-full bg-slate-900 text-white text-[11.5px] font-medium px-3 py-1.5 hover:bg-slate-800">Apply suggestion</button>
-                        <button className="rounded-full bg-white text-slate-700 dark:text-slate-300 text-[11.5px] font-medium px-3 py-1.5 border border-slate-900/[.08] dark:border-white/[.1]">Show similar</button>
+                        <ApplyButton label="Apply suggestion" done="✓ Applied" />
+                        <button type="button" onClick={onShowSimilar} className="rounded-full bg-white text-slate-700 dark:text-slate-300 text-[11.5px] font-medium px-3 py-1.5 border border-slate-900/[.08] dark:border-white/[.1]">Show similar</button>
                       </div>
                     </div>
                     <div className="text-right">
@@ -495,7 +510,7 @@ function DashInsights({ lang }) {
                 <div className="text-[10.5px] uppercase tracking-[.12em] text-slate-500 dark:text-slate-400 font-semibold">{lang === "tr" ? "Tahmini tasarruf" : "Est. saving"}</div>
                 <div className="font-display text-[18px] tracking-tight" style={{ color: ins.color }}>{ins.save}</div>
               </div>
-              <button className="rounded-full bg-slate-900 text-white text-[11.5px] font-medium px-3 py-1.5 hover:bg-slate-800">{lang === "tr" ? "Uygula" : "Apply"}</button>
+              <ApplyButton label={lang === "tr" ? "Uygula" : "Apply"} done={lang === "tr" ? "✓ Uygulandı" : "✓ Applied"} />
             </div>
           </div>
         ))}

@@ -176,9 +176,9 @@ function StepVisual({ idx, accent }) {
         <span className="font-mono uppercase tracking-wide opacity-70">tip</span>{" "}
         <span className="text-slate-700 dark:text-slate-300">Bisikletle git → -1.4 kg</span>
       </div>
-      <button className="rounded-full text-white text-[11px] font-semibold px-3 py-2 shadow-sm" style={{ backgroundColor: accent }}>
+      <span className="rounded-full text-white text-[11px] font-semibold px-3 py-2 shadow-sm" style={{ backgroundColor: accent }}>
         ✓ Apply
-      </button>
+      </span>
     </div>
   );
 }
