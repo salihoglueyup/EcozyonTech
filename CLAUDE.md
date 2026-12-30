@@ -310,6 +310,9 @@ keeps them succeeding locally).
 
 ## Roadmap (in progress)
 
+Open work (bugs, security, improvements) is tracked phase by phase in
+`docs/ROADMAP.md`; tick a box in the PR that completes it.
+
 All phases complete: P1 testing/CI/ErrorBoundary/404 · P2 serverless backend +
 real forms · P3 new pages (Pricing/Blog/Careers/Legal) · P4 SEO/prerender ·
 P5 a11y (skip link, prefers-reduced-motion, labelled inputs) + polish.

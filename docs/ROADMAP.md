@@ -1,0 +1,261 @@
+# Ecozyon Tech — Büyük Yol Haritası (hata, güvenlik, geliştirme)
+
+## Context
+Kullanıcı isteği: önceki planla birlikte projedeki tüm hataları baştan sona toplayan, çok fazlı, tek ve
+büyük bir `.md`; adım adım takip edilebilsin. Tarama `main` = `a83033c` üzerinde yapıldı.
+
+**Taramanın sınırı:** API, veri katmanı, yapılandırma, derleme betiği ve canlı site incelendi; arayüz
+tarafı hedefli taramayla bakıldı (her dosya satır satır okunmadı). Gerçek veritabanı, gerçek e-posta ve
+ekran okuyucu denenmedi. Bu yüzden "tüm hatalar" garantisi yoktur; Faz 16 yeniden tarama fazıdır.
+
+**Son güncelleme:** 30.12.2026. Bir madde bitince kutusunu aynı PR'da işaretle.
+
+## Nasıl kullanılır
+- Her madde: `[ ]` kutusu, kimlik, önem, kanıt, yapılacak, test/bitti ölçütü.
+- Önem: 🔴 kritik · 🟠 yüksek · 🟡 orta · ⚪ düşük.
+- Kanıt: **[D]** doğrulandı (canlıda ya da çalıştırılarak) · **[K]** kodda görüldü · **[?]** önce kontrol et.
+- Kural: her faz ayrı dal + ayrı PR; davranış değişikliğinde önce başarısız test; kapılar yeşil olmadan
+  birleştirme yok; push/PR/birleştirme için onay istenir; gizli değer ve hesap ayarı kullanıcıya aittir.
+- Kapılar: `npm run lint` · `npm run test:coverage` · `npm run build` · `npm run bundle:check` ·
+  `npm run e2e` · `npm audit`.
+
+## Özet tablo
+
+| Faz | Konu | Dal | Önem | Kim |
+|---|---|---|---|---|
+| 0 | Belgeyi depoya al, temizlik | `docs/roadmap` | ⚪ | ben |
+| 1 | Alan adı ve SEO'nun kırık temeli | `fix/site-url` | 🔴 | karar sende |
+| 2 | Bağımlılık PR'ları | `chore/deps` | 🟠 | ben |
+| 3 | Veritabanı testleri | `test/database` | 🟠 | ben |
+| 4 | Herkese açık API dayanıklılığı | `fix/public-api` | 🟠 | ben |
+| 5 | Yayınlama akışı hataları | `fix/publishing` | 🟠 | ben |
+| 6 | Admin paneli | `fix/admin` | 🟡 | ben |
+| 7 | Güvenlik sıkılaştırma | `security/round-2` | 🟡 | ben + sen |
+| 8 | PWA / önbellek | `fix/pwa` | 🟡 | ben |
+| 9 | Çalışmayan düğmeler ve bağlantılar | `fix/dead-ui` | 🟠 | ben |
+| 10 | Dil (TR/EN) bütünlüğü | `fix/i18n` | 🟡 | ben |
+| 11 | Erişilebilirlik ve hareket | `fix/a11y` | 🟡 | ben |
+| 12 | Gerçek `/en/` sayfaları ve SEO | `feat/en-routes` | 🟡 | ben |
+| 13 | Performans | `perf/round-2` | ⚪ | ben |
+| 14 | Kod sağlığı, test ve CI | `chore/quality` | ⚪ | ben |
+| 15 | Canlı kurulum | — | 🟠 | sen + ben |
+| 16 | Yeniden tarama ve yeni özellikler | — | ⚪ | birlikte |
+
+Önerilen sıra: 0 → 1 → 2 → 3 → 4 → 5 → 9 → 6 → 7 → 8 → 10 → 11 → 15 → 12 → 13 → 14 → 16.
+
+---
+
+## Faz 0 — Belge ve temizlik
+- [x] **F0.1** ⚪ Bu belgeyi `docs/ROADMAP.md` yap; `CLAUDE.md`'ye tek satır bağlantı koy.
+- [ ] **F0.2** ⚪ [K] `AGENTS.md`, `.agents/`, `.codex/` izlenmiyor. Kime ait olduklarını sor; ya commit
+  edilir ya `.gitignore`'a girer. Sormadan dokunma.
+- [ ] **F0.3** ⚪ [K] Birleşmiş yerel/uzak dalları listele; silme için onay al.
+- [ ] **F0.4** ⚪ [?] `docs/01…15` ve `FULL-DOCUMENTATION.md` güvenlik değişikliklerinden (oturum, 2FA,
+  bülten onayı, CSP, logolar) önce yazılmış olabilir; kodla karşılaştır, eskiyen yerleri güncelle.
+- **Bitti:** belge `main`'de, `git status` temiz.
+
+## Faz 1 — Alan adı ve SEO temeli 🔴
+- [ ] **F1.1** 🔴 [D] `SITE.url = https://ecozyon.tech` (`src/core/config/site.js:6`), ama o adres bu siteyi
+  sunmuyor: WordPress.com'da **"Private Site"** dönüyor. Canlı `ecozyon-tech.vercel.app` sayfalarının
+  canonical'ı, `og:image`'ı, sitemap'i ve JSON-LD'si oraya işaret ediyor.
+  Etki: arama motoru canlı siteyi asıl adres saymaz; sosyal medya önizleme görselleri yüklenmez;
+  LinkedIn paylaşımı (`social.js postUrl`) kapalı siteye gider; bülten bağlantıları yedek adres olarak
+  onu kullanabilir (`unsubscribe.js linkFor`).
+- [ ] **F1.2** Karar (sende): (a) `ecozyon.tech` Vercel'e bağlanır (DNS sende) **ya da**
+  (b) `SITE.url` geçici olarak `https://ecozyon-tech.vercel.app` olur.
+- [ ] **F1.3** Kararı uygula: `site.js`, `index.html` (JSON-LD, meta), testlerdeki beklenen adresler.
+  Adres tek kaynaktan gelsin; derlemede `SITE_URL` ile ezilebilsin.
+- [ ] **F1.4** 🟡 [K] `index.html` `sameAs` kendi adresini gösteriyor; gerçek sosyal adresler yoksa kaldır.
+- [ ] **F1.5** 🟡 [?] `hello@ecozyon.tech` ve sayfalardaki diğer e-postalar gerçekten teslim alıyor mu?
+- **Test:** derlenen HTML'de canonical/og/sitemap tek ve doğru adres; canlıda `og:image` 200 ve görsel.
+- **Bitti:** canlı sayfanın canonical'ı yine bu siteyi açıyor.
+
+## Faz 2 — Bağımlılıklar
+- [ ] **F2.1** 🟡 [D] Açık Dependabot PR'ları #14–#21. Tek dalda, her biri ayrı commit.
+- [ ] **F2.2** Actions v7 (#14–16); küçük/yama grubu (#17).
+- [ ] **F2.3** jest-axe 11 (#18), jsdom 31 (#19): sürüm notu Context7'den; testler.
+- [ ] **F2.4** 🟠 [D] web-vitals 6 (#20) `verify`'da düşüyor: `src/core/lib/vitals.js` uyarlanır; makul
+  değilse 5'te kalır, gerekçe yazılır.
+- [ ] **F2.5** Inter 6 (#21): yazı tipi görünümü `npm run e2e:visual` ile ve tarayıcıda karşılaştırılır
+  (`public/fonts/` elle tutulan kopyalar da kontrol edilir).
+- **Bitti:** 8 PR kapalı ya da gerekçeli açık; `npm audit` 0.
+
+## Faz 3 — Veritabanı testleri
+- [ ] **F3.1** 🟠 [K] SQL yalnız sahte istemciyle test ediliyor; hiçbir sorgu gerçek Postgres'te çalışmadı.
+- [ ] **F3.2** `@electric-sql/pglite` (yalnız dev). `src/test/pg.js`: `neon()` sahtesi
+  `async (s, ...v) => (await pg.sql(s, ...v)).rows`. Uygulama kodu değişmez.
+- [ ] **F3.3** `posts`, `jobs`: şema iki kez kurulabilir; ekle/oku/güncelle/sil; jsonb ve `date` dönüşümü.
+- [ ] **F3.4** `contacts`, `careers`: kayıt, durum, silme, `DATA_RETENTION_DAYS` temizliği.
+- [ ] **F3.5** `newsletter`: eski tabloya `confirmed_at` eklenmesi (mevcut abone onaylı kalır), bekleyen →
+  onaylı, tekrar abonelik.
+- [ ] **F3.6** `login-attempts`, `admin-state`: pencere sınırı, eşzamanlı deneme, oturum iptali.
+- [ ] **F3.7** Bulunan hatalar `api/_lib/db/*.db.js`'te düzeltilir.
+- **Sınır:** PGlite Neon HTTP sürücüsü değildir (`bigint`/tarih dönüşü farklı olabilir) → F15.4.
+
+## Faz 4 — Herkese açık API
+- [ ] **F4.1** 🟠 [K] `handlePosts` (`db/posts.db.js`) hata yakalamıyor ve `ensureSchema` çağırmıyor:
+  tablosu henüz olmayan yeni veritabanında ya da kesintide `/api/posts` 500 döner. `handleJobs` gibi boş
+  listeye düş; `?slug=` için 404/503 ayrımı yap.
+- [ ] **F4.2** 🟡 [K] `handleJobs` her ziyaretçi isteğinde `CREATE TABLE IF NOT EXISTS` çalıştırıyor.
+  Örnek başına bir kez (memo) ya da yalnız admin yolunda.
+- [ ] **F4.3** 🟡 [K] `/api/posts`, `/api/jobs` için önbellek başlığı yok: her görüntüleme fonksiyon +
+  DB çağrısı. `s-maxage` + `stale-while-revalidate` (önizleme ve çerezli istek hariç).
+- [ ] **F4.4** 🟡 [K] `forwardVitals`, `forwardEvent`, takım e-postası, Deploy Hook ve LinkedIn
+  `fetch`'lerinde süre sınırı yok/eksik → `AbortSignal.timeout`.
+- [ ] **F4.5** ⚪ [?] İstek gövdesi boyutu yalnız platform sınırına bağlı; yanlış `Content-Type` ile
+  metin gövde gelince davranışı test et.
+- [ ] **F4.6** ⚪ [K] `clamp` uzun alanı sessizce kesiyor; formda `maxLength` ile sunucu sınırları eşit olsun.
+- [ ] **F4.7** ⚪ [K] Bülten onayı kapalıyken aynı adres tekrar gelince takıma her seferinde e-posta gidiyor
+  (`forms.js handle`). `existing` ise gönderme.
+- **Test:** her biri için handler testi (boş DB, atan sahte `sql`, zaman aşımı).
+
+## Faz 5 — Yayınlama akışı
+- [ ] **F5.1** 🟠 [K] `handleAdminPost` PUT: durum `published` ise **her kaydetmede** yan etkiler çalışır →
+  yayımlanmış yazıda her düzeltme LinkedIn'de **yeni paylaşım** açar. Yalnız taslak→yayında geçişinde
+  paylaş (önceki durumu oku).
+- [ ] **F5.2** 🟠 [K] Silme ve yayından kaldırma Deploy Hook tetiklemiyor: içerik, sonraki yayına kadar
+  statik HTML'de, sitemap'te ve `feed.xml`'de kalır. Yazı ve ilan için tetikle.
+- [ ] **F5.3** 🟡 [K] Deploy Hook HTTP hatası da `deploy: true` sayılıyor (`res.ok` bakılmıyor).
+- [ ] **F5.4** 🟡 [K] `DATE_RE` `2026-99-99`'u geçiriyor → veritabanı hatası → 503. Gerçek tarih doğrula (422).
+- [ ] **F5.5** 🟡 [K] Aynı `slug` ile kayıt 503 `db_error` dönüyor → 409 + alan hatası.
+- [ ] **F5.6** ⚪ [K] Aynı başlıklı ara başlıklar aynı `id`'yi alır (`normalizeBody`) → `-2`, `-3` ekle.
+- [ ] **F5.7** 🟡 [?] Yayından kaldırılan yazının statik kopyası ile `mergePosts` davranışı: statik
+  `POSTS` slug'ı DB'de taslaksa sitede hâlâ görünür mü? Testle, istenen davranışı belirle.
+
+## Faz 6 — Admin paneli (`src/pages/Admin/index.jsx`, 837 satır)
+- [ ] **F6.1** 🟡 [K] Giriş ve işlemlerde `alert()`; mevcut `Toast` + form hata satırı kullanılır.
+- [ ] **F6.2** 🟡 [K] TR/EN panelde sabit metin karışık ("Reply sent successfully!", "Hatalı giriş") →
+  `core/i18n/ns/admin.js`.
+- [ ] **F6.3** 🟡 [K] Listeler hata/401'de sessizce **boş** görünüyor (`r.ok ? r.json() : {}`): "veri yok"
+  ile "yüklenemedi / oturum bitti" ayrılmalı; 401'de giriş ekranı.
+- [ ] **F6.4** 🟡 [K] `markAsRead` yanıtı kontrol etmiyor; hata kullanıcıya görünmüyor.
+- [ ] **F6.5** 🟠 [K] Bülten gönderimi: tekrar basma/yeniden deneme koruması yok, konu/metin uzunluk
+  sınırı yok, Resend hız sınırında yarım kalabilir. Gönderim kimliği + düğmeyi kilitle + 429'da bekle +
+  başarısız adresleri raporla.
+- [ ] **F6.6** ⚪ [?] Form alanlarının etiketleri: 15 alan, ~8 `htmlFor/aria-label`. Admin sayfasında axe.
+- [ ] **F6.7** ⚪ 837 satırlık dosyayı sekme başına bileşene böl (davranış aynı; önce test).
+- [ ] **F6.8** ⚪ Uzun listeler için sayfalama (API `limit/offset`).
+
+## Faz 7 — Güvenlik sıkılaştırma
+- [ ] **F7.1** 🟡 [D] CodeQL yok → `.github/workflows/codeql.yml` (PR, main, haftalık).
+- [ ] **F7.2** 🟡 [K] Actions sürüm etiketine bağlı → commit SHA (sürüm yorumda).
+- [ ] **F7.3** 🟡 [D] `/.well-known/security.txt` yok (uygulama sayfası dönüyor) →
+  `public/.well-known/security.txt` (Contact: özel açık bildirimi adresi, Expires 1 yıl) + süre testi.
+- [ ] **F7.4** ⚪ CSP: `style-src 'self'; style-src-attr 'unsafe-inline'`; derlenen `index.html`'deki tek
+  `<style>` bloğu CSS'e taşınır (152 `style={{}}` yüzünden tümden kaldırılamaz). İhlal çıkarsa geri al.
+- [ ] **F7.5** 🟡 Admin işlem günlüğü (giriş, silme, gönderim; kişisel veri yazmadan).
+- [ ] **F7.6** ⚪ [?] Gizli değer taraması geçmişte (secret scanning açık — uyarı listesi kontrol).
+- [ ] **F7.7** ⚪ Kişisel veri: gizlilik sayfası, saklama süresi, onay ve silme yollarıyla uyumlu mu; çerez
+  bandı gerçek durumu mu anlatıyor (telemetri çerezsiz, tercih `localStorage`).
+- [ ] **F7.8** 🟠 **Sen:** `main` branch protection · Dependabot alerts/security updates (kapalı, [D]) ·
+  Private vulnerability reporting.
+
+## Faz 8 — PWA ve önbellek (`public/sw.js`, `manifest.webmanifest`)
+- [ ] **F8.1** 🟠 [K] Hash'siz dosyalar **cache-first** ve sürüm sabit (`ecozyon-v3`): `feed.xml`,
+  `sitemap.xml`, `/logos/*`, ekip fotoğrafları, yazı tipleri güncellense de eski kopya sunulur.
+  Yalnız `/assets/*-hash` cache-first; diğerleri stale-while-revalidate; sürüm derlemede üretilsin.
+- [ ] **F8.2** 🟡 [K] Sayfa gezinmelerinde hatalı yanıtlar (500, 404) da önbelleğe yazılıyor → `res.ok` şartı.
+- [ ] **F8.3** 🟡 [D] Manifest ikonu 200×200 JPEG ama `512x512` diye bildiriliyor, `maskable` de aynı
+  dosya → gerçek 192 ve 512 PNG + ayrı maskable.
+- [ ] **F8.4** ⚪ [?] `offline.html` CSP altında doğru görünüyor mu; TR/EN.
+- [ ] **F8.5** ⚪ Güncelleme bildirimi ("yeni sürüm var, yenile").
+- **Test:** `src/test/pwa.test.js` genişlet; tarayıcıda çevrimdışı deneme.
+
+## Faz 9 — Çalışmayan düğmeler ve bağlantılar
+Hepsi [K]: tıklanınca hiçbir şey yapmıyor. Her biri için karar: **bağla**, **demo olduğunu söyle**
+(Toast "demo sitede kullanılamaz") ya da **düğme olmaktan çıkar** (süs ise `span`, `aria-hidden`).
+- [ ] **F9.1** 🟠 `features/home-extras/DeveloperPreview.jsx:49,52` "Read the Docs" → `/developers`;
+  "View GitHub" → depo.
+- [ ] **F9.2** 🟠 `features/use-cases/index.jsx:296` "PDF + CSV indir" → gerçek CSV/yazdırma ya da kaldır.
+- [ ] **F9.3** 🟡 `features/dashboard/index.jsx:283,284,498` "Apply suggestion / Uygula".
+- [ ] **F9.4** 🟡 `features/hero/index.jsx:276`, `features/how-it-works/index.jsx:179` "✓ Apply" (maket içi).
+- [ ] **F9.5** 🟡 [K] Footer LinkedIn ve X düğmeleri sitelerin ana sayfasına gidiyor
+  (`Footer.jsx:56,60`): şirket adresi gelince bağla, yoksa kaldır.
+- [ ] **F9.6** ⚪ Styleguide ve Tooltip eşleşmeleri bilinçli örnek — doğrula, dokunma.
+- [ ] **F9.7** Tüm iç bağlantıları gezen otomatik test (derlenen HTML üzerinde kırık `href`).
+- [ ] **F9.8** ⚪ Kültür fotoğrafları (`public/assets/culture/`, 4 dosya) — sen eklersin.
+
+## Faz 10 — Dil bütünlüğü
+- [ ] **F10.1** 🟡 [K] `home-extras` içinde yalnız İngilizce bölümler (`DeveloperPreview`,
+  `TechMarquee.jsx:18`; `DashboardPreview`, `FeatureBento` taranacak) → `core/i18n/ns/`.
+- [ ] **F10.2** 🟡 [K] Dashboard, hero, how-it-works maketlerindeki sabit metinler ("LIVE", "AI tip",
+  "Apply suggestion", "Bisikletle git") iki dile alınır.
+- [ ] **F10.3** ⚪ [K] Satır içi `isTr ? …` üçlüleri (dashboard 32, contact 21, use-cases 15, press 9,
+  about 7 …) sözlüğe taşınır; dosya dosya, görünüm değişmeden.
+- [ ] **F10.4** 🟡 Sabit metni yakalayan test: her rota EN'de Türkçe, TR'de İngilizce cümle içermesin
+  (özel adlar izin listesinde).
+- [ ] **F10.5** ⚪ Tarih/sayı/para biçimi `Intl` ile dile göre.
+
+## Faz 11 — Erişilebilirlik ve hareket
+- [ ] **F11.1** 🟡 [K] "Azaltılmış hareket" CSS'te var ama JS/SVG hareketleri yok sayıyor:
+  `HeroVariants` tuvali, `hero` ve `tech-ecosystem` SMIL `<animate>`, `CustomCursor`, `MouseTrail`,
+  `TiltCard` → `useReducedMotion()`.
+- [ ] **F11.2** 🟡 [K] Render sırasında `Math.random()` (`hero/index.jsx:240`,
+  `tech-ecosystem/index.jsx:133,135`): sunucu ve istemci farklı değer üretir → sabit dizi/indeks tabanlı.
+- [ ] **F11.3** ⚪ [?] Kontrast: açık temada `text-slate-500` küçük metinler; koyu temada dashboard.
+- [ ] **F11.4** ⚪ [?] Klavye turu: mega menü, komut paleti, modal, onboarding, sekmeler.
+- [ ] **F11.5** ⚪ [?] NVDA ile bir kez elle dinle (rota duyurusu, form hataları).
+- [ ] **F11.6** ⚪ [?] 320 px genişlik ve %200 yakınlaştırmada taşma taraması.
+
+## Faz 12 — İngilizce için gerçek sayfalar ve SEO
+- [ ] **F12.1** 🟡 [D] `?lang=en` adresinde sunulan HTML Türkçe (`<html lang="tr">`): hreflang "en" alternatifi
+  JavaScript çalıştırmayan tarayıcıya Türkçe görünür. `/en/...` rotalarını önceden üret.
+- [ ] **F12.2** Router, `AppProvider` (dil adresten), `prerender.mjs`, sitemap, hreflang, dil düğmesi,
+  `?lang=en` → `/en/` yönlendirmesi.
+- [ ] **F12.3** 🟡 [D] Bilinmeyen adresler **200** dönüyor (soft 404: `/boyle-bir-sayfa-yok`, `/blog/yok`) →
+  gerçek `404.html` + Vercel rewrite'ı yalnız bilinen istemci rotalarına (`/admin`, DB'den gelen
+  `/blog/:slug`).
+- [ ] **F12.4** ⚪ [D] Olmayan dosya istekleri de (ör. eksik görsel) 200 HTML dönüyor — F12.3 ile çözülür.
+- [ ] **F12.5** ⚪ [?] `feed.xml` İngilizce sürümü; DB yazıları feed ve sitemap'te mi.
+- [ ] **F12.6** ⚪ Zengin sonuç testi (JSON-LD), başlık/açıklama uzunlukları.
+- **Not:** büyük iş; kendi planı yazılsın (router ve hydration riski).
+
+## Faz 13 — Performans
+- [ ] **F13.1** ⚪ Önce ölç: Lighthouse (mobil) `/`, `/services`, `/impact`; sonuçları buraya yaz.
+- [ ] **F13.2** ⚪ [D] `three` parçası ~704 KB ham: yalnız görünür olunca yükle; mobil/veri tasarrufunda
+  statik görsel seçeneği.
+- [ ] **F13.3** ⚪ Ekip/kültür görselleri: WebP/AVIF, `width/height`, `loading="lazy"`.
+- [ ] **F13.4** ⚪ Ana sayfadaki sürekli animasyonları görünmezken durdur (IntersectionObserver).
+- [ ] **F13.5** ⚪ `public/fonts` için uzun önbellek başlığı.
+
+## Faz 14 — Kod sağlığı, test ve CI
+- [ ] **F14.1** ⚪ [K] `src/shared/3d/EcoGlobe.backup.jsx` (253 satır) hiçbir yerden kullanılmıyor → sil.
+- [ ] **F14.2** ⚪ [D] CI aynı işi iki kez koşuyor (push `**` + PR) ve `npm test` + `test:coverage` testleri
+  iki kez çalıştırıyor.
+- [ ] **F14.3** ⚪ [D] Arama paleti e2e testi bir kez rastgele düştü → nedenini bul, bekleme düzelt.
+- [ ] **F14.4** ⚪ [K] Görsel testler (`@visual`) CI'da çalışmıyor → Linux referanslarıyla ayrı iş.
+- [ ] **F14.5** ⚪ Vitest "esbuild and oxc options" uyarısı; `vite.config.js` ayarını güncelle
+  (JSX otomatik çalışma zamanı korunmalı).
+- [ ] **F14.6** ⚪ [D] 25 lint uyarısı: bilinçli olanları belgeli bırak, kalanını temizle.
+- [ ] **F14.7** ⚪ Kapsam dışı bırakılan `dashboard`, `hero`, `impact-map`, `3d` için duman testleri.
+- [ ] **F14.8** ⚪ `api/*` içindeki tekrarlanan `ipOf` → `forms.js`'teki dışa aktarımı kullan.
+- [ ] **F14.9** ⚪ `dbError`/yan etki kodu yazı ve ilan handler'larında kopya → ortak yardımcı.
+- [ ] **F14.10** ⚪ [?] `.github/workflows/ci.yml` (WordPress teması, elle) hâlâ gerekli mi? `ecozyon.tech`
+  WordPress.com'da olduğu için F1 kararına bağlı.
+- [ ] **F14.11** ⚪ Hata izleme (istemci + fonksiyon); kişisel veri göndermeden — sağlayıcı kararı sende.
+
+## Faz 15 — Canlı kurulum (değerleri sen girersin)
+- [ ] **F15.1** Neon veritabanı → `DATABASE_URL`.
+- [ ] **F15.2** `ADMIN_EMAIL`, `ADMIN_PASSWORD` (≥12), `SESSION_SECRET` (≥32), `ADMIN_TOTP_SECRET`
+  (`node scripts/totp-setup.mjs`).
+- [ ] **F15.3** Resend: doğrulanmış alan adı → `RESEND_API_KEY`, `CONTACT_FROM`, `CONTACT_TO`.
+- [ ] **F15.4** Birlikte dene: admin girişi + 2FA, yazı yayınla, form gönder, bülten onay/çıkış (kendi
+  adresinle), eski çerezin reddi, `npm run seed:posts`.
+- [ ] **F15.5** `DEPLOY_HOOK_URL` · (isteğe bağlı) `DATA_RETENTION_DAYS`, LinkedIn değişkenleri.
+- [ ] **F15.6** Vercel Firewall: `/api/*` hız sınırı.
+- [ ] **F15.7** Veritabanı yedeği/geri dönüş adımı not edilir.
+
+## Faz 16 — Yeniden tarama ve yeni özellik fikirleri
+- [ ] **F16.1** Satır satır okunmayan arayüz dosyalarını incele (WorldGlobe, dashboard, about,
+  tech-ecosystem, impact-map, Navbar, CommandPalette, Assessment, ROI, Careers, data dosyaları); bulguları
+  buraya ekle.
+- [ ] **F16.2** Tüm rotalar × TR/EN × açık/koyu × mobil tarayıcı taraması.
+- [ ] **F16.3** Demo verilerindeki iddiaları gözden geçir (metrikler, "uptime %99,98", "+24%"): örnek olduğu
+  her yerde anlaşılsın.
+- [ ] **F16.4** Fikirler (her biri ayrı planla): admin'de görsel yükleme · yazı önizleme bağlantısı ·
+  başvuruda CV yükleme (özel depolama, virüs/tür denetimi) · mesajlarda arama ve etiket · passkey ile
+  giriş · blog yazısında ilgili yazılar · veri dışa aktarma.
+
+## Doğrulama (her faz)
+1. Kapıların tümü yeşil. 2. Derlenen site üretim başlıklarıyla tarayıcıda gezilir (konsol, CSP, TR/EN,
+mobil). 3. PR kontrolleri yeşil. 4. Birleşince canlıda ilgili madde tekrar denenir ve kutu işaretlenir.
