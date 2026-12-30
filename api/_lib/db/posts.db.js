@@ -15,9 +15,13 @@
 
 const clamp = (v, max) => String(v ?? '').trim().slice(0, max);
 import { requireAdmin, isRevoked } from '../auth/session.js';
+import { POSTS } from '../../../src/core/data/posts.js';
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+// The shape alone lets 2026-02-30 through, and the database then refuses it.
+const isDay = (date) =>
+  DATE_RE.test(date) && new Date(`${date}T00:00:00Z`).toJSON()?.slice(0, 10) === date;
 const STATUSES = new Set(['draft', 'published']);
 
 // Turkish-aware ASCII fold, then collapse to a URL-safe slug. We map the
@@ -83,12 +87,18 @@ const biField = (v, max) => ({ tr: clamp(v?.tr, max), en: clamp(v?.en, max) });
 // heading text so TOC/anchors survive a language switch (same rule as posts.js).
 function normalizeBody(blocks) {
   if (!Array.isArray(blocks)) return [];
+  const seen = new Map(); // two headings with one text still need two anchors
+  const anchor = (id) => {
+    const n = (seen.get(id) || 0) + 1;
+    seen.set(id, n);
+    return n === 1 ? id : `${id}-${n}`;
+  };
   return blocks
     .map((b) => {
       if (typeof b === 'string') return clamp(b, 4000);
       const h = clamp(b?.h, 160);
       if (!h) return null;
-      return { h, id: slugify(b?.id || h) || 'section' };
+      return { h, id: anchor(slugify(b?.id || h) || 'section') };
     })
     .filter((b) => b !== null && b !== '');
 }
@@ -108,7 +118,7 @@ export function validatePost(input = {}) {
   if (!STATUSES.has(status)) errors.status = 'invalid';
 
   const date = clamp(input.date, 10);
-  if (!DATE_RE.test(date)) errors.date = 'invalid';
+  if (!isDay(date)) errors.date = 'invalid';
 
   const title = biField(input.title, 160);
   if (!title.tr || !title.en) errors.title = 'required';
@@ -207,6 +217,22 @@ export async function getBySlug(slug, env = process.env, injected) {
   return rows[0] ? mapRow(rows[0]) : null;
 }
 
+/** The post with this id, or null. */
+export async function getById(id, env = process.env, injected) {
+  const sql = await resolveSql(env, injected);
+  if (!sql) return null;
+  const rows = await sql`SELECT id, status FROM posts WHERE id = ${id}`;
+  return rows[0] || null;
+}
+
+/** Slugs the CMS holds but does not publish. */
+export async function listDraftSlugs(env = process.env, injected) {
+  const sql = await resolveSql(env, injected);
+  if (!sql) return [];
+  const rows = await sql`SELECT slug FROM posts WHERE status <> 'published'`;
+  return rows.map((r) => r.slug);
+}
+
 /** Insert a validated post (data from validatePost). Throws if no DB. */
 export async function create(data, env = process.env, injected) {
   const sql = await resolveSql(env, injected);
@@ -289,8 +315,12 @@ export async function handlePosts(method, query = {}, cookieHeader = '', env = p
       }
       return { status: 200, body: { ok: true, post }, headers };
     }
-    const posts = isPreview ? await listAll(env) : await listPublished(env);
-    return { status: 200, body: { ok: true, posts }, headers };
+    if (isPreview) return { status: 200, body: { ok: true, posts: await listAll(env) }, headers };
+    const posts = await listPublished(env);
+    // Static posts the CMS has taken back. Other drafts are not named.
+    const known = new Set(POSTS.map((p) => p.slug));
+    const hidden = (await listDraftSlugs(env)).filter((s) => known.has(s));
+    return { status: 200, body: { ok: true, posts, hidden }, headers };
   } catch (err) {
     console.error('[posts] read error', err);
     // The list falls back to the static posts; one post cannot be called missing.

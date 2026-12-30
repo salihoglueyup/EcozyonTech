@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 import { ROUTES, SITE, routeByKey } from '../src/core/config/site.js';
 import { POSTS, postTags, tagSlug } from '../src/core/data/posts.js';
-import { listPublished, dedupBySlug } from '../api/_lib/db/posts.db.js';
+import { listPublished, listDraftSlugs, dedupBySlug } from '../api/_lib/db/posts.db.js';
 import { CASES } from '../src/core/data/cases.js';
 import { HELP } from '../src/core/data/help.js';
 import { TIERS, PRICING_FAQ } from '../src/core/data/pricing.js';
@@ -28,7 +28,9 @@ const template = await readFile(join(distDir, 'index.html'), 'utf8');
 // (DB wins on slug clash, newest-first). DB-OPTIONAL: with no DATABASE_URL,
 // listPublished() returns [] so BLOG_POSTS === POSTS and the output is byte-for-
 // byte what it was before the CMS existed — the build never requires a database.
-const BLOG_POSTS = dedupBySlug(await listPublished().catch(() => []), POSTS);
+// A static post that the CMS holds as a draft was taken back: it is not built.
+const HIDDEN = new Set(await listDraftSlugs().catch(() => []));
+const BLOG_POSTS = dedupBySlug(await listPublished().catch(() => []), POSTS).filter((p) => !HIDDEN.has(p.slug));
 
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
