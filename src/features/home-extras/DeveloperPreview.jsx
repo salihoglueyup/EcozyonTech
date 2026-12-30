@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { Reveal } from '@/shared/ui/useReveal';
 import { useInView } from '@/shared/ui/useInView';
 
@@ -46,12 +47,12 @@ export function DeveloperPreview() {
               Deploy your infrastructure globally in seconds. Our CLI and SDKs are designed to integrate seamlessly into your existing CI/CD pipelines, giving you full programmatic control over your cloud environment.
             </p>
             <div className="mt-8 flex gap-4">
-               <button className="rounded-full bg-slate-900 dark:bg-white px-5 py-2.5 text-[13px] font-medium text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 transition">
+               <Link to="/developers" className="rounded-full bg-slate-900 dark:bg-white px-5 py-2.5 text-[13px] font-medium text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-100 transition">
                  Read the Docs
-               </button>
-               <button className="rounded-full bg-transparent px-5 py-2.5 text-[13px] font-medium text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 transition">
+               </Link>
+               <a href="https://github.com/salihoglueyup/EcozyonTech" target="_blank" rel="noreferrer" className="rounded-full bg-transparent px-5 py-2.5 text-[13px] font-medium text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500 transition">
                  View GitHub
-               </button>
+               </a>
             </div>
           </div>
         </Reveal>
@@ -78,7 +79,7 @@ export function DeveloperPreview() {
                      ${line.type === 'input' ? 'text-cyan-400 mt-2' : ''}
                      ${line.type === 'info' ? 'text-slate-400' : ''}
                      ${line.type === 'success' ? 'text-emerald-400' : ''}
-                     ${line.type === 'link' ? 'text-indigo-400 underline cursor-pointer mt-2' : ''}
+                     ${line.type === 'link' ? 'text-indigo-400 mt-2' : ''}
                    `}
                  >
                    {line.text}

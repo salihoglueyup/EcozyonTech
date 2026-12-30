@@ -164,15 +164,15 @@ ekran okuyucu denenmedi. Bu yüzden "tüm hatalar" garantisi yoktur; Faz 16 yeni
 ## Faz 9 — Çalışmayan düğmeler ve bağlantılar
 Hepsi [K]: tıklanınca hiçbir şey yapmıyor. Her biri için karar: **bağla**, **demo olduğunu söyle**
 (Toast "demo sitede kullanılamaz") ya da **düğme olmaktan çıkar** (süs ise `span`, `aria-hidden`).
-- [ ] **F9.1** 🟠 `features/home-extras/DeveloperPreview.jsx:49,52` "Read the Docs" → `/developers`;
+- [x] **F9.1** 🟠 `features/home-extras/DeveloperPreview.jsx:49,52` "Read the Docs" → `/developers`;
   "View GitHub" → depo.
-- [ ] **F9.2** 🟠 `features/use-cases/index.jsx:296` "PDF + CSV indir" → gerçek CSV/yazdırma ya da kaldır.
-- [ ] **F9.3** 🟡 `features/dashboard/index.jsx:283,284,498` "Apply suggestion / Uygula".
-- [ ] **F9.4** 🟡 `features/hero/index.jsx:276`, `features/how-it-works/index.jsx:179` "✓ Apply" (maket içi).
+- [x] **F9.2** 🟠 `features/use-cases/index.jsx:296` "PDF + CSV indir" → gerçek CSV/yazdırma ya da kaldır.
+- [x] **F9.3** 🟡 `features/dashboard/index.jsx:283,284,498` "Apply suggestion / Uygula".
+- [x] **F9.4** 🟡 `features/hero/index.jsx:276`, `features/how-it-works/index.jsx:179` "✓ Apply" (maket içi).
 - [ ] **F9.5** 🟡 [K] Footer LinkedIn ve X düğmeleri sitelerin ana sayfasına gidiyor
   (`Footer.jsx:56,60`): şirket adresi gelince bağla, yoksa kaldır.
-- [ ] **F9.6** ⚪ Styleguide ve Tooltip eşleşmeleri bilinçli örnek — doğrula, dokunma.
-- [ ] **F9.7** Tüm iç bağlantıları gezen otomatik test (derlenen HTML üzerinde kırık `href`).
+- [x] **F9.6** ⚪ Styleguide ve Tooltip eşleşmeleri bilinçli örnek — doğrula, dokunma.
+- [x] **F9.7** Tüm iç bağlantıları gezen otomatik test (derlenen HTML üzerinde kırık `href`).
 - [ ] **F9.8** ⚪ Kültür fotoğrafları (`public/assets/culture/`, 4 dosya) — sen eklersin.
 
 ## Faz 10 — Dil bütünlüğü

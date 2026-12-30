@@ -252,6 +252,35 @@ function TeamMock({ color, lang }) {
   );
 }
 
+// The sample report: shown in the mock and downloaded as CSV.
+const REPORT_SCOPES = [
+  { label: "Scope 1", val: "412 t", color: "#0EA5E9" },
+  { label: "Scope 2", val: "896 t", color: "#10B981" },
+  { label: "Scope 3", val: "1.5 kt", color: "#7C3AED" },
+];
+const REPORT_ROWS = [
+  { label: "GRI 305-1 Direct emissions", status: "✓", color: "#10B981" },
+  { label: "GRI 305-2 Indirect (energy)", status: "✓", color: "#10B981" },
+  { label: "GRI 305-3 Other indirect", status: "47% complete", color: "#F59E0B" },
+  { label: "GRI 305-4 Intensity ratio", status: "✓", color: "#10B981" },
+];
+
+function downloadReport(lang) {
+  const rows = [
+    [lang === "tr" ? "Kalem (örnek veri)" : "Item (sample data)", lang === "tr" ? "Değer" : "Value"],
+    ...REPORT_SCOPES.map((s) => [s.label, s.val]),
+    ...REPORT_ROWS.map((r) => [r.label, r.status]),
+  ];
+  const csv = rows.map((row) => row.map((v) => `"${v.replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  // The BOM lets Excel read the Turkish letters.
+  const url = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "ecozyon-esg-sample.csv";
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 function EnterpriseMock({ color, lang }) {
   return (
     <div>
@@ -265,11 +294,7 @@ function EnterpriseMock({ color, lang }) {
       </div>
       <div className="rounded-2xl border border-slate-900/[.06] bg-white p-4">
         <div className="grid grid-cols-3 gap-3 text-center">
-          {[
-            { label: "Scope 1", val: "412 t", color: "#0EA5E9" },
-            { label: "Scope 2", val: "896 t", color: "#10B981" },
-            { label: "Scope 3", val: "1.5 kt", color: "#7C3AED" },
-          ].map((s, i) => (
+          {REPORT_SCOPES.map((s, i) => (
             <div key={i} className="rounded-xl p-3" style={{ backgroundColor: `${s.color}10` }}>
               <div className="text-[10px] uppercase tracking-wider font-semibold" style={{ color: s.color }}>{s.label}</div>
               <div className="mt-1 font-display text-[18px] tracking-tight text-slate-900">{s.val}</div>
@@ -279,12 +304,7 @@ function EnterpriseMock({ color, lang }) {
 
         {/* Mock report rows */}
         <div className="mt-4 space-y-2">
-          {[
-            { label: "GRI 305-1 Direct emissions", status: "✓", color: "#10B981" },
-            { label: "GRI 305-2 Indirect (energy)", status: "✓", color: "#10B981" },
-            { label: "GRI 305-3 Other indirect", status: "47% complete", color: "#F59E0B" },
-            { label: "GRI 305-4 Intensity ratio", status: "✓", color: "#10B981" },
-          ].map((r, i) => (
+          {REPORT_ROWS.map((r, i) => (
             <div key={i} className="flex items-center justify-between text-[11.5px] py-1.5 border-b border-slate-900/[.04] last:border-0">
               <span className="text-slate-700">{r.label}</span>
               <span className="font-mono text-[10.5px]" style={{ color: r.color }}>{r.status}</span>
@@ -293,9 +313,9 @@ function EnterpriseMock({ color, lang }) {
         </div>
 
         {/* Download */}
-        <button className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-full px-3 py-2 text-[11.5px] font-medium border border-slate-900/[.08] text-slate-700 hover:bg-slate-50">
+        <button type="button" onClick={() => downloadReport(lang)} className="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-full px-3 py-2 text-[11.5px] font-medium border border-slate-900/[.08] text-slate-700 hover:bg-slate-50">
           <svg viewBox="0 0 14 14" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M7 2v8m-3-3 3 3 3-3M3 12h8" strokeLinecap="round" /></svg>
-          {lang === "tr" ? "PDF + CSV indir" : "Download PDF + CSV"}
+          {lang === "tr" ? "CSV indir" : "Download CSV"}
         </button>
       </div>
     </div>
