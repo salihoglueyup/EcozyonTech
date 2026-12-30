@@ -19,6 +19,7 @@ export function HowItWorks({ t, lang }) {
       <div className="mx-auto max-w-7xl px-6">
         <div className="max-w-3xl mb-12">
           <SectionHeader
+            as="h1"
             color="emerald"
             eyebrow={`02 · ${h.eyebrow}`}
             title={h.title}

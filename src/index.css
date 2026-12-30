@@ -297,3 +297,6 @@
  * text is a deeper shade of the same hue. Set --ink to the accent. */
 .ink { color: color-mix(in srgb, var(--ink) 55%, #0f172a); }
 .dark .ink { color: color-mix(in srgb, var(--ink) 70%, #fff); }
+
+/* Set by usePauseOffscreen on sections nobody can see. */
+[data-offscreen] *, [data-offscreen] *::before, [data-offscreen] *::after { animation-play-state: paused !important; }

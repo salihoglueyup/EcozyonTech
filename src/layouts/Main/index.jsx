@@ -16,6 +16,7 @@ import { DevTweaks } from '@/features/dev-tweaks/DevTweaks';
 import VitalsHud from '@/shared/ui/VitalsHud';
 import EventsHud from '@/shared/ui/EventsHud';
 import { useRoutePrefetch } from '@/app/routePrefetch';
+import { usePauseOffscreen } from '@/shared/ui/usePauseOffscreen';
 
 function ScrollProgress() {
   const [p, setP] = useState(0);
@@ -104,6 +105,7 @@ export default function MainLayout() {
   const { bgColor, t } = useApp();
   const { pathname } = useLocation();
   useRoutePrefetch();
+  const mainRef = usePauseOffscreen();
   // Mount the deferred overlays once the page is idle, so their chunks load
   // after first paint instead of competing with it.
   const [overlaysReady, setOverlaysReady] = useState(false);
@@ -151,7 +153,7 @@ export default function MainLayout() {
           {t.sample.bar}
         </p>
         <Navbar />
-        <main id="main" className="flex-grow">
+        <main id="main" ref={mainRef} className="flex-grow">
           <ErrorBoundary>
             <div key={pathname} className="page-fade">
               <Outlet />
