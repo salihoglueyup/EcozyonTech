@@ -1,15 +1,15 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
-import { createHmac } from 'node:crypto';
+import { scryptSync } from 'node:crypto';
 import { createSession, requireAdmin, verify } from './session.js';
 
 const env = { ADMIN_EMAIL: 'a@example.test', ADMIN_PASSWORD: 'correct horse battery', SESSION_SECRET: 's'.repeat(32) };
 
 describe('the mark that ties a session to the password', () => {
-  it('is not a fast digest of the password', () => {
+  it('is a slow, salted derivation of the credentials', () => {
     const { pw } = verify(createSession(env.ADMIN_EMAIL, env), env);
-    const fast = createHmac('sha256', env.SESSION_SECRET).update(`credentials:${env.ADMIN_PASSWORD}:`).digest('base64url');
-    expect(fast.startsWith(pw)).toBe(false);
+    const slow = scryptSync(`credentials:${env.ADMIN_PASSWORD}:`, env.SESSION_SECRET, 32);
+    expect(pw).toBe(slow.toString('base64url').slice(0, 16));
   });
 
   it('still ends the session when the password, the two-step key or the secret changes', () => {
