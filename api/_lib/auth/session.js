@@ -6,7 +6,7 @@
 // admin signs out. There is deliberately NO fallback secret: with SESSION_SECRET unset
 // or too short, sign/verify return null (nobody can be authenticated) and the
 // public site is unaffected.
-import { createHmac, timingSafeEqual } from 'node:crypto';
+import { createHmac, scryptSync, timingSafeEqual } from 'node:crypto';
 import { isConfigured, raise, read } from '../db/admin-state.db.js';
 
 export const COOKIE_NAME = 'eco_admin';
@@ -90,12 +90,21 @@ export function createSession(login, env = process.env, now = Date.now()) {
   return sign({ login, pw: credentialMark(env), iat: now, exp: now + MAX_AGE * 1000 }, env);
 }
 
+/** Slow, salted derivation for anything made from the password. */
+export const stretch = (text, salt) => scryptSync(String(text), salt, 32);
+
 // Ties a session to the current credentials without putting them in the cookie.
-const credentialMark = (env) =>
-  createHmac('sha256', secretOf(env))
-    .update(`credentials:${env.ADMIN_PASSWORD || ''}:${env.ADMIN_TOTP_SECRET || ''}`)
-    .digest('base64url')
-    .slice(0, 16);
+// The mark travels in the cookie, so it must be costly to guess from. It only
+// changes with the settings, hence the one-entry memo.
+let memo = {};
+function credentialMark(env) {
+  const secret = secretOf(env);
+  const source = `credentials:${env.ADMIN_PASSWORD || ''}:${env.ADMIN_TOTP_SECRET || ''}`;
+  if (memo.secret !== secret || memo.source !== source) {
+    memo = { secret, source, mark: stretch(source, secret).toString('base64url').slice(0, 16) };
+  }
+  return memo.mark;
+}
 
 /** Read + verify the session cookie from a request's Cookie header. */
 export function readSession(cookieHeader = '', env = process.env) {

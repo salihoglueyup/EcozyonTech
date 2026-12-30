@@ -1,7 +1,7 @@
 // Single-admin e-mail + password sign-in. Credentials live only in the
 // environment (ADMIN_EMAIL, ADMIN_PASSWORD, SESSION_SECRET) — never in the
 // repository. If any of them is missing or too weak, sign-in is disabled.
-import { createHash, timingSafeEqual } from 'node:crypto';
+import { timingSafeEqual } from 'node:crypto';
 import {
   COOKIE_NAME,
   MAX_AGE,
@@ -11,6 +11,7 @@ import {
   requireAdmin,
   isRevoked,
   revokeSessions,
+  stretch,
 } from './session.js';
 import { decodeSecret, redeemCode } from './totp.js';
 import { limit } from '../handlers/forms.js';
@@ -19,9 +20,8 @@ export const MIN_PASSWORD_LENGTH = 12;
 
 const json = (status, body, headers = {}) => ({ status, headers, body });
 
-// Compare digests so the check is constant-time regardless of input length.
-const digest = (s) => createHash('sha256').update(s).digest();
-const sameText = (a, b) => timingSafeEqual(digest(a), digest(b));
+// Compare derived keys so the check is constant-time regardless of input length.
+const sameText = (a, b, salt) => timingSafeEqual(stretch(a, salt), stretch(b, salt));
 
 /** POST /api/admin/login with `{ email, password, code? }`. */
 export async function handleLogin(method, body, env = process.env, ip) {
@@ -47,8 +47,8 @@ export async function handleLogin(method, body, env = process.env, ip) {
     return json(401, { ok: false, error: 'invalid_credentials' });
   }
   // Evaluate both so timing does not reveal which one was wrong.
-  const emailOk = sameText(email.trim().toLowerCase(), adminEmail);
-  const passwordOk = sameText(password, adminPassword);
+  const emailOk = sameText(email.trim().toLowerCase(), adminEmail, env.SESSION_SECRET);
+  const passwordOk = sameText(password, adminPassword, env.SESSION_SECRET);
   // The code is only looked at once the password is right.
   if (!emailOk || !passwordOk || (twoStep && !(await redeemCode(code, env)))) {
     return json(401, { ok: false, error: 'invalid_credentials' });
