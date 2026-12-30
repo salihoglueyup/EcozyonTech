@@ -96,7 +96,7 @@ export default function MainLayout() {
   useEffect(() => {
     const ric = window.requestIdleCallback || ((cb) => setTimeout(cb, 200));
     const cic = window.cancelIdleCallback || clearTimeout;
-    const id = ric(() => setOverlaysReady(true));
+    const id = ric(() => setOverlaysReady(true), { timeout: 2000 });
     return () => cic(id);
   }, []);
   return (
