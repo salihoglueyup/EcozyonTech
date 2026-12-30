@@ -236,17 +236,21 @@ Hepsi [K]: tıklanınca hiçbir şey yapmıyor. Her biri için karar: **bağla**
 olduğu için 3D kütüphanesi orada hâlâ hemen iniyor.
 
 ## Faz 14 — Kod sağlığı, test ve CI
-- [ ] **F14.1** ⚪ [K] `src/shared/3d/EcoGlobe.backup.jsx` (253 satır) hiçbir yerden kullanılmıyor → sil.
-- [ ] **F14.2** ⚪ [D] CI aynı işi iki kez koşuyor (push `**` + PR) ve `npm test` + `test:coverage` testleri
+- [x] **F14.1** ⚪ [K] `src/shared/3d/EcoGlobe.backup.jsx` (253 satır) hiçbir yerden kullanılmıyor → sil.
+- [x] **F14.2** ⚪ [D] CI aynı işi iki kez koşuyor (push `**` + PR) ve `npm test` + `test:coverage` testleri
   iki kez çalıştırıyor.
 - [x] **F14.3** ⚪ [D] Arama paleti e2e testi bir kez rastgele düştü → nedenini bul, bekleme düzelt.
-- [ ] **F14.4** ⚪ [K] Görsel testler (`@visual`) CI'da çalışmıyor → Linux referanslarıyla ayrı iş.
-- [ ] **F14.5** ⚪ Vitest "esbuild and oxc options" uyarısı; `vite.config.js` ayarını güncelle
+- [x] **F14.4** ⚪ [K] Görsel testler (`@visual`) CI'da çalışmıyor → Linux referanslarıyla ayrı iş.
+- [x] **F14.5** ⚪ Vitest "esbuild and oxc options" uyarısı; `vite.config.js` ayarını güncelle
   (JSX otomatik çalışma zamanı korunmalı).
-- [ ] **F14.6** ⚪ [D] 25 lint uyarısı: bilinçli olanları belgeli bırak, kalanını temizle.
-- [ ] **F14.7** ⚪ Kapsam dışı bırakılan `dashboard`, `hero`, `impact-map`, `3d` için duman testleri.
-- [ ] **F14.8** ⚪ `api/*` içindeki tekrarlanan `ipOf` → `forms.js`'teki dışa aktarımı kullan.
-- [ ] **F14.9** ⚪ `dbError`/yan etki kodu yazı ve ilan handler'larında kopya → ortak yardımcı.
+- [x] **F14.6** ⚪ [D] 25 lint uyarısı: bilinçli olanları belgeli bırak, kalanını temizle.
+- [x] **F14.7** ⚪ Kapsam dışı bırakılan `dashboard`, `hero`, `impact-map`, `3d` için duman testleri.
+- [x] **F14.8** ⚪ `api/*` içindeki tekrarlanan `ipOf` → `forms.js`'teki dışa aktarımı kullan.
+- [x] **F14.9** ⚪ `dbError`/yan etki kodu yazı ve ilan handler'larında kopya → ortak yardımcı.
+
+  Not: F14.3 arama testi daha önce düzeltilmişti; F14.9'daki ortak yardımcılar Faz 5'te `publishing.js`'e
+  taşınmıştı. Kalan lint uyarıları bilinçli olanlar (birlikte tutulan sabit/kancalar, küre kurulum etkisi).
+  F14.4: görsel testler Linux yerine Windows çalıştırıcısında koşuyor, çünkü referans görseller orada alındı.
 - [ ] **F14.10** ⚪ [?] `.github/workflows/ci.yml` (WordPress teması, elle) hâlâ gerekli mi? `ecozyon.tech`
   WordPress.com'da olduğu için F1 kararına bağlı.
 - [ ] **F14.11** ⚪ Hata izleme (istemci + fonksiyon); kişisel veri göndermeden — sağlayıcı kararı sende.
