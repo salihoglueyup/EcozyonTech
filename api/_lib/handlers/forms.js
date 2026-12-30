@@ -6,7 +6,7 @@ import { addSubscriber } from '../db/newsletter.db.js';
 
 const EMAIL_RE = /^[\w.+-]+@[\w-]+\.[\w.-]+$/;
 
-const clamp = (v, max) => String(v ?? '').trim().slice(0, max);
+const clamp = (v, max) => (typeof v === 'string' ? v : '').trim().slice(0, max);
 
 function json(status, body) {
   return { status, body };
@@ -115,12 +115,12 @@ export function processNewsletter(input = {}) {
 }
 
 /**
- * Optionally deliver via Resend if RESEND_API_KEY is set; otherwise run in
- * demo mode (log + succeed) so the portfolio works without secrets.
+ * Email the submission to the team via Resend. Needs both RESEND_API_KEY and
+ * CONTACT_TO; without them it only logs and reports `delivered: false`.
  */
 export async function deliver(kind, data, env = process.env) {
   if (!env.RESEND_API_KEY || !env.CONTACT_TO) {
-    console.log(`[forms:${kind}] demo-mode (no RESEND_API_KEY), payload:`, data);
+    console.log(`[forms:${kind}] no email sent (RESEND_API_KEY or CONTACT_TO missing), payload:`, data);
     return { delivered: false, demo: true };
   }
   const res = await fetch('https://api.resend.com/emails', {
@@ -136,10 +136,34 @@ export async function deliver(kind, data, env = process.env) {
       text: JSON.stringify(data, null, 2),
     }),
   });
+  if (!res.ok) console.error(`[forms:${kind}] Resend refused the email: ${res.status}`);
   return { delivered: res.ok, demo: false };
 }
 
-/** Shared HTTP entry used by both the Vercel adapter and the dev middleware. */
+// A database or mail service that hangs must not keep the visitor waiting until
+// the platform kills the request.
+const TIMEOUT_MS = 8_000;
+function withTimeout(promise) {
+  let timer;
+  const late = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error('timeout')), TIMEOUT_MS);
+  });
+  return Promise.race([promise, late]).finally(() => clearTimeout(timer));
+}
+
+// Each returns null when no database is configured and throws when saving fails.
+const SAVE = {
+  contact: createContact,
+  apply: createApplication,
+  newsletter: (data, env) => addSubscriber(data.email, env),
+};
+
+/**
+ * Shared HTTP entry used by both the Vercel adapter and the dev middleware.
+ * Answers ok only when the submission was saved or emailed; otherwise 503, so a
+ * visitor is never told "we got it" about something that was lost. FORMS_DEMO=1
+ * (set by the Vite dev/preview middleware, never in production) skips that check.
+ */
 export async function handle(kind, method, body, env, ip) {
   if (method !== 'POST') {
     return json(405, { ok: false, error: 'method_not_allowed' });
@@ -156,18 +180,22 @@ export async function handle(kind, method, body, env, ip) {
     kind === 'contact' ? processContact : kind === 'apply' ? processApply : processNewsletter;
   const result = process(body || {});
   if (result.status === 200 && result.body.data) {
+    const { data } = result.body;
+    let saved = false;
+    let sent = false;
+    // Separate try blocks: a database failure must not stop the email.
     try {
-      if (kind === 'contact') {
-        await createContact(result.body.data, env);
-      } else if (kind === 'apply') {
-        await createApplication(result.body.data, env);
-      } else if (kind === 'newsletter') {
-        await addSubscriber(result.body.data.email, env);
-      }
-      await deliver(kind, result.body.data, env);
+      saved = (await withTimeout(SAVE[kind](data, env))) !== null;
+    } catch (err) {
+      console.error(`[forms:${kind}] save error`, err);
+    }
+    try {
+      sent = (await withTimeout(deliver(kind, data, env))).delivered;
     } catch (err) {
       console.error(`[forms:${kind}] delivery error`, err);
-      // Don't fail the user submission on delivery hiccups.
+    }
+    if (!saved && !sent && env.FORMS_DEMO !== '1') {
+      return json(503, { ok: false, error: 'not_saved' });
     }
   }
   return result;

@@ -116,7 +116,7 @@ graph TD
     subgraph NAV["Navbar Mega-Menu"]
         P["product<br/>Çözümler"]
         R["resources<br/>Kaynaklar"]
-        C["company<br/>Şirket"]
+        C["company<br/>Ekip"]
     end
 
     subgraph FOOTER["Footer Sütunları"]
@@ -140,7 +140,7 @@ Navbar, Footer ve Sitemap **tek bir kaynak**tan türetilir:
 export const NAV_GROUPS = [
   { id: 'product', label: { tr: 'Çözümler', en: 'Solutions' } },
   { id: 'resources', label: { tr: 'Kaynaklar', en: 'Resources' } },
-  { id: 'company', label: { tr: 'Şirket', en: 'Company' } },
+  { id: 'company', label: { tr: 'Ekip', en: 'Team' } },
 ];
 
 // FOOTER_GROUPS → Footer sütunları (NAV_GROUPS + legal)

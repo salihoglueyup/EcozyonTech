@@ -1,25 +1,16 @@
-import React, { useState } from 'react';
+import React, { useId } from 'react';
 import { GRADIENTS } from '@/core/tokens';
 import { Reveal } from '@/shared/ui/useReveal';
+import { ECO_I18N } from '@/core/i18n/dictionary';
+import { useNewsletter } from '@/shared/ui/useNewsletter';
 import { useApp } from '@/app/providers/AppProvider';
 
 export function NewsletterBlock() {
   const { lang } = useApp();
   const tr = lang === 'tr';
-  const [email, setEmail] = useState('');
-  const [status, setStatus] = useState('idle'); // idle | loading | success
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!email) return;
-    setStatus('loading');
-    
-    // Simulate API call
-    setTimeout(() => {
-      setStatus('success');
-      setEmail('');
-    }, 1200);
-  };
+  const { email, setEmail, hp, setHp, status, error, invalid, onSubmit, reset } = useNewsletter(ECO_I18N[lang]);
+  const fieldId = useId();
+  const msgId = useId();
 
   return (
     <Reveal>
@@ -48,54 +39,71 @@ export function NewsletterBlock() {
           </div>
 
           <div className="w-full max-w-md lg:w-auto lg:min-w-[380px] shrink-0">
-            <div className="eco-card backdrop-blur-xl bg-white/10 border-white/20 p-6 rounded-2xl shadow-2xl">
+            <div className="bg-slate-800/80 border border-white/20 p-6 rounded-2xl shadow-2xl">
               {status === 'success' ? (
-                <div className="flex flex-col items-center justify-center py-4 text-center">
+                <div role="status" className="flex flex-col items-center justify-center py-4 text-center">
                   <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-3">
                     <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
                   </div>
                   <h4 className="text-white font-medium text-[16px] mb-1">
-                    {tr ? 'Aramıza hoş geldin!' : 'Welcome aboard!'}
+                    {tr ? 'Abone oldun, teşekkürler!' : 'Subscribed, thank you!'}
                   </h4>
                   <p className="text-slate-300 text-[13px]">
-                    {tr ? 'Aboneliğin başarıyla onaylandı.' : 'Your subscription has been confirmed.'}
+                    {tr ? 'Bülten bu adrese gelecek.' : 'The newsletter will come to this address.'}
                   </p>
-                  <button 
-                    onClick={() => setStatus('idle')}
+                  <button
+                    type="button"
+                    onClick={reset}
                     className="mt-4 text-[12px] text-cyan-400 hover:text-cyan-300 underline underline-offset-2"
                   >
                     {tr ? 'Yeni bir adres ekle' : 'Add another address'}
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+                <form onSubmit={onSubmit} className="flex flex-col gap-3">
                   <div>
-                    <label htmlFor="newsletter-email" className="sr-only">Email</label>
+                    <label htmlFor={fieldId} className="sr-only">{tr ? 'E-posta' : 'Email'}</label>
                     <input 
-                      id="newsletter-email"
+                      id={fieldId}
                       type="email" 
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder={tr ? 'E-posta adresin' : 'Your email address'}
+                      aria-invalid={invalid}
+                      aria-describedby={status === 'error' ? msgId : undefined}
                       className="w-full px-4 py-3 rounded-xl bg-slate-900/50 border border-white/10 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-transparent transition-all"
                     />
                   </div>
                   <button 
                     type="submit"
-                    disabled={status === 'loading'}
+                    disabled={status === 'sending'}
                     className="w-full px-4 py-3 rounded-xl font-medium text-[14px] text-white transition-opacity hover:opacity-90 disabled:opacity-70 flex items-center justify-center gap-2"
                     style={{ backgroundImage: GRADIENTS.cta }}
                   >
-                    {status === 'loading' ? (
+                    {status === 'sending' ? (
                       <svg className="animate-spin h-4 w-4 text-white" viewBox="0 0 24 24" fill="none">
                         <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                       </svg>
                     ) : tr ? 'Abone Ol' : 'Subscribe'}
                   </button>
-                  <p className="text-center text-[11px] text-slate-400 mt-1">
-                    {tr ? 'İstediğin zaman abonelikten çıkabilirsin.' : 'You can unsubscribe at any time.'}
+                  <input
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    value={hp}
+                    onChange={(e) => setHp(e.target.value)}
+                    className="hidden"
+                  />
+                  {status === 'error' && (
+                    <p id={msgId} role="alert" className="text-center text-[13px] text-rose-300">
+                      {error}
+                    </p>
+                  )}
+                  <p className="text-center text-[12px] text-slate-300 mt-1">
+                    {tr ? 'Çıkmak istersen hello@ecozyon.tech adresine yazman yeterli.' : 'To unsubscribe, just write to hello@ecozyon.tech.'}
                   </p>
                 </form>
               )}

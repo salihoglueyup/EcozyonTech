@@ -4,7 +4,6 @@ import { useApp } from '@/app/providers/AppProvider';
 import { ArrowRight, Tag, GlowOrb } from '@/shared/ui/primitives';
 import { EcoGlobe } from '@/shared/3d/LazyGlobes';
 import { Modal } from '@/shared/ui/Modal';
-import { Marquee } from '@/shared/ui/Marquee';
 import { Typewriter } from '@/shared/ui/Typewriter';
 import { HeroParticles, HeroDataGrid } from './HeroVariants';
 
@@ -120,18 +119,16 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Real partner strip */}
+        {/* Organisations that supported the team or ran its programmes */}
         <div className="mt-16 lg:mt-24 relative">
           <div className="text-[11px] uppercase tracking-[.18em] text-slate-500 font-semibold mb-4 text-center">
             {t.hero.partnersTag}
           </div>
-          <div className="relative overflow-hidden" style={{ maskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)", WebkitMaskImage: "linear-gradient(to right, transparent, black 8%, black 92%, transparent)" }}>
-            <Marquee className="py-2">
-              {(t.hero.partners || []).map((p, i) => (
-                <PartnerLogo key={i} name={p} idx={i} />
-              ))}
-            </Marquee>
-          </div>
+          <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-3">
+            {t.hero.partners.map((name) => (
+              <li key={name} className="font-display text-[18px] md:text-[22px] font-bold tracking-tighter text-slate-600 dark:text-slate-300">{name}</li>
+            ))}
+          </ul>
         </div>
       </div>
 
@@ -152,35 +149,6 @@ function FloatChip({ className, delay, color, children }) {
     </div>
   );
 }
-
-// ── PartnerLogo (real brand logos with grayscale-to-color transition) ───────────────
-const PARTNER_LOGOS = {
-  "UNESCO": "https://upload.wikimedia.org/wikipedia/commons/1/1b/UNESCO_logo.svg",
-  "Nestlé": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Nestl%C3%A9_Logo_2015.svg",
-  "NASA": "https://upload.wikimedia.org/wikipedia/commons/e/e5/NASA_logo.svg",
-  "IBM": "https://upload.wikimedia.org/wikipedia/commons/5/51/IBM_logo.svg"
-};
-
-function PartnerLogo({ name, idx }) {
-  const logoUrl = PARTNER_LOGOS[name];
-  
-  return (
-    <div className="flex items-center justify-center mx-8 group cursor-pointer">
-      {logoUrl ? (
-        <img 
-          src={logoUrl} 
-          alt={name} 
-          className="h-8 md:h-10 w-auto object-contain opacity-40 grayscale group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500 ease-out dark:invert dark:group-hover:invert-0" 
-        />
-      ) : (
-        <span className="text-[18px] md:text-[22px] font-display font-bold tracking-tighter text-slate-400 opacity-60 group-hover:text-slate-900 group-hover:opacity-100 dark:text-slate-500 dark:group-hover:text-white transition-all duration-500 ease-out">
-          {name}
-        </span>
-      )}
-    </div>
-  );
-}
-
 
 // ── VideoModal (placeholder for vision film) ───────────────────────────────
 function VideoModal({ onClose }) {
