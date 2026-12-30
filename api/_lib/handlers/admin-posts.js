@@ -42,6 +42,13 @@ async function onPublishIfNeeded(post, env, deps) {
 // The store functions default to the real posts-db ones but can be injected
 // through `deps` so the handler logic (success + publish paths) is unit-testable
 // without a live database.
+// The driver's message can name tables and columns, so it stays in the log.
+function dbError(e) {
+  console.error('[admin] database write failed', e);
+  const error = e.message === 'db_unconfigured' ? 'db_unconfigured' : 'db_error';
+  return { status: 503, body: { ok: false, error } };
+}
+
 const store = (deps) => ({
   listAll: deps.listAll || listAll,
   create: deps.create || create,
@@ -64,7 +71,7 @@ export async function handleAdminPosts(method, body, cookieHeader = '', env = pr
     try {
       post = await db.create(v.data, env);
     } catch (e) {
-      return json(503, { ok: false, error: e.message || 'db_error' });
+      return dbError(e);
     }
     const published = await onPublishIfNeeded(post, env, deps);
     return json(201, { ok: true, post, published });
@@ -84,7 +91,7 @@ export async function handleAdminPost(method, id, body, cookieHeader = '', env =
     try {
       post = await db.update(id, v.data, env);
     } catch (e) {
-      return json(503, { ok: false, error: e.message || 'db_error' });
+      return dbError(e);
     }
     if (!post) return json(404, { ok: false, error: 'not_found' });
     const published = await onPublishIfNeeded(post, env, deps);
@@ -95,7 +102,7 @@ export async function handleAdminPost(method, id, body, cookieHeader = '', env =
     try {
       removed = await db.remove(id, env);
     } catch (e) {
-      return json(503, { ok: false, error: e.message || 'db_error' });
+      return dbError(e);
     }
     return removed ? json(200, { ok: true }) : json(404, { ok: false, error: 'not_found' });
   }

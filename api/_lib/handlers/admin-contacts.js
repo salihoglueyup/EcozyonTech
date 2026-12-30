@@ -1,8 +1,10 @@
 // Admin Contacts handler (GET/DELETE)
-import { listAll, remove, updateStatus } from '../db/contacts.db.js';
+import { listAll, getById, remove, updateStatus } from '../db/contacts.db.js';
 import { requireAdmin } from '../auth/session.js';
 
 const json = (status, body) => ({ status, body });
+const STATUSES = new Set(['unread', 'read', 'in_progress', 'resolved']);
+const MAX_REPLY = 5000;
 
 export async function handleAdminContacts(method, route = '', body = {}, cookieHeader = '', env = process.env) {
   if (!requireAdmin(cookieHeader, env)) {
@@ -18,6 +20,7 @@ export async function handleAdminContacts(method, route = '', body = {}, cookieH
     if (method === 'PUT' && route) { // e.g. /api/admin/contacts/123 to update status
       const id = parseInt(route, 10);
       const status = body.status || 'read';
+      if (!STATUSES.has(status)) return json(422, { ok: false, error: 'bad_status' });
       const updated = await updateStatus(id, status, env);
       if (!updated) return json(404, { ok: false, error: 'not_found' });
       return json(200, { ok: true });
@@ -27,11 +30,16 @@ export async function handleAdminContacts(method, route = '', body = {}, cookieH
       // route = "123/reply"
       const idStr = route.replace('/reply', '');
       const id = parseInt(idStr, 10);
-      const replyMessage = body.message;
-      const targetEmail = body.email;
-      
+      const replyMessage = String(body.message ?? '').trim();
+      if (!replyMessage || replyMessage.length > MAX_REPLY) {
+        return json(422, { ok: false, error: 'bad_message' });
+      }
+      // The reply only ever goes to the address stored with the message.
+      const contact = await getById(id, env);
+      if (!contact) return json(404, { ok: false, error: 'not_found' });
+
       if (!env.RESEND_API_KEY) {
-        console.log(`[admin-contacts] demo-mode reply to ${targetEmail}: ${replyMessage}`);
+        console.log(`[admin-contacts] demo-mode reply to message ${id}`);
         await updateStatus(id, 'resolved', env);
         return json(200, { ok: true, demo: true });
       }
@@ -44,7 +52,7 @@ export async function handleAdminContacts(method, route = '', body = {}, cookieH
         },
         body: JSON.stringify({
           from: env.CONTACT_FROM || 'Ecozyon Tech <onboarding@resend.dev>',
-          to: targetEmail,
+          to: contact.email,
           subject: 'Re: Ecozyon Tech Contact',
           text: replyMessage,
         }),

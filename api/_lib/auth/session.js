@@ -1,11 +1,13 @@
 // Stateless admin session — an HMAC-signed cookie, no JWT/auth dependency.
 //
 // The session payload is `${base64url(json)}.${hmac-sha256}` signed with
-// SESSION_SECRET. No DB row is needed: verify() re-derives the MAC and checks
-// expiry. There is deliberately NO fallback secret: with SESSION_SECRET unset
+// SESSION_SECRET: verify() re-derives the MAC and checks expiry. A session also
+// ends when the password or two-step key changes and, with a database, when the
+// admin signs out. There is deliberately NO fallback secret: with SESSION_SECRET unset
 // or too short, sign/verify return null (nobody can be authenticated) and the
 // public site is unaffected.
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { isConfigured, raise, read } from '../db/admin-state.db.js';
 
 export const COOKIE_NAME = 'eco_admin';
 export const MAX_AGE = 60 * 60 * 8; // 8 hours, in seconds
@@ -38,7 +40,7 @@ export function verify(token, env = process.env) {
   if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
   try {
     const payload = JSON.parse(Buffer.from(body, 'base64url').toString('utf8'));
-    if (payload && typeof payload.exp === 'number' && Date.now() > payload.exp) return null;
+    if (typeof payload?.exp !== 'number' || Date.now() > payload.exp) return null;
     return payload;
   } catch {
     return null;
@@ -62,13 +64,13 @@ export function parseCookies(header = '') {
   return out;
 }
 
-/** Serialize a Set-Cookie value. Secure + HttpOnly + SameSite=Lax by default. */
+/** Serialize a Set-Cookie value. Secure + HttpOnly + SameSite=Strict by default. */
 export function serializeCookie(name, value, opts = {}) {
   const parts = [`${name}=${encodeURIComponent(value)}`];
   if (opts.maxAge != null) parts.push(`Max-Age=${opts.maxAge}`);
   parts.push(`Path=${opts.path || '/'}`);
   if (opts.httpOnly !== false) parts.push('HttpOnly');
-  parts.push(`SameSite=${opts.sameSite || 'Lax'}`);
+  parts.push(`SameSite=${opts.sameSite || 'Strict'}`);
   if (opts.secure !== false) parts.push('Secure');
   return parts.join('; ');
 }
@@ -84,8 +86,16 @@ export function isAllowed(login, env = process.env) {
 
 /** Build a signed session token for an authenticated admin login. */
 export function createSession(login, env = process.env, now = Date.now()) {
-  return sign({ login, iat: now, exp: now + MAX_AGE * 1000 }, env);
+  if (!secretOf(env)) return null;
+  return sign({ login, pw: credentialMark(env), iat: now, exp: now + MAX_AGE * 1000 }, env);
 }
+
+// Ties a session to the current credentials without putting them in the cookie.
+const credentialMark = (env) =>
+  createHmac('sha256', secretOf(env))
+    .update(`credentials:${env.ADMIN_PASSWORD || ''}:${env.ADMIN_TOTP_SECRET || ''}`)
+    .digest('base64url')
+    .slice(0, 16);
 
 /** Read + verify the session cookie from a request's Cookie header. */
 export function readSession(cookieHeader = '', env = process.env) {
@@ -99,5 +109,17 @@ export function readSession(cookieHeader = '', env = process.env) {
  */
 export function requireAdmin(cookieHeader = '', env = process.env) {
   const session = readSession(cookieHeader, env);
-  return session && isAllowed(session.login, env) ? session : null;
+  if (!session || !isAllowed(session.login, env)) return null;
+  return session.pw === credentialMark(env) ? session : null;
+}
+
+/** Has the admin signed out since this session began? Throws if unknown. */
+export async function isRevoked(session, env = process.env) {
+  if (!isConfigured(env)) return false;
+  return session.iat <= (await read('signed_out_at', env));
+}
+
+/** End every session that exists now. Needs a database to outlive the instance. */
+export async function revokeSessions(env = process.env, now = Date.now()) {
+  if (isConfigured(env)) await raise('signed_out_at', now, env);
 }

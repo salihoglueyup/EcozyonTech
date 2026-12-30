@@ -14,7 +14,7 @@
 // hatch for raw HTML — safe under the strict `script-src 'self'` CSP.
 
 const clamp = (v, max) => String(v ?? '').trim().slice(0, max);
-import { requireAdmin } from '../auth/session.js';
+import { requireAdmin, isRevoked } from '../auth/session.js';
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -252,7 +252,9 @@ export async function handlePosts(method, query = {}, cookieHeader = '', env = p
     return { status: 405, body: { ok: false, error: 'method_not_allowed' } };
   }
   
-  const isPreview = query.preview === 'true' && Boolean(requireAdmin(cookieHeader, env));
+  const session = query.preview === 'true' ? requireAdmin(cookieHeader, env) : null;
+  // Drafts stay hidden when the sign-out state cannot be read.
+  const isPreview = Boolean(session) && !(await isRevoked(session, env).catch(() => true));
   const slug = query.slug;
 
   if (slug) {

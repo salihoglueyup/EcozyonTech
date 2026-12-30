@@ -6,6 +6,9 @@ import { createSession, COOKIE_NAME } from '../auth/session.js';
 import { _resetRateLimits } from './forms.js';
 import adminFunction from '../../admin/index.js';
 
+// The sign-out check reads the database; an empty one means nobody signed out.
+vi.mock('@neondatabase/serverless', () => ({ neon: () => async () => [] }));
+
 const env = {
   SESSION_SECRET: 'test-only-session-secret-0123456789abcdef',
   ADMIN_EMAIL: 'owner@example.test',

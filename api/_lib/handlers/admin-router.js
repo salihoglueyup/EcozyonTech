@@ -3,7 +3,7 @@
 // cannot drift apart. One function also keeps the deployment under Vercel's
 // per-deployment function limit.
 import { handleLogin, handleMe, handleLogout } from '../auth/admin.auth.js';
-import { requireAdmin } from '../auth/session.js';
+import { requireAdmin, isRevoked } from '../auth/session.js';
 import { handleAdminPosts, handleAdminPost } from './admin-posts.js';
 import { handleAdminJobs, handleAdminJob } from './admin-jobs.js';
 import { handleAdminContacts } from './admin-contacts.js';
@@ -42,14 +42,26 @@ const RESOURCES = {
   newsletter: { run: sub(handleAdminNewsletter), match: (r) => !r || r === 'broadcast' || ID.test(r) },
 };
 
+// Browsers send Origin with every cross-site write; anything but the site's own
+// host is refused. Clients that send none are not riding on a browser cookie.
+function foreignWrite(method, origin, host) {
+  if (method === 'GET' || method === 'HEAD' || !origin) return false;
+  try {
+    return new URL(origin).host !== host;
+  } catch {
+    return true;
+  }
+}
+
 /** `path` is everything after `/api/admin/`. Returns `{ status, headers?, body }`. */
 export async function handleAdmin(
-  { method, path = '', body, cookie = '', env = process.env, ip },
+  { method, path = '', body, cookie = '', env = process.env, ip, origin, host },
   { ensureSchema = ensureResourceSchema } = {},
 ) {
+  if (foreignWrite(method, origin, host)) return json(403, { ok: false, error: 'bad_origin' });
   if (path === 'login') return handleLogin(method, body, env, ip);
   if (path === 'me') return handleMe(cookie, env);
-  if (path === 'logout') return handleLogout();
+  if (path === 'logout') return handleLogout(method, cookie, env);
 
   const [resource, ...rest] = path.split('/');
   const route = rest.join('/');
@@ -57,7 +69,14 @@ export async function handleAdmin(
     return json(404, { ok: false, error: 'not_found' });
   }
   // Gate before touching the database at all.
-  if (!requireAdmin(cookie, env)) return json(401, { ok: false, error: 'unauthorized' });
+  const session = requireAdmin(cookie, env);
+  if (!session) return json(401, { ok: false, error: 'unauthorized' });
+  try {
+    if (await isRevoked(session, env)) return json(401, { ok: false, error: 'unauthorized' });
+  } catch (err) {
+    console.error(`[admin:${resource}] session store failed`, err);
+    return json(503, { ok: false, error: 'db_error' });
+  }
 
   try {
     if (env.DATABASE_URL) await ensureSchema(resource, env);

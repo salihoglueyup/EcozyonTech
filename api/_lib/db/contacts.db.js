@@ -59,6 +59,13 @@ export async function listAll(env = process.env) {
   return rows;
 }
 
+export async function getById(id, env = process.env) {
+  const sql = await getSql(env);
+  if (!sql) return null;
+  const rows = await sql`SELECT id, email FROM contacts WHERE id = ${id}`;
+  return rows[0] || null;
+}
+
 export async function updateStatus(id, status, env = process.env) {
   const sql = await getSql(env);
   if (!sql) return null;

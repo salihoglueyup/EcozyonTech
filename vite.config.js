@@ -31,6 +31,8 @@ function apiMiddleware(req, res, next) {
         cookie: req.headers.cookie || '',
         env: process.env,
         ip: req.socket?.remoteAddress || '',
+        origin: req.headers.origin,
+        host: req.headers.host,
       }))
     })
     return

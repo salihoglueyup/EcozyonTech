@@ -165,6 +165,10 @@ export default function AdminPage() {
               <label className="block text-[12px] font-medium text-slate-500 mb-1">Şifre</label>
               <input name="password" type="password" required className="w-full rounded-lg bg-white/70 dark:bg-white/[.05] ring-1 ring-slate-900/[.1] dark:ring-white/[.1] px-3 py-2 text-[13.5px] text-slate-900 dark:text-white" />
             </div>
+            <div>
+              <label htmlFor="admin-code" className="block text-[12px] font-medium text-slate-500 mb-1">{a.codeLabel}</label>
+              <input id="admin-code" name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} className="w-full rounded-lg bg-white/70 dark:bg-white/[.05] ring-1 ring-slate-900/[.1] dark:ring-white/[.1] px-3 py-2 text-[13.5px] text-slate-900 dark:text-white" />
+            </div>
             <button type="submit" className="w-full inline-flex justify-center items-center gap-2 rounded-full bg-slate-900 dark:bg-white px-5 py-2.5 text-[13.5px] font-medium text-white dark:text-slate-900 hover:opacity-90 transition">
               {a.signInBtn} <ArrowRight />
             </button>
