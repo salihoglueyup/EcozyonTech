@@ -52,7 +52,7 @@ export default function ServicesPage() {
       <div className={getFocusClass('process')}><ProcessTimeline /></div>
       <div className={getFocusClass('tech')}><TechEcosystem t={t} /></div>
       <div className={getFocusClass('usecases')}><UseCases t={t} lang={lang} /></div>
-      <div className={getFocusClass('calculator')}><Calculator t={t} /></div>
+      <div className={getFocusClass('calculator')}><Calculator t={t} lang={lang} /></div>
       <div className={getFocusClass('faq')}><FAQ t={t} faq={servicesFaq} moreTo="/help" moreLabel={tr ? 'Tüm soruları gör' : 'See all questions'} /></div>
       <div className={getFocusClass('dashboard')}><DashboardPreview t={t} lang={lang} /></div>
 

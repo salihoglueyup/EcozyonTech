@@ -217,7 +217,7 @@ function TeamMock({ color, lang }) {
         <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400">
           {lang === "tr" ? "Bu hafta liderboard" : "This week's leaderboard"}
         </div>
-        <div className="text-[10.5px] text-emerald-700 font-mono">● live</div>
+        <div className="text-[10.5px] text-emerald-700 font-mono">● {lang === "tr" ? "canlı" : "live"}</div>
       </div>
       <div className="rounded-2xl border border-slate-900/[.06] bg-white p-4 space-y-2.5">
         {team.map((m, i) => (
@@ -227,7 +227,7 @@ function TeamMock({ color, lang }) {
               {m.name.split(" ").map((p) => p[0]).join("")}
             </div>
             <div className="flex-1">
-              <div className="text-[12px] font-medium text-slate-800">{m.name}{m.me && <span className="ml-1.5 text-[9px] font-mono text-emerald-700">YOU</span>}</div>
+              <div className="text-[12px] font-medium text-slate-800">{m.name}{m.me && <span className="ml-1.5 text-[9px] font-mono text-emerald-700">{lang === "tr" ? "SEN" : "YOU"}</span>}</div>
               <div className="relative h-1.5 rounded-full bg-slate-100 mt-1 overflow-hidden">
                 <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${m.pct}%`, background: `linear-gradient(90deg, #0EA5E9, ${color})` }} />
               </div>
@@ -259,17 +259,17 @@ const REPORT_SCOPES = [
   { label: "Scope 3", val: "1.5 kt", color: "#7C3AED" },
 ];
 const REPORT_ROWS = [
-  { label: "GRI 305-1 Direct emissions", status: "✓", color: "#10B981" },
-  { label: "GRI 305-2 Indirect (energy)", status: "✓", color: "#10B981" },
-  { label: "GRI 305-3 Other indirect", status: "47% complete", color: "#F59E0B" },
-  { label: "GRI 305-4 Intensity ratio", status: "✓", color: "#10B981" },
+  { label: { tr: "GRI 305-1 Doğrudan emisyonlar", en: "GRI 305-1 Direct emissions" }, status: "✓", color: "#10B981" },
+  { label: { tr: "GRI 305-2 Dolaylı (enerji)", en: "GRI 305-2 Indirect (energy)" }, status: "✓", color: "#10B981" },
+  { label: { tr: "GRI 305-3 Diğer dolaylı", en: "GRI 305-3 Other indirect" }, status: { tr: "%47 tamam", en: "47% complete" }, color: "#F59E0B" },
+  { label: { tr: "GRI 305-4 Yoğunluk oranı", en: "GRI 305-4 Intensity ratio" }, status: "✓", color: "#10B981" },
 ];
 
 function downloadReport(lang) {
   const rows = [
     [lang === "tr" ? "Kalem (örnek veri)" : "Item (sample data)", lang === "tr" ? "Değer" : "Value"],
     ...REPORT_SCOPES.map((s) => [s.label, s.val]),
-    ...REPORT_ROWS.map((r) => [r.label, r.status]),
+    ...REPORT_ROWS.map((r) => [r.label[lang], r.status[lang] ?? r.status]),
   ];
   const csv = rows.map((row) => row.map((v) => `"${v.replace(/"/g, '""')}"`).join(",")).join("\r\n");
   // The BOM lets Excel read the Turkish letters.
@@ -306,8 +306,8 @@ function EnterpriseMock({ color, lang }) {
         <div className="mt-4 space-y-2">
           {REPORT_ROWS.map((r, i) => (
             <div key={i} className="flex items-center justify-between text-[11.5px] py-1.5 border-b border-slate-900/[.04] last:border-0">
-              <span className="text-slate-700">{r.label}</span>
-              <span className="font-mono text-[10.5px]" style={{ color: r.color }}>{r.status}</span>
+              <span className="text-slate-700">{r.label[lang]}</span>
+              <span className="font-mono text-[10.5px]" style={{ color: r.color }}>{r.status[lang] ?? r.status}</span>
             </div>
           ))}
         </div>

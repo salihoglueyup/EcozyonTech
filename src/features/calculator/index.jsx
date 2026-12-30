@@ -16,7 +16,7 @@ const SLIDER_UI = {
 };
 const SLIDERS = CALC_FIELDS.map((f) => ({ ...f, ...SLIDER_UI[f.key] }));
 
-export function Calculator({ t }) {
+export function Calculator({ t, lang }) {
   const c = t.calc;
   const toast = useToast();
   // Last inputs persist across visits; a shared ?car=&kwh=&meat= link wins on
@@ -125,7 +125,7 @@ export function Calculator({ t }) {
           <div className="rounded-3xl border border-emerald-500/20 bg-gradient-to-br from-slate-900 to-slate-800 text-white p-6 lg:p-7 flex flex-col">
             <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-cyan-300/80">{c.total}</div>
             <div className="mt-1 font-display text-[44px] leading-none tracking-[-0.03em] tabular-nums" aria-live="polite">
-              {formatCO2(est.total)}
+              {formatCO2(est.total, lang)}
               <span className="text-[16px] text-slate-400 font-body"> CO₂e</span>
             </div>
 
@@ -140,7 +140,7 @@ export function Calculator({ t }) {
               <div className="rounded-2xl bg-white/[.06] ring-1 ring-white/10 px-4 py-3">
                 <div className="text-[11px] text-slate-300">{c.savingsNote}</div>
                 <div className="mt-0.5 font-display text-[26px] tracking-tight text-emerald-300 tabular-nums">
-                  −{formatCO2(saved)}
+                  −{formatCO2(saved, lang)}
                 </div>
               </div>
               <div className="mt-4 flex flex-wrap gap-2">

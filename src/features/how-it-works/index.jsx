@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, SectionHeader } from '@/shared/ui/primitives';
 import { useInView } from '@/shared/ui/useInView';
+import { useApp } from '@/app/providers/AppProvider';
 
 // ────────────────────────────────────────────────────────────────────────────
 // HOW IT WORKS — 3-step flow
@@ -122,7 +123,13 @@ function StepCard({ step, idx }) {
 }
 
 // Tiny per-step micro-illustration
+const ACT = {
+  tr: { tip: "öneri", text: "Bisikletle git → -1.4 kg", apply: "✓ Uygula" },
+  en: { tip: "tip", text: "Cycle instead → -1.4 kg", apply: "✓ Apply" },
+};
+
 function StepVisual({ idx, accent }) {
+  const c = ACT[useApp().lang];
   if (idx === 0) {
     // Connect — pairing dots
     return (
@@ -173,11 +180,11 @@ function StepVisual({ idx, accent }) {
   return (
     <div className="flex items-center gap-2 h-14">
       <div className="flex-1 rounded-xl px-3 py-2 text-[11px]" style={{ backgroundColor: `${accent}15`, color: accent }}>
-        <span className="font-mono uppercase tracking-wide opacity-70">tip</span>{" "}
-        <span className="text-slate-700 dark:text-slate-300">Bisikletle git → -1.4 kg</span>
+        <span className="font-mono uppercase tracking-wide opacity-70">{c.tip}</span>{" "}
+        <span className="text-slate-700 dark:text-slate-300">{c.text}</span>
       </div>
       <span className="rounded-full text-white text-[11px] font-semibold px-3 py-2 shadow-sm" style={{ backgroundColor: accent }}>
-        ✓ Apply
+        {c.apply}
       </span>
     </div>
   );

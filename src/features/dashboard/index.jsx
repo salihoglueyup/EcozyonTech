@@ -5,7 +5,25 @@ import { Tabs } from '@/shared/ui/Tabs';
 import { WorldGlobe } from '@/shared/3d/LazyGlobes';
 import { Reveal } from '@/shared/ui/useReveal';
 
+const COPY = {
+  tr: {
+    days: ["P", "S", "Ç", "P", "C", "Ct", "P"], toggle: "Canlı veriyi aç/kapat", live: "CANLI", paused: "DURDU",
+    nav: { overview: "Genel bakış", devices: "Cihazlar", insights: "İçgörüler", budget: "Karbon bütçesi", team: "Takım", report: "ESG raporu" },
+    workspace: "Çalışma alanı", personal: "Kişisel", apply: "Öneriyi uygula", applied: "✓ Uygulandı", similar: "Benzerlerini göster",
+    week: "hafta", month: "ay", transport: "Ulaşım CO₂", devices: "Aktif cihaz", suggestions: "AI önerisi", streak: "Seri",
+    streaks: ["14 gün", "9 hf", "6 ay"], share: "PAY", hint: "AI: bisikletle gidersen %12 daha az",
+  },
+  en: {
+    days: ["M", "T", "W", "T", "F", "S", "S"], toggle: "Toggle live data", live: "LIVE", paused: "PAUSED",
+    nav: { overview: "Overview", devices: "Devices", insights: "Insights", budget: "Carbon budget", team: "Team", report: "ESG report" },
+    workspace: "Workspace", personal: "Personal", apply: "Apply suggestion", applied: "✓ Applied", similar: "Show similar",
+    week: "week", month: "month", transport: "Transport CO₂", devices: "Active devices", suggestions: "AI suggestions", streak: "Streak",
+    streaks: ["14 days", "9 wks", "6 mo"], share: "SHARE", hint: "AI: cycling cuts it by 12%",
+  },
+};
+
 function DashboardPreview({ t, lang }) {
+  const c = COPY[lang];
   const [tab, setTab] = useState(0);
   const [view, setView] = useState("overview"); // overview | devices | insights
   const [weekHover, setWeekHover] = useState(null);
@@ -51,7 +69,7 @@ function DashboardPreview({ t, lang }) {
     },
   ];
   const d = datasets[tab];
-  const dayLabels = ["P", "S", "Ç", "P", "C", "Ct", "P"];
+  const dayLabels = c.days;
 
   return (
     <section id="dashboard" className="relative py-20 lg:py-28">
@@ -105,10 +123,10 @@ function DashboardPreview({ t, lang }) {
               <button
                 onClick={() => setLive((v) => !v)}
                 className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10.5px] font-semibold transition ${live ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-500/20" : "bg-slate-900/[.05] text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-300"}`}
-                title="Toggle live data"
+                title={c.toggle}
               >
                 <span className={`h-1.5 w-1.5 rounded-full ${live ? "bg-emerald-500 animate-pulse" : "bg-slate-400"}`} />
-                {live ? "LIVE" : "PAUSED"}
+                {live ? c.live : c.paused}
               </button>
               <span className="text-[10px] text-slate-400 font-mono hidden sm:inline">{lang === "tr" ? `Son güncel: ${tick}s·` : `Last update: ${tick}s·`}</span>
             </div>
@@ -123,12 +141,12 @@ function DashboardPreview({ t, lang }) {
               </div>
               <div className="space-y-1">
                 {[
-                  { i: "home", label: "Overview", v: "overview" },
-                  { i: "device", label: "Devices", v: "devices" },
-                  { i: "chart", label: "Insights", v: "insights" },
-                  { i: "spark", label: "Carbon budget" },
-                  { i: "people", label: "Team" },
-                  { i: "report", label: "ESG report" },
+                  { i: "home", label: c.nav.overview, v: "overview" },
+                  { i: "device", label: c.nav.devices, v: "devices" },
+                  { i: "chart", label: c.nav.insights, v: "insights" },
+                  { i: "spark", label: c.nav.budget },
+                  { i: "people", label: c.nav.team },
+                  { i: "report", label: c.nav.report },
                 ].map((it, i) => (
                   <button
                     key={i}
@@ -141,16 +159,13 @@ function DashboardPreview({ t, lang }) {
                     }`}
                   >
                     <SidebarIcon name={it.i} />
-                    {lang === "tr" && it.v === "overview" ? "Genel bakış" :
-                     lang === "tr" && it.v === "devices" ? "Cihazlar" :
-                     lang === "tr" && it.v === "insights" ? "İçgörüler" :
-                     it.label}
+                    {it.label}
                   </button>
                 ))}
               </div>
               <div className="mt-6 pt-5 border-t border-slate-900/[.06]">
-                <div className="text-[10px] uppercase tracking-[.14em] text-slate-500 dark:text-slate-400 font-semibold px-2 mb-2">Workspace</div>
-                {["Personal", "Atlas Bank", "Helios Energy"].map((w, i) => (
+                <div className="text-[10px] uppercase tracking-[.14em] text-slate-500 dark:text-slate-400 font-semibold px-2 mb-2">{c.workspace}</div>
+                {[c.personal, "Atlas Bank", "Helios Energy"].map((w, i) => (
                   <div key={i} className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[12px] ${i === 0 ? "text-slate-900 dark:text-slate-100 font-medium" : "text-slate-500 dark:text-slate-400"}`}>
                     <span className={`h-1.5 w-1.5 rounded-full ${i === 0 ? "bg-emerald-500" : "bg-slate-300"}`} />
                     {w}
@@ -181,7 +196,7 @@ function DashboardPreview({ t, lang }) {
               </div>
 
               {view === "overview" && (
-                <DashOverview t={t} d={d} dayLabels={dayLabels} weekHover={weekHover} setWeekHover={setWeekHover} donutHover={donutHover} setDonutHover={setDonutHover} tab={tab} live={live} tick={tick} onShowSimilar={() => setView("insights")} />
+                <DashOverview t={t} d={d} dayLabels={dayLabels} weekHover={weekHover} setWeekHover={setWeekHover} donutHover={donutHover} setDonutHover={setDonutHover} tab={tab} live={live} tick={tick} onShowSimilar={() => setView("insights")} lang={lang} />
               )}
               {view === "devices" && <DashDevices t={t} lang={lang} tab={tab} />}
               {view === "insights" && <DashInsights lang={lang} />}
@@ -209,7 +224,8 @@ function ApplyButton({ label, done }) {
 }
 
 // ── Dashboard subviews ─────────────────────────────────────────────────────
-function DashOverview({ t, d, dayLabels, weekHover, setWeekHover, donutHover, setDonutHover, tab, live, tick, onShowSimilar }) {
+function DashOverview({ t, d, dayLabels, weekHover, setWeekHover, donutHover, setDonutHover, tab, live, tick, onShowSimilar, lang }) {
+  const c = COPY[lang];
   // Subtle live-mode mutations
   const liveUsed = live ? Math.min(d.budget.total, d.budget.used + (tick % 4)) : d.budget.used;
   const livePct = Math.round((liveUsed / d.budget.total) * 100);
@@ -235,7 +251,7 @@ function DashOverview({ t, d, dayLabels, weekHover, setWeekHover, donutHover, se
                     <div className="space-y-2 text-[12px] flex-1">
                       <div className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-cyan-500" /><span className="text-slate-700 dark:text-slate-300">{livePct}% {t.dash.used}</span></div>
                       <div className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-slate-200" /><span className="text-slate-700 dark:text-slate-300">{100 - livePct}% {t.dash.remaining}</span></div>
-                      <div className="pt-1 mt-1 border-t border-slate-100 text-[11px] text-slate-500 dark:text-slate-400">AI: bisikletle gidersen %12 daha az</div>
+                      <div className="pt-1 mt-1 border-t border-slate-100 text-[11px] text-slate-500 dark:text-slate-400">{c.hint}</div>
                     </div>
                   </div>
                 </div>
@@ -260,7 +276,7 @@ function DashOverview({ t, d, dayLabels, weekHover, setWeekHover, donutHover, se
                 <div className="col-span-12 md:col-span-6 lg:col-span-5 rounded-2xl bg-white border border-slate-900/[.05] dark:border-white/[.06] p-5">
                   <div className="text-[11px] uppercase tracking-[.14em] text-slate-500 dark:text-slate-400 font-semibold">{t.dash.catTitle}</div>
                   <div className="mt-3 flex items-center gap-5">
-                    <Donut values={d.cats} hover={donutHover} setHover={setDonutHover} />
+                    <Donut values={d.cats} hover={donutHover} setHover={setDonutHover} share={c.share} />
                     <ul className="flex-1 space-y-2 text-[12.5px]">
                       {t.dash.catItems.map((c, i) => {
                         const colors = ["#0EA5E9", "#10B981", "#7C3AED", "#F59E0B"];
@@ -291,17 +307,17 @@ function DashOverview({ t, d, dayLabels, weekHover, setWeekHover, donutHover, se
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
                         <div className="text-[11px] uppercase tracking-[.14em] text-emerald-700 font-semibold">{t.dash.insight}</div>
-                        <span className="text-[10px] text-emerald-700 font-mono">●  LIVE</span>
+                        <span className="text-[10px] text-emerald-700 font-mono">●  {c.live}</span>
                       </div>
                       <p className="mt-1.5 text-[13.5px] text-slate-800 dark:text-slate-200 leading-snug">{t.dash.insightText}</p>
                       <div className="mt-3 flex items-center gap-2">
-                        <ApplyButton label="Apply suggestion" done="✓ Applied" />
-                        <button type="button" onClick={onShowSimilar} className="rounded-full bg-white text-slate-700 dark:text-slate-300 text-[11.5px] font-medium px-3 py-1.5 border border-slate-900/[.08] dark:border-white/[.1]">Show similar</button>
+                        <ApplyButton label={c.apply} done={c.applied} />
+                        <button type="button" onClick={onShowSimilar} className="rounded-full bg-white text-slate-700 dark:text-slate-300 text-[11.5px] font-medium px-3 py-1.5 border border-slate-900/[.08] dark:border-white/[.1]">{c.similar}</button>
                       </div>
                     </div>
                     <div className="text-right">
                       <div className="font-display text-[28px] leading-none tracking-tight text-emerald-600">{d.headline}</div>
-                      <div className="text-[10.5px] text-slate-500 dark:text-slate-400">/ {tab === 0 ? "week" : tab === 1 ? "week" : "month"}</div>
+                      <div className="text-[10.5px] text-slate-500 dark:text-slate-400">/ {tab === 2 ? c.month : c.week}</div>
                     </div>
                   </div>
                 </div>
@@ -310,10 +326,10 @@ function DashOverview({ t, d, dayLabels, weekHover, setWeekHover, donutHover, se
                 <div className="col-span-12 rounded-2xl bg-white border border-slate-900/[.05] dark:border-white/[.06] p-5">
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
                     {[
-                      { label: "Transport CO₂", val: d.line, color: "#0EA5E9", series: [12, 14, 11, 9, 10, 8.4, 7.8] },
-                      { label: "Active devices", val: tab === 0 ? "1" : tab === 1 ? "42" : "1,840", color: "#10B981", series: [1, 1, 1, 1, 1, 1, 1] },
-                      { label: "AI suggestions", val: "23", color: "#7C3AED", series: [12, 15, 17, 14, 19, 21, 23] },
-                      { label: "Streak", val: tab === 0 ? "14 days" : tab === 1 ? "9 wks" : "6 mo", color: "#F59E0B", series: [3, 5, 7, 8, 10, 12, 14] },
+                      { label: c.transport, val: d.line, color: "#0EA5E9", series: [12, 14, 11, 9, 10, 8.4, 7.8] },
+                      { label: c.devices, val: tab === 0 ? "1" : tab === 1 ? "42" : "1,840", color: "#10B981", series: [1, 1, 1, 1, 1, 1, 1] },
+                      { label: c.suggestions, val: "23", color: "#7C3AED", series: [12, 15, 17, 14, 19, 21, 23] },
+                      { label: c.streak, val: c.streaks[tab], color: "#F59E0B", series: [3, 5, 7, 8, 10, 12, 14] },
                     ].map((s, i) => (
                       <div key={i} className="flex items-center gap-3">
                         <Sparkline data={s.series} color={s.color} />
@@ -501,7 +517,7 @@ function DashInsights({ lang }) {
                 <span className="h-1 w-1 rounded-full" style={{ backgroundColor: ins.color }} />
                 {ins.tag}
               </span>
-              <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-mono">{ins.confidence}% conf.</span>
+              <span className="text-[10.5px] text-slate-500 dark:text-slate-400 font-mono">{lang === "tr" ? `%${ins.confidence} güven` : `${ins.confidence}% conf.`}</span>
             </div>
             <h4 className="mt-3 font-display text-[17px] tracking-tight text-slate-900 dark:text-slate-100 leading-snug">{ins.title}</h4>
             <p className="mt-1.5 text-[12.5px] text-slate-600 dark:text-slate-400 leading-relaxed">{ins.body}</p>
@@ -620,7 +636,7 @@ function WeeklyBars({ data, target, days, hover, setHover }) {
   );
 }
 
-function Donut({ values, hover, setHover }) {
+function Donut({ values, hover, setHover, share }) {
   const total = values.reduce((a, b) => a + b, 0);
   const colors = ["#0EA5E9", "#10B981", "#7C3AED", "#F59E0B"];
   const R = 40, r = 26;
@@ -653,7 +669,7 @@ function Donut({ values, hover, setHover }) {
       <text x="50" y="48" textAnchor="middle" fontSize="11" fontWeight="700" fill="#0F172A">
         {hover === null ? `${total}%` : `${values[hover]}%`}
       </text>
-      <text x="50" y="58" textAnchor="middle" fontSize="6" fill="#64748B" letterSpacing="1">SHARE</text>
+      <text x="50" y="58" textAnchor="middle" fontSize="6" fill="#64748B" letterSpacing="1">{share}</text>
     </svg>
   );
 }

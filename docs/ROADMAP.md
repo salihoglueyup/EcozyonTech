@@ -179,15 +179,16 @@ Hepsi [K]: tıklanınca hiçbir şey yapmıyor. Her biri için karar: **bağla**
 - [ ] **F9.8** ⚪ Kültür fotoğrafları (`public/assets/culture/`, 4 dosya) — sen eklersin.
 
 ## Faz 10 — Dil bütünlüğü
-- [ ] **F10.1** 🟡 [K] `home-extras` içinde yalnız İngilizce bölümler (`DeveloperPreview`,
+- [x] **F10.1** 🟡 [K] `home-extras` içinde yalnız İngilizce bölümler (`DeveloperPreview`,
   `TechMarquee.jsx:18`; `DashboardPreview`, `FeatureBento` taranacak) → `core/i18n/ns/`.
-- [ ] **F10.2** 🟡 [K] Dashboard, hero, how-it-works maketlerindeki sabit metinler ("LIVE", "AI tip",
+- [x] **F10.2** 🟡 [K] Dashboard, hero, how-it-works maketlerindeki sabit metinler ("LIVE", "AI tip",
   "Apply suggestion", "Bisikletle git") iki dile alınır.
 - [ ] **F10.3** ⚪ [K] Satır içi `isTr ? …` üçlüleri (dashboard 32, contact 21, use-cases 15, press 9,
   about 7 …) sözlüğe taşınır; dosya dosya, görünüm değişmeden.
-- [ ] **F10.4** 🟡 Sabit metni yakalayan test: her rota EN'de Türkçe, TR'de İngilizce cümle içermesin
+  Not: bu satırlar zaten iki dilli; sözlüğe taşımak giriş paketini (46.6/48 kB) aşırır. Saf düzenleme olduğu için açık bırakıldı.
+- [x] **F10.4** 🟡 Sabit metni yakalayan test: her rota EN'de Türkçe, TR'de İngilizce cümle içermesin
   (özel adlar izin listesinde).
-- [ ] **F10.5** ⚪ Tarih/sayı/para biçimi `Intl` ile dile göre.
+- [x] **F10.5** ⚪ Tarih/sayı/para biçimi `Intl` ile dile göre.
 
 ## Faz 11 — Erişilebilirlik ve hareket
 - [ ] **F11.1** 🟡 [K] "Azaltılmış hareket" CSS'te var ama JS/SVG hareketleri yok sayıyor:

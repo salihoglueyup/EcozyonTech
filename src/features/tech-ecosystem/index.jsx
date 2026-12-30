@@ -4,6 +4,12 @@ import { SectionHeader, InitialsAvatar } from '@/shared/ui/primitives';
 import { Reveal } from '@/shared/ui/useReveal';
 import { SpotlightCard } from '@/shared/ui/SpotlightCard';
 import { TechMarquee } from '@/features/home-extras/TechMarquee';
+import { useApp } from '@/app/providers/AppProvider';
+
+const VIZ = {
+  tr: { sensors: "SENSÖRLER", net: "SİNİR AĞI", insight: "İÇGÖRÜ", challenge: "Bisiklet haftası yarışı", top: "En çok katkı sağlayanlar", live: "CANLI", next: "Sıradaki:", food: "Yerel gıda haftası", left: "3g 12s" },
+  en: { sensors: "SENSORS", net: "NEURAL NET", insight: "INSIGHT", challenge: "Bike week challenge", top: "Top contributors", live: "LIVE", next: "Next:", food: "Local food week", left: "3d 12h" },
+};
 
 function TechEcosystem({ t }) {
   return (
@@ -84,6 +90,7 @@ function AIPanel({ t }) {
 }
 
 function AIDataFlow() {
+  const c = VIZ[useApp().lang];
   return (
     <svg viewBox="0 0 460 200" className="w-full h-auto">
       <defs>
@@ -102,7 +109,7 @@ function AIDataFlow() {
       {/* Stage 1: sensors */}
       <g>
         <rect x="10" y="40" width="100" height="120" rx="14" fill="white" stroke="#E2E8F0" />
-        <text x="60" y="60" textAnchor="middle" fontSize="9" fontWeight="600" fill="#64748B" letterSpacing="1.2">SENSORS</text>
+        <text x="60" y="60" textAnchor="middle" fontSize="9" fontWeight="600" fill="#64748B" letterSpacing="1.2">{c.sensors}</text>
         {[78, 98, 118, 138].map((y, i) => (
           <g key={i}>
             <rect x="22" y={y - 6} width="76" height="12" rx="3" fill="#F1F5F9" />
@@ -121,7 +128,7 @@ function AIDataFlow() {
       {/* Stage 2: Neural net */}
       <g transform="translate(170, 30)">
         <rect x="0" y="10" width="120" height="140" rx="14" fill="white" stroke="#E2E8F0" />
-        <text x="60" y="30" textAnchor="middle" fontSize="9" fontWeight="600" fill="#64748B" letterSpacing="1.2">NEURAL NET</text>
+        <text x="60" y="30" textAnchor="middle" fontSize="9" fontWeight="600" fill="#64748B" letterSpacing="1.2">{c.net}</text>
         {[0, 1, 2].map((layer) => (
           [0, 1, 2, 3].map((n) => (
             <circle
@@ -162,7 +169,7 @@ function AIDataFlow() {
       {/* Stage 3: Insight card */}
       <g>
         <rect x="350" y="40" width="100" height="120" rx="14" fill="white" stroke="#E2E8F0" />
-        <text x="400" y="60" textAnchor="middle" fontSize="9" fontWeight="600" fill="#64748B" letterSpacing="1.2">INSIGHT</text>
+        <text x="400" y="60" textAnchor="middle" fontSize="9" fontWeight="600" fill="#64748B" letterSpacing="1.2">{c.insight}</text>
         <circle cx="400" cy="92" r="20" fill="#10B981" opacity=".12" />
         <circle cx="400" cy="92" r="13" fill="#10B981" opacity=".22" />
         <path d="M393 92 l5 5 9-10" stroke="#10B981" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
@@ -272,6 +279,7 @@ function CloudIntegrationViz({ layers, hover }) {
 // Community & Behavior — third ecosystem panel
 // ────────────────────────────────────────────────────────────────────────────
 function CommunityPanel({ t }) {
+  const v = VIZ[useApp().lang];
   const c = t.tech.community;
   if (!c) return null;
 
@@ -323,12 +331,12 @@ function CommunityPanel({ t }) {
           <div className="relative rounded-2xl border border-white/70 dark:border-white/[.08] bg-white/80 dark:bg-white/[.06] backdrop-blur-xl ring-1 ring-slate-900/[.05] dark:ring-white/[.06] p-5 shadow-[0_24px_60px_-30px_rgba(15,23,42,.25)]">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400">Bike week challenge</div>
-                <div className="font-display text-[18px] tracking-tight text-slate-900 dark:text-slate-100">Top contributors</div>
+                <div className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-slate-500 dark:text-slate-400">{v.challenge}</div>
+                <div className="font-display text-[18px] tracking-tight text-slate-900 dark:text-slate-100">{v.top}</div>
               </div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-violet-50 text-violet-700 ring-1 ring-violet-500/15 px-2 py-1 text-[10px] font-semibold">
                 <span className="h-1 w-1 rounded-full bg-violet-500 animate-pulse" />
-                LIVE
+                {v.live}
               </div>
             </div>
 
@@ -341,8 +349,8 @@ function CommunityPanel({ t }) {
             {/* Progress to next challenge */}
             <div className="mt-5 pt-4 border-t border-slate-900/[.06]">
               <div className="flex items-center justify-between text-[11px] mb-1.5">
-                <span className="text-slate-600 dark:text-slate-400">Sonraki: <span className="font-medium text-slate-900 dark:text-slate-100">Local food week</span></span>
-                <span className="font-mono text-slate-500 dark:text-slate-400">3g 12s</span>
+                <span className="text-slate-600 dark:text-slate-400">{v.next} <span className="font-medium text-slate-900 dark:text-slate-100">{v.food}</span></span>
+                <span className="font-mono text-slate-500 dark:text-slate-400">{v.left}</span>
               </div>
               <div className="relative h-1.5 rounded-full bg-slate-100 overflow-hidden">
                 <div className="absolute inset-y-0 left-0 w-[68%] rounded-full" style={{ background: "linear-gradient(90deg, #7C3AED, #10B981)" }} />

@@ -28,7 +28,9 @@ export function potentialSavings(total, pct = DEFAULT_REDUCTION) {
 }
 
 // Human-friendly mass: tonnes once we cross 1000 kg, else rounded kg.
-export function formatCO2(kg) {
+export function formatCO2(kg, lang = 'en') {
   const v = Number.isFinite(kg) && kg > 0 ? kg : 0;
-  return v >= 1000 ? `${(v / 1000).toFixed(1)} t` : `${Math.round(v)} kg`;
+  if (v < 1000) return `${Math.round(v)} kg`;
+  const digits = { minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false };
+  return `${(v / 1000).toLocaleString(lang, digits)} t`;
 }
