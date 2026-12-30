@@ -70,7 +70,7 @@ export default {
         ],
         "metrics": [
           {
-            "label": "Pilot ROI",
+            "label": "Hedef geri dönüş",
             "val": "8 ay"
           },
           {
@@ -153,7 +153,7 @@ export default {
         ],
         "metrics": [
           {
-            "label": "Pilot ROI",
+            "label": "Target payback",
             "val": "8 months"
           },
           {

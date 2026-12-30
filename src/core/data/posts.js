@@ -191,10 +191,10 @@ export const POSTS = [
     author: { name: 'Ecozyon Tech', role: { tr: 'Basın Odası', en: 'Newsroom' } },
     tag: { tr: 'Basın Bülteni', en: 'Press Release' },
     terms: [],
-    title: { tr: 'Ecozyon Tech, sürdürülebilirlik teknolojisini ölçeklemek için A serisi yatırım aldı', en: 'Ecozyon Tech raises Series A to scale sustainability technology' },
+    title: { tr: '(Örnek) Ecozyon Tech, sürdürülebilirlik teknolojisini ölçeklemek için A serisi yatırım aldı', en: '(Sample) Ecozyon Tech raises Series A to scale sustainability technology' },
     excerpt: {
-      tr: 'Yapay zekâ destekli iklim platformumuz için A serisi turunu tamamladık.',
-      en: 'We have closed our Series A round for our AI-powered climate platform.'
+      tr: 'Örnek bülten: Yapay zekâ destekli iklim platformumuz için A serisi turunu tamamladık.',
+      en: 'Sample release: We have closed our Series A round for our AI-powered climate platform.'
     },
     body: {
       tr: [
@@ -215,10 +215,10 @@ export const POSTS = [
     author: { name: 'Ecozyon Tech', role: { tr: 'Basın Odası', en: 'Newsroom' } },
     tag: { tr: 'Basın Bülteni', en: 'Press Release' },
     terms: [],
-    title: { tr: '2026 Etki Raporu: 59 şehirde ölçülen karbon tasarrufu', en: '2026 Impact Report: measured carbon savings across 59 cities' },
+    title: { tr: '(Örnek) 2026 Etki Raporu: 59 şehirde ölçülen karbon tasarrufu', en: '(Sample) 2026 Impact Report: measured carbon savings across 59 cities' },
     excerpt: {
-      tr: '2026 etki raporumuz yayınlandı. 59 şehirdeki karbon ayak izi tasarruf verileri.',
-      en: 'Our 2026 impact report is published. Carbon footprint saving data across 59 cities.'
+      tr: 'Örnek bülten: 2026 etki raporumuz yayınlandı. 59 şehirdeki karbon ayak izi tasarruf verileri.',
+      en: 'Sample release: Our 2026 impact report is published. Carbon footprint saving data across 59 cities.'
     },
     body: {
       tr: [
@@ -239,10 +239,10 @@ export const POSTS = [
     author: { name: 'Ecozyon Tech', role: { tr: 'Basın Odası', en: 'Newsroom' } },
     tag: { tr: 'Basın Bülteni', en: 'Press Release' },
     terms: ['wearable'],
-    title: { tr: 'Yeni nesil Ecozyon yapay zeka modeli tanıtıldı', en: 'Next-generation Ecozyon ai-engine unveiled' },
+    title: { tr: '(Örnek) Yeni nesil Ecozyon yapay zeka modeli tanıtıldı', en: '(Sample) Next-generation Ecozyon ai-engine unveiled' },
     excerpt: {
-      tr: 'Daha düşük güç tüketimi ve yeni sensörlerle güncellenen Ecozyon yapay zeka modeli.',
-      en: 'Ecozyon ai-engine updated with lower power consumption and new sensors.'
+      tr: 'Örnek bülten: Daha düşük güç tüketimi ve yeni sensörlerle güncellenen Ecozyon yapay zeka modeli.',
+      en: 'Sample release: Ecozyon ai-engine updated with lower power consumption and new sensors.'
     },
     body: {
       tr: [

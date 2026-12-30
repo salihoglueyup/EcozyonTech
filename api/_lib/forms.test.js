@@ -152,7 +152,7 @@ describe('handle', () => {
     expect(r.status).toBe(405);
   });
   it('processes a valid POST end to end (demo mode)', async () => {
-    const r = await handle('newsletter', 'POST', { email: 'a@b.co' }, {});
+    const r = await handle('newsletter', 'POST', { email: 'a@b.co' }, { FORMS_DEMO: '1' });
     expect(r.status).toBe(200);
     expect(r.body.ok).toBe(true);
   });
@@ -160,10 +160,10 @@ describe('handle', () => {
     const body = { name: 'Ada', company: 'Acme', email: 'a@b.co' };
     // contact window allows 5 hits per minute
     for (let i = 0; i < 5; i++) {
-      const r = await handle('contact', 'POST', body, {}, '1.2.3.4');
+      const r = await handle('contact', 'POST', body, { FORMS_DEMO: '1' }, '1.2.3.4');
       expect(r.status).toBe(200);
     }
-    const blocked = await handle('contact', 'POST', body, {}, '1.2.3.4');
+    const blocked = await handle('contact', 'POST', body, { FORMS_DEMO: '1' }, '1.2.3.4');
     expect(blocked.status).toBe(429);
     expect(blocked.body.error).toBe('rate_limited');
   });

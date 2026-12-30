@@ -14,7 +14,7 @@ export default {
       },
       {
         "q": "Verilerim güvende mi?",
-        "a": "Evet. Tüm veriler uçtan uca şifrelenir, KVKK ve GDPR uyumludur. Ham verileri üçüncü taraflarla paylaşmıyoruz."
+        "a": "Formlara yazdıkların sana dönüş yapmak, abone olduysan bülten göndermek için saklanır; satılmaz, reklam için kullanılmaz. Siteyle bağlantın HTTPS ile şifrelenir. Ayrıntılar Yasal sayfasında."
       },
       {
         "q": "Ücretsiz plan ne kadar süreyle geçerli?",
@@ -39,7 +39,7 @@ export default {
       },
       {
         "q": "Is my data safe?",
-        "a": "Yes. All data is end-to-end encrypted and compliant with KVKK and GDPR. We never share raw data with third parties."
+        "a": "What you type into the forms is kept so the team can reply, or send you the newsletter if you subscribed; it is not sold or used for advertising. Your connection to the site is encrypted with HTTPS. Details are on the Legal page."
       },
       {
         "q": "How long is the free plan valid?",

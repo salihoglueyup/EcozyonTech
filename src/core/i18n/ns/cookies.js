@@ -2,13 +2,13 @@
 // dictionary; keep TR and EN keys in parity (enforced by the i18n test).
 export default {
   "tr": {
-    "text": "Bu site çalışmak için yalnızca temel çerez kullanır. Ayrıntılı bilgi için ",
+    "text": "Ecozyon ziyaretçilere kendi çerezini bırakmaz; tercihlerin tarayıcında saklanır. Ayrıntılı bilgi için ",
     "link": "gizlilik politikası",
     "accept": "Tamam",
     "saved": "Tercihler kaydedildi"
   },
   "en": {
-    "text": "This site uses only essential cookies. Details in our ",
+    "text": "Ecozyon does not set its own cookies for visitors; your preferences stay in your browser. Details in our ",
     "link": "privacy policy",
     "accept": "OK",
     "saved": "Preferences saved"

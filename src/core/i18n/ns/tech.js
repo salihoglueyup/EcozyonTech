@@ -11,7 +11,7 @@ export default {
       "desc": "Kullanıcı etkileşimlerinden ve API'lerden akan ham veriyi işleyerek kişiselleştirilmiş karbon tasarruf tavsiyeleri üretir.",
       "bullets": [
         "Gerçek zamanlı öneriler — sıfır gecikme",
-        "Uçtan uca şifreleme — güvenli veri işleme",
+        "HTTPS ile şifreli bağlantı",
         "Saatlik karbon bütçesi tahminleme modeli",
         "ESG uyumlu kurumsal raporlama API'si"
       ]
@@ -35,7 +35,7 @@ export default {
         },
         {
           "name": "Güvenlik Katmanı",
-          "note": "OAuth 2.0 ve uçtan uca şifreleme"
+          "note": "HTTPS ile şifreli bağlantı, imzalı oturum"
         }
       ],
       "hint": "Katmanları görmek için karta gel"
@@ -99,7 +99,7 @@ export default {
       "desc": "Raw signals from user interactions and APIs become personalized carbon-saving suggestions.",
       "bullets": [
         "Real-time processing — zero-latency suggestions",
-        "End-to-end encryption — secure data handling",
+        "Encrypted connection over HTTPS",
         "Hourly carbon-budget forecasting",
         "ESG-compliant enterprise reporting API"
       ]
@@ -123,7 +123,7 @@ export default {
         },
         {
           "name": "Security Layer",
-          "note": "OAuth 2.0 & End-to-end encryption"
+          "note": "Encrypted connection over HTTPS, signed sessions"
         }
       ],
       "hint": "Hover to inspect the layers"

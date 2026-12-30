@@ -6,8 +6,8 @@ export const API_INTRO = {
   baseUrl: 'https://ecozyon.tech',
   contentType: 'application/json',
   notes: {
-    tr: 'Tüm uçlar POST kabul eder ve JSON gövde bekler. Formlar IP başına oran sınırlamasına tabidir; gizli bir `company_website` honeypot alanı doldurulursa istek sessizce başarılı sayılır (bot koruması). Gizli anahtar gerekmez — demo modunda çalışır.',
-    en: 'All endpoints accept POST with a JSON body. Form endpoints are rate-limited per IP; filling the hidden `company_website` honeypot makes the request silently succeed (bot protection). No secret key required — runs in demo mode.',
+    tr: 'Tüm uçlar POST kabul eder ve JSON gövde bekler. Formlar IP başına oran sınırlamasına tabidir; gizli bir `company_website` honeypot alanı doldurulursa istek sessizce başarılı sayılır (bot koruması). Form ne kaydedilebilir ne de e-postayla iletilebilirse 503 döner.',
+    en: 'All endpoints accept POST with a JSON body. Form endpoints are rate-limited per IP; filling the hidden `company_website` honeypot makes the request silently succeed (bot protection). If a form can be neither saved nor emailed, the endpoint answers 503.',
   },
 };
 
@@ -28,6 +28,7 @@ export const ENDPOINTS = [
       { status: 200, label: { tr: 'Başarılı', en: 'Success' }, body: '{ "ok": true }' },
       { status: 422, label: { tr: 'Doğrulama hatası', en: 'Validation error' }, body: '{ "ok": false, "errors": { "email": "invalid" } }' },
       { status: 429, label: { tr: 'Oran sınırı', en: 'Rate limited' }, body: '{ "ok": false, "error": "rate_limited", "retryAfterMs": 42000 }' },
+      { status: 503, label: { tr: 'Kaydedilemedi', en: 'Not saved' }, body: '{ "ok": false, "error": "not_saved" }' },
     ],
     curl: `curl -X POST https://ecozyon.tech/api/contact \\
   -H "Content-Type: application/json" \\
@@ -45,6 +46,7 @@ export const ENDPOINTS = [
       { status: 200, label: { tr: 'Başarılı', en: 'Success' }, body: '{ "ok": true }' },
       { status: 422, label: { tr: 'Geçersiz e-posta', en: 'Invalid email' }, body: '{ "ok": false, "errors": { "email": "invalid" } }' },
       { status: 429, label: { tr: 'Oran sınırı', en: 'Rate limited' }, body: '{ "ok": false, "error": "rate_limited" }' },
+      { status: 503, label: { tr: 'Kaydedilemedi', en: 'Not saved' }, body: '{ "ok": false, "error": "not_saved" }' },
     ],
     curl: `curl -X POST https://ecozyon.tech/api/newsletter \\
   -H "Content-Type: application/json" \\
@@ -65,6 +67,7 @@ export const ENDPOINTS = [
       { status: 200, label: { tr: 'Başarılı', en: 'Success' }, body: '{ "ok": true }' },
       { status: 422, label: { tr: 'Doğrulama hatası', en: 'Validation error' }, body: '{ "ok": false, "errors": { "role": "required" } }' },
       { status: 429, label: { tr: 'Oran sınırı', en: 'Rate limited' }, body: '{ "ok": false, "error": "rate_limited" }' },
+      { status: 503, label: { tr: 'Kaydedilemedi', en: 'Not saved' }, body: '{ "ok": false, "error": "not_saved" }' },
     ],
     curl: `curl -X POST https://ecozyon.tech/api/apply \\
   -H "Content-Type: application/json" \\

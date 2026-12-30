@@ -10,9 +10,7 @@ export default function ImpactPage() {
   const { t, lang } = useApp();
   useDocumentMeta(
     meta.title[lang],
-    lang === 'tr'
-      ? "Ecozyon Tech'in dünya genelindeki pilot şehirleri ve karbon tasarrufu etki haritası."
-      : "Ecozyon Tech's worldwide pilot cities and carbon-savings impact map.",
+    meta.description[lang],
   );
   return (
     <div className="pt-10">
