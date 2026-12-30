@@ -129,12 +129,14 @@ export default defineConfig({
       // we can meaningfully act on.
       include: ['src/**/*.{js,jsx}', 'api/_lib/**/*.js'],
       thresholds: {
-        // Current: ~89% lines/stmts, ~78% branches, ~74% fns. Floors sit just
-        // below to lock in coverage and guard regressions; raise as tests grow.
-        lines: 88,
-        statements: 88,
-        functions: 70,
-        branches: 73,
+        // Vitest 5 maps V8 coverage onto the syntax tree, which counts more than
+        // Vitest 3 did: the same tests went from ~90% to ~83% lines. Current:
+        // ~83% lines, ~80% stmts, ~75% fns, ~70% branches. Floors sit just
+        // below to guard regressions; raise as tests grow.
+        lines: 82,
+        statements: 80,
+        functions: 74,
+        branches: 69,
       },
       exclude: [
         'src/**/*.test.{js,jsx}',
