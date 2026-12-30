@@ -36,13 +36,18 @@ export function slugify(s) {
 
 // ── Pure shaping / validation (no DB — fully unit-tested) ────────────────────
 
+// The driver reads a `date` column as midnight local time, so the day has to be
+// taken in local time too: in UTC it is the day before, east of Greenwich.
+const isoDay = (d) =>
+  [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+
 /** Map a DB row → a post object identical in shape to a static POSTS entry. */
 export function mapRow(row) {
   const date =
     typeof row.date === 'string'
       ? row.date.slice(0, 10)
       : row.date instanceof Date
-        ? row.date.toISOString().slice(0, 10)
+        ? isoDay(row.date)
         : '';
   return {
     id: row.id,

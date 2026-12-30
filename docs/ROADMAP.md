@@ -81,15 +81,15 @@ ekran okuyucu denenmedi. Bu yüzden "tüm hatalar" garantisi yoktur; Faz 16 yeni
 - **Bitti:** 8 PR kapalı ya da gerekçeli açık; `npm audit` 0.
 
 ## Faz 3 — Veritabanı testleri
-- [ ] **F3.1** 🟠 [K] SQL yalnız sahte istemciyle test ediliyor; hiçbir sorgu gerçek Postgres'te çalışmadı.
-- [ ] **F3.2** `@electric-sql/pglite` (yalnız dev). `src/test/pg.js`: `neon()` sahtesi
+- [x] **F3.1** 🟠 [K] SQL yalnız sahte istemciyle test ediliyor; hiçbir sorgu gerçek Postgres'te çalışmadı.
+- [x] **F3.2** `@electric-sql/pglite` (yalnız dev). `src/test/pg.js`: `neon()` sahtesi
   `async (s, ...v) => (await pg.sql(s, ...v)).rows`. Uygulama kodu değişmez.
-- [ ] **F3.3** `posts`, `jobs`: şema iki kez kurulabilir; ekle/oku/güncelle/sil; jsonb ve `date` dönüşümü.
-- [ ] **F3.4** `contacts`, `careers`: kayıt, durum, silme, `DATA_RETENTION_DAYS` temizliği.
-- [ ] **F3.5** `newsletter`: eski tabloya `confirmed_at` eklenmesi (mevcut abone onaylı kalır), bekleyen →
+- [x] **F3.3** `posts`, `jobs`: şema iki kez kurulabilir; ekle/oku/güncelle/sil; jsonb ve `date` dönüşümü.
+- [x] **F3.4** `contacts`, `careers`: kayıt, durum, silme, `DATA_RETENTION_DAYS` temizliği.
+- [x] **F3.5** `newsletter`: eski tabloya `confirmed_at` eklenmesi (mevcut abone onaylı kalır), bekleyen →
   onaylı, tekrar abonelik.
-- [ ] **F3.6** `login-attempts`, `admin-state`: pencere sınırı, eşzamanlı deneme, oturum iptali.
-- [ ] **F3.7** Bulunan hatalar `api/_lib/db/*.db.js`'te düzeltilir.
+- [x] **F3.6** `login-attempts`, `admin-state`: pencere sınırı, eşzamanlı deneme, oturum iptali.
+- [x] **F3.7** Bulunan hatalar `api/_lib/db/*.db.js`'te düzeltilir.
 - **Sınır:** PGlite Neon HTTP sürücüsü değildir (`bigint`/tarih dönüşü farklı olabilir) → F15.4.
 
 ## Faz 4 — Herkese açık API
