@@ -47,10 +47,10 @@ ekran okuyucu denenmedi. Bu yüzden "tüm hatalar" garantisi yoktur; Faz 16 yeni
 
 ## Faz 0 — Belge ve temizlik
 - [x] **F0.1** ⚪ Bu belgeyi `docs/ROADMAP.md` yap; `CLAUDE.md`'ye tek satır bağlantı koy.
-- [ ] **F0.2** ⚪ [K] `AGENTS.md`, `.agents/`, `.codex/` izlenmiyor. Kime ait olduklarını sor; ya commit
+- [x] **F0.2** ⚪ [K] `AGENTS.md`, `.agents/`, `.codex/` izlenmiyor. Kime ait olduklarını sor; ya commit
   edilir ya `.gitignore`'a girer. Sormadan dokunma.
 - [ ] **F0.3** ⚪ [K] Birleşmiş yerel/uzak dalları listele; silme için onay al.
-- [ ] **F0.4** ⚪ [?] `docs/01…15` ve `FULL-DOCUMENTATION.md` güvenlik değişikliklerinden (oturum, 2FA,
+- [ ] **F0.4** ⚪ [?] (diğer fazlardan sonra yapılacak) `docs/01…15` ve `FULL-DOCUMENTATION.md` güvenlik değişikliklerinden (oturum, 2FA,
   bülten onayı, CSP, logolar) önce yazılmış olabilir; kodla karşılaştır, eskiyen yerleri güncelle.
 - **Bitti:** belge `main`'de, `git status` temiz.
 
