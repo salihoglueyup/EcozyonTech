@@ -185,6 +185,7 @@ function Dashboard({ a, login, onLogout }) {
   const [posts, setPosts] = useState(null); 
   const [contacts, setContacts] = useState(null);
   const [careers, setCareers] = useState(null);
+  const [mailTicked, setMailTicked] = useState({}); // application id -> mail on next change
   const [newsletter, setNewsletter] = useState(null);
   const [jobs, setJobs] = useState(null);
   
@@ -234,6 +235,25 @@ function Dashboard({ a, login, onLogout }) {
       refreshData();
     } catch {
       /* network error: the list keeps showing the real state */
+    }
+  };
+
+  const updateApplication = async (id, status) => {
+    const notify = Boolean(mailTicked[id]);
+    setMailTicked((m) => ({ ...m, [id]: false }));
+    try {
+      const res = await fetch(`/api/admin/careers/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status, notify })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error('update_failed');
+      if (data.mailed === true) toast({ message: 'Adaya e-posta gönderildi.', type: 'success' });
+      if (data.mailed === false) toast({ message: 'Durum güncellendi ama e-posta gönderilemedi.', type: 'error' });
+      refreshData();
+    } catch {
+      toast({ message: 'Durum güncellenemedi.', type: 'error' });
     }
   };
 
@@ -439,9 +459,18 @@ function Dashboard({ a, login, onLogout }) {
                   <a href={`mailto:${c.email}`} className="text-[13px] text-cyan-600 dark:text-cyan-400 hover:underline">{c.email}</a>
                 </div>
                 <div className="text-right flex gap-3 text-[12px] items-center">
+                  <label className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300" title="Mülakat, İşe Alındı veya Reddedildi seçildiğinde gönderilir">
+                    <input
+                      type="checkbox"
+                      checked={Boolean(mailTicked[c.id])}
+                      onChange={(e) => setMailTicked((m) => ({ ...m, [c.id]: e.target.checked }))}
+                    />
+                    Adaya e-posta gönder
+                  </label>
                   <select 
+                    aria-label={`${c.name} başvuru durumu`}
                     value={c.status}
-                    onChange={(e) => updateStatus(c.id, 'careers', e.target.value)}
+                    onChange={(e) => updateApplication(c.id, e.target.value)}
                     className="text-xs bg-slate-100 dark:bg-slate-800 border-none rounded outline-none text-slate-600 dark:text-slate-300 px-2 py-1"
                   >
                     <option value="unread">Okunmadı</option>

@@ -281,7 +281,8 @@ keeps them succeeding locally).
 - **Auth**: `api/_lib/auth/session.js` — HMAC-signed (`SESSION_SECRET`) httpOnly
   cookie, **no JWT dep**. `api/_lib/auth/admin.auth.js` is a single-admin
   e-mail/password sign-in read from env (`ADMIN_EMAIL`, `ADMIN_PASSWORD` ≥12,
-  `SESSION_SECRET` ≥32), rate-limited. **Never add a fallback secret or
+  `SESSION_SECRET` ≥32), rate-limited
+  (shared `login_attempts` table when a database is set, else per instance). **Never add a fallback secret or
   hardcoded credential** — missing config must disable sign-in. Every admin
   handler gates on `requireAdmin`. `/admin` is a lazy route **intentionally
   not in ROUTES** → never prerendered, never in sitemap/nav, robots-disallowed.

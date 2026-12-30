@@ -205,6 +205,19 @@ const WINDOWS = {
 - Vercel'de birden fazla instance döndüğü için %100 garanti değildir
   (best-effort, trafi flood'u engeller)
 
+### Admin giriş sınırı
+
+15 dakikada IP başına en fazla 5 deneme. `DATABASE_URL` tanımlıysa denemeler
+`login_attempts` tablosunda tutulur (IP hash'lenir) ve sınır tüm instance'lar
+için geçerlidir; veritabanı yoksa veya hata verirse bellek içi sınır devreye
+girer.
+
+## Başvuru Durumu E-postası
+
+`PUT /api/admin/careers/:id` yalnızca `notify: true` gönderildiğinde adaya
+e-posta atar (`interview`, `hired`, `rejected`). Alıcı, istekten değil
+veritabanındaki başvurudan alınır; yanıttaki `mailed` sonucu bildirir.
+
 ## Honeypot Spam Koruması
 
 Görünmez `company_website` alanı — CSS ile gizlidir, gerçek kullanıcılar

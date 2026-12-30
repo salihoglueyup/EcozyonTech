@@ -60,7 +60,7 @@ export async function updateStatus(id, status, env = process.env) {
   if (!sql) return null;
   const rows = await sql`
     UPDATE job_applications SET status = ${status} WHERE id = ${id}
-    RETURNING id`;
+    RETURNING id, name, email, role`;
   return rows[0];
 }
 
