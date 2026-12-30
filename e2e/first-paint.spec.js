@@ -22,3 +22,14 @@ test('a page whose globe is off screen does not fetch the 3D library', async ({ 
   await page.waitForLoadState('networkidle');
   expect(fetched).toEqual([]);
 });
+
+test('every page arrives with exactly one main heading', () => {
+  const wrong = [];
+  for (const route of ['', 'services/', 'pricing/', 'contact/', 'press/', 'status/', 'integrations/', 'assessment/', ...ROUTES.map((r) => `${r}/`)]) {
+    let html;
+    try { html = readFileSync(`dist/${route}index.html`, 'utf8'); } catch { continue; }
+    const count = (html.match(/<h1[\s>]/g) || []).length;
+    if (count !== 1) wrong.push(`/${route}: ${count}`);
+  }
+  expect(wrong).toEqual([]);
+});
