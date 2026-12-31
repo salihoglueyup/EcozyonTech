@@ -1,5 +1,5 @@
 import { GRADIENTS } from '@/core/tokens';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Tag, RelatedRoutes, GlowOrb } from '@/shared/ui/primitives';
 import { GridPattern } from '@/shared/ui/GridPattern';
 import { Donut } from '@/shared/ui/charts';
@@ -56,30 +56,30 @@ export default function AssessmentPage() {
     }, 1500);
   };
 
+  // One answer per question: further input waits until the quiz has moved on.
+  const pending = useRef(null);
+  useEffect(() => () => clearTimeout(pending.current), []);
+
   const choose = useCallback((optId) => {
-    if (isAnalyzing || done) return;
-    
-    setAnswers((prev) => {
-      const newAnswers = { ...prev, [q.id]: optId };
-      
-      // Auto-advance after 400ms delay
-      setTimeout(() => {
-        if (step < TOTAL - 1) {
-          setStep((s) => s + 1);
-        } else if (isComplete(newAnswers)) {
-          completeAssessment(newAnswers);
-        }
-      }, 400);
-      
-      return newAnswers;
-    });
-  }, [step, q, isAnalyzing, done]);
+    if (isAnalyzing || done || pending.current) return;
+    const next = { ...answers, [q.id]: optId };
+    setAnswers(next);
+    // Auto-advance after 400ms delay
+    pending.current = setTimeout(() => {
+      pending.current = null;
+      if (step < TOTAL - 1) setStep(step + 1);
+      else if (isComplete(next)) completeAssessment(next);
+    }, 400);
+  }, [answers, step, q, isAnalyzing, done]);
 
   // Keyboard Navigation
   useEffect(() => {
     if (isAnalyzing || done) return;
 
     const handleKeyDown = (e) => {
+      // Not an answer: browser shortcuts, held keys, typing elsewhere.
+      if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+      if (e.target.closest?.('input,textarea,select,[role="dialog"],[contenteditable]')) return;
       const key = e.key.toLowerCase();
       if (KEYS.includes(key)) {
         const index = KEYS.indexOf(key);
@@ -94,6 +94,8 @@ export default function AssessmentPage() {
   }, [step, q, isAnalyzing, done, choose]);
 
   const restart = () => {
+    clearTimeout(pending.current);
+    pending.current = null;
     setAnswers({});
     setStep(0);
     setDone(false);

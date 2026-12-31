@@ -125,6 +125,11 @@ export default function CommandPalette({ initialOpen = false }) {
     [navigate, close],
   );
 
+  // The list scrolls on its own, so keep the highlighted row in sight.
+  useEffect(() => {
+    if (open) document.getElementById(`${listId}-${active}`)?.scrollIntoView?.({ block: 'nearest' });
+  }, [open, active, listId]);
+
   // Global open/close shortcut (⌘K / Ctrl+K) + a custom event so UI affordances
   // (e.g. the navbar button) can open the palette without lifting state.
   useEffect(() => {

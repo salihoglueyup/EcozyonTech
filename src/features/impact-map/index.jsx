@@ -10,6 +10,7 @@ import { CITIES } from '@/core/data/cities';
 import { caseByCity } from '@/core/data/cases';
 import { WorldGlobe } from '@/shared/3d/LazyGlobes';
 import { useApp } from '@/app/providers/AppProvider';
+import { fold } from '@/core/lib/fold';
 
 function ImpactMap({ t }) {
   const m = t.impactMap;
@@ -33,8 +34,8 @@ function ImpactMap({ t }) {
 
   const filtered = useMemo(() => {
     if (!search.trim()) return [];
-    const q = search.toLowerCase();
-    return cities.filter((c) => c.name.toLowerCase().includes(q) || c.country.toLowerCase().includes(q)).slice(0, 8);
+    const q = fold(search.trim());
+    return cities.filter((c) => fold(c.name).includes(q) || fold(c.country).includes(q)).slice(0, 8);
   }, [search, cities]);
 
   // Active stats with time filter

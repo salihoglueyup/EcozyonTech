@@ -1,3 +1,5 @@
+import { fold } from '../lib/fold.js';
+
 // Help-center FAQ entries — the single source for both the standalone /help
 // page and the curated FAQ section on /services. Each entry has a stable id
 // (the deep-link anchor), a category, a bilingual question/answer, a `featured`
@@ -199,11 +201,11 @@ export function filterByCategory(entries, categoryId) {
 // active language. Empty query returns the list unchanged so it composes with
 // filterByCategory (AND semantics).
 export function searchHelp(entries, query, lang = 'tr') {
-  const q = String(query ?? '').trim().toLowerCase();
+  const q = fold(String(query ?? '').trim());
   if (!q) return entries;
   return entries.filter((e) => {
-    const hay = [e.q?.[lang], e.a?.[lang], e.category?.[lang]].filter(Boolean).join(' ').toLowerCase();
-    return hay.includes(q);
+    const hay = [e.q?.[lang], e.a?.[lang], e.category?.[lang]].filter(Boolean).join(' ');
+    return fold(hay).includes(q);
   });
 }
 
