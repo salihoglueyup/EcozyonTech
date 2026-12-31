@@ -12,6 +12,13 @@ export const SITE = {
     'Ecozyon Tech turns individual and corporate sustainability into measurable, practical habits with wearable technology and smart AI.',
 };
 
+// A page title for a headline of any length: the brand is added only while the
+// whole still fits what a search result shows.
+export function pageTitle(headline) {
+  const branded = `${headline} — ${SITE.name}`;
+  return branded.length > 70 ? headline : branded;
+}
+
 // Route → page metadata.
 //  - `group`: information-architecture bucket. Drives the navbar mega-menu,
 //    the footer columns and the sitemap — all derived from one place.

@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 import { stampServiceWorker } from './stamp-sw.mjs';
-import { ROUTES, SITE, routeByKey } from '../src/core/config/site.js';
+import { ROUTES, SITE, routeByKey, pageTitle } from '../src/core/config/site.js';
 import { POSTS, postTags, tagSlug } from '../src/core/data/posts.js';
 import { listPublished, listDraftSlugs, dedupBySlug } from '../api/_lib/db/posts.db.js';
 import { CASES } from '../src/core/data/cases.js';
@@ -108,7 +108,7 @@ function routesFor(lang) {
   for (const p of BLOG_POSTS) {
     routes.push({
       path: `/blog/${p.slug}`,
-      title: `${p.title[lang]} — Ecozyon Tech`,
+      title: pageTitle(p.title[lang]),
       desc: p.excerpt[lang],
       lastmod: p.date || today,
       post: p, // carry the post so we can emit BlogPosting JSON-LD

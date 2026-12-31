@@ -212,7 +212,7 @@ Hepsi [K]: tıklanınca hiçbir şey yapmıyor. Her biri için karar: **bağla**
   `/blog/:slug`).
 - [x] **F12.4** ⚪ [D] Olmayan dosya istekleri de (ör. eksik görsel) 200 HTML dönüyor — F12.3 ile çözülür.
 - [x] **F12.5** ⚪ [?] `feed.xml` İngilizce sürümü; DB yazıları feed ve sitemap'te mi.
-- [ ] **F12.6** ⚪ Zengin sonuç testi (JSON-LD), başlık/açıklama uzunlukları.
+- [x] **F12.6** ⚪ Zengin sonuç testi (JSON-LD), başlık/açıklama uzunlukları. _Otomatik: `e2e/seo.spec.js`. Google'ın zengin sonuç aracı henüz denenmedi._
 - **Not:** büyük iş; kendi planı yazılsın (router ve hydration riski).
 
 ## Faz 13 — Performans

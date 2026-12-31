@@ -7,7 +7,7 @@ import { useDocumentMeta } from '@/core/hooks/useDocumentMeta';
 import { postBySlug, readingTime, relatedPosts, postNeighbors, tagSlug } from '@/core/data/posts';
 import { useAllPosts } from '@/core/hooks/useAllPosts';
 import { glossaryByIds } from '@/core/data/glossary';
-import { SITE } from '@/core/config/site';
+import { SITE, pageTitle } from '@/core/config/site';
 import { toLang } from '@/core/lib/langPath';
 import { shareLinks } from '@/core/lib/share';
 import { recordRecent } from '@/core/lib/recents';
@@ -30,7 +30,7 @@ export default function BlogPostPage() {
   const post = postBySlug(slug, allPosts);
 
   useDocumentMeta(
-    post ? `${post.title[lang]} — Ecozyon Tech` : 'Yazı bulunamadı — Ecozyon Tech',
+    post ? pageTitle(post.title[lang]) : 'Yazı bulunamadı — Ecozyon Tech',
     post ? post.excerpt[lang] : undefined,
   );
 
