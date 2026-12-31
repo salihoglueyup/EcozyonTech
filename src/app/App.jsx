@@ -1,10 +1,10 @@
-import { BrowserRouter } from 'react-router-dom';
+import LocalizedRouter from './LocalizedRouter';
 import AppShell from './AppShell';
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <LocalizedRouter>
       <AppShell />
-    </BrowserRouter>
+    </LocalizedRouter>
   );
 }

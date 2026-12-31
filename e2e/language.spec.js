@@ -28,6 +28,9 @@ async function foreign(page, lang) {
   });
 }
 
+// The address carries the language.
+const at = (lang, route) => (lang === 'en' ? `/en${route === '/' ? '' : route}` : route);
+
 async function visit(page, route) {
   await page.goto(route);
   await page.waitForLoadState('networkidle');
@@ -38,25 +41,24 @@ async function visit(page, route) {
 for (const lang of ['tr', 'en']) {
   test.describe(`in ${lang}`, () => {
     test.beforeEach(async ({ page }) => {
-      await page.addInitScript((l) => {
-        localStorage.setItem('ecozyon.prefs', JSON.stringify({ lang: l }));
+      await page.addInitScript(() => {
         localStorage.setItem('ecozyon.tour', 'done');
         localStorage.setItem('ecozyon.cookies.ack', '1');
-      }, lang);
+      });
     });
 
     test('every page keeps to it', async ({ page }) => {
       test.setTimeout(90_000);
       const found = [];
       for (const route of ROUTES) {
-        await visit(page, route);
+        await visit(page, at(lang, route));
         found.push(...(await foreign(page, lang)).map((line) => `${route}: ${line}`));
       }
       expect([...new Set(found)]).toEqual([]);
     });
 
     test('so do the other views of the sample dashboard', async ({ page }) => {
-      await visit(page, '/services');
+      await visit(page, at(lang, '/services'));
       const found = [];
       for (const view of lang === 'tr' ? ['Cihazlar', 'İçgörüler'] : ['Devices', 'Insights']) {
         await page.getByRole('button', { name: view, exact: true }).click();

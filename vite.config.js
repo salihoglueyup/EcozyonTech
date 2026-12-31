@@ -89,12 +89,18 @@ function apiMiddleware(req, res, next) {
 // host instead (see scripts/static-routes.mjs).
 function hostRoutes({ root, build }) {
   const dist = `${root}/${build.outDir}`
-  const { rewrites } = JSON.parse(readFileSync(`${root}/vercel.json`, 'utf8'))
+  const { rewrites, redirects } = JSON.parse(readFileSync(`${root}/vercel.json`, 'utf8'))
   const exists = (file) => existsSync(dist + file) && statSync(dist + file).isFile()
   return (req, res, next) => {
     const url = new URL(req.url, 'http://localhost')
     if (url.pathname.startsWith('/api/')) return next()
-    const { file, status } = resolveStatic(decodeURIComponent(url.pathname), { exists, rewrites })
+    const { file, status, location } = resolveStatic(decodeURIComponent(url.pathname), {
+      exists, rewrites, redirects, query: url.searchParams,
+    })
+    if (location) {
+      res.writeHead(status, { Location: encodeURI(location) + url.search })
+      return res.end()
+    }
     if (status === 200) {
       req.url = file + url.search
       return next()

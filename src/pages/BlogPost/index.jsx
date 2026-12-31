@@ -8,6 +8,7 @@ import { postBySlug, readingTime, relatedPosts, postNeighbors, tagSlug } from '@
 import { useAllPosts } from '@/core/hooks/useAllPosts';
 import { glossaryByIds } from '@/core/data/glossary';
 import { SITE } from '@/core/config/site';
+import { toLang } from '@/core/lib/langPath';
 import { shareLinks } from '@/core/lib/share';
 import { recordRecent } from '@/core/lib/recents';
 import { isSaved, readSaved, toggleSavedSlug } from '@/core/lib/saved';
@@ -196,7 +197,7 @@ function ShareBar({ post, lang, t }) {
   const [copied, setCopied] = useState(false);
   const [saved, setSaved] = useState(false);
   const toast = useToast();
-  const url = `${SITE.url}/blog/${post.slug}`;
+  const url = SITE.url + toLang(`/blog/${post.slug}`, lang);
   const links = shareLinks(url, post.title[lang]);
 
   // Reflect saved state after mount (localStorage is client-only).

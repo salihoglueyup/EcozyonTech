@@ -91,9 +91,11 @@ Routes: `/` `/services` `/impact` `/about` `/contact` + `*` → real NotFound pa
   picks per route: BlogPosting (real Person byline + tag keywords) on posts,
   DefinedTermSet on /glossary, CollectionPage+ItemList on the blog/cases/
   integrations indexes, Product+FAQPage on /pricing, FAQPage on /help, plus a
-  BreadcrumbList. TR/EN/x-default **hreflang** in the `<head>` *and* the
-  sitemap (`?lang=en` alt renders English — AppProvider reads `?lang=`
-  post-mount). Visible `<Breadcrumbs>` on deep content pages. Pricing data
+  BreadcrumbList. Every page is prerendered twice: Turkish at the bare address,
+  English under `/en` (`core/lib/langPath.js`). TR/EN/x-default **hreflang** in the
+  `<head>` and the sitemap name both; `?lang=en` redirects to `/en` (vercel.json).
+  The address decides the language (`app/LocalizedRouter.jsx` sets the router
+  `basename`, so `Link`s need no prefix; absolute share URLs use `toLang`). Visible `<Breadcrumbs>` on deep content pages. Pricing data
   lives in
   `src/core/data/pricing.js` (page + prerender share it).
 - **telemetry**: cookieless `track(name, props)` in `src/core/lib/telemetry.js`
@@ -143,7 +145,7 @@ prerender**: `npm run build` = client build → SSR build of
   which **resolves all Suspense** (lazy pages + globes) so emitted HTML is
   complete and indexable. Effects (Three.js, scroll) only run on the
   hydrated client.
-- `App.jsx` (client) = `BrowserRouter > AppShell`; `entry-server` =
+- `App.jsx` (client) = `LocalizedRouter > AppShell`; `entry-server` =
   `StaticRouter > AppShell`. `AppShell` = providers + routes (router-agnostic).
 - `main.jsx`: `hydrateRoot` if `#root` has children (prod), else `createRoot`
   (dev).

@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from 'react';
 import { ECO_I18N } from '@/core/i18n/dictionary';
 import { BRAND } from '@/core/tokens';
+import { UrlLangContext } from '@/app/urlLang';
 
 // ── Design tokens (moved out of the old monolithic app.jsx) ─────────────────
 const DEFAULTS = {
@@ -53,15 +54,7 @@ export function AppProvider({ children }) {
     // Intentional one-time post-hydration sync: applying persisted prefs
     // here (not in the initializer) is what keeps server HTML and the
     // client's first render identical. Single set, not a cascade.
-    let next = loadPrefs();
-    // A `?lang=tr|en` query param overrides the saved language — this is what
-    // makes the prerendered hreflang EN alternate (…?lang=en) render English.
-    try {
-      const q = new URLSearchParams(window.location.search).get('lang');
-      if (q === 'tr' || q === 'en') next = { ...next, lang: q };
-    } catch {
-      /* no URL access — keep saved/defaults */
-    }
+    const next = loadPrefs();
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (next !== DEFAULTS) setPrefs(next);
   }, []);
@@ -82,7 +75,9 @@ export function AppProvider({ children }) {
     });
   }, []);
 
-  const lang = prefs.lang;
+  // On the public site the address decides the language, from the first render.
+  const urlLang = useContext(UrlLangContext);
+  const lang = urlLang?.lang ?? prefs.lang;
   const dict = ECO_I18N[lang] || ECO_I18N.tr;
   const accents = ACCENT_PALETTES[prefs.accentMix] || ACCENT_PALETTES['cyan-emerald'];
   const isDark = prefs.theme === 'dark';
@@ -106,7 +101,10 @@ export function AppProvider({ children }) {
       prefs,
       setTweak,
       lang,
-      setLang: (v) => setTweak('lang', v),
+      setLang: (v) => {
+        setTweak('lang', v);
+        urlLang?.switchTo?.(v);
+      },
       theme: prefs.theme,
       setTheme: (v, e) => {
         if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -156,7 +154,7 @@ export function AppProvider({ children }) {
       isDark,
       bgColor,
     }),
-    [prefs, setTweak, lang, dict, accents, isDark, bgColor],
+    [prefs, setTweak, lang, urlLang, dict, accents, isDark, bgColor],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
