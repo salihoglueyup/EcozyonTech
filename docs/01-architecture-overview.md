@@ -26,7 +26,7 @@
 | UI Framework | React | 19.2.6 | Automatic JSX runtime, `prerenderToNodeStream` |
 | Build Tool | Vite | 8.0.13 | Dev server + HMR + SSR build |
 | CSS | Tailwind CSS | 3.4.19 | `darkMode: 'class'`, token-driven |
-| Routing | React Router | 7.15.1 | `BrowserRouter` (client) / `StaticRouter` (SSR) |
+| Routing | React Router | 7.15.1 | `LocalizedRouter` (client) / `StaticRouter` (SSR) |
 | 3D | Three.js | r184 | İki globe: EcoGlobe (dekoratif) + WorldGlobe (veri) |
 | Backend | Vercel Serverless | — | `/api/*` fonksiyonları, dev middleware ile lokal çalışır |
 | Database | Neon Postgres | — | `@neondatabase/serverless`, DB-optional mimari |
@@ -111,7 +111,7 @@ ecozyon-tech/
 │
 ├── src/
 │   ├── app/                      # Composition root
-│   │   ├── App.jsx               # BrowserRouter > AppShell
+│   │   ├── App.jsx               # LocalizedRouter > AppShell
 │   │   ├── AppShell.jsx          # AppProvider > ToastProvider > CustomCursor > AppRoutes
 │   │   ├── router.jsx            # Route elements (lazy + Suspense)
 │   │   ├── routes.js             # path → lazy import thunk tablosu
@@ -213,7 +213,7 @@ ecozyon-tech/
 ```mermaid
 flowchart LR
     subgraph Client["Tarayıcı"]
-        A[main.jsx] --> B[App.jsx<br/>BrowserRouter]
+        A[main.jsx] --> B[App.jsx<br/>LocalizedRouter]
         B --> C[AppShell.jsx]
         C --> D[AppProvider<br/>State + i18n + Theme]
         C --> E[ToastProvider]

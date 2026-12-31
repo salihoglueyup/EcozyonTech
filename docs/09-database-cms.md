@@ -162,7 +162,7 @@ DB verileri mount-sonrası `useAllPosts()` hook'u ile gelir — hidrasyon uyumsu
 
 ### Deploy Hook
 
-Bir post yayınlandığında `DEPLOY_HOOK_URL`'ye POST yapılır → Vercel rebuild
+Bir post yayınlandığında, silindiğinde ya da yayından kaldırıldığında `DEPLOY_HOOK_URL`'ye POST yapılır → Vercel rebuild
 tetiklenir → yeni post statik HTML'e bake edilir.
 
 ## Oturum Yönetimi (Session)
@@ -189,6 +189,11 @@ okunur, repoda tutulmaz:
 | `ADMIN_EMAIL` | Zorunlu |
 | `ADMIN_PASSWORD` | En az 12 karakter |
 | `SESSION_SECRET` | En az 32 karakter, rastgele |
+| `ADMIN_TOTP_SECRET` | İsteğe bağlı; tanımlıysa girişte 6 haneli kod da istenir |
+
+Oturum, şifreye ve TOTP anahtarına bağlıdır: biri değişince eski çerezler
+geçersiz olur. Veritabanı varsa çıkış yapmak oturumun tüm kopyalarını bitirir.
+Yönetici uçları başka kaynaktan gelen yazma isteklerini reddeder.
 
 Biri eksik veya zayıfsa giriş kapalıdır (503). IP başına 15 dakikada 5 deneme
 sınırı vardır (429).

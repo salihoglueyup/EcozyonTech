@@ -217,27 +217,29 @@ CI pipeline'da çalışır — eksik key varsa build kırılır.
 
 ## Hreflang ve Dil Değiştirme
 
-### URL-based Dil Override
+### Dili adres belirler
 
-`?lang=en` query parametresi, kaydedilmiş dili geçersiz kılar:
+Türkçe sayfalar kök adreste, İngilizce ikizleri `/en` altındadır
+(`src/core/lib/langPath.js`: `langOf`, `toLang`). `src/app/LocalizedRouter.jsx`
+yönlendiricinin `basename` değerini adresten türetir; bu yüzden `Link` ve
+`navigate` çağrıları önek gerektirmez. Kayıtlı tercih bir Türkçe adresi
+İngilizceye çevirmez. TR/EN düğmesi sayfayı yeniden yüklemeden ikiz adrese
+geçer. Eski `?lang=en` adresleri `/en`'e kalıcı yönlenir (`vercel.json`).
 
-```javascript
-// AppProvider useEffect (hidrasyon sonrası)
-const q = new URLSearchParams(window.location.search).get('lang');
-if (q === 'tr' || q === 'en') next = { ...next, lang: q };
-```
+Mutlak paylaşım bağlantıları `SITE.url + toLang(yol, lang)` ile kurulur.
 
 ### Hreflang Etiketleri
 
-Prerender, her route için TR/EN/x-default hreflang etiketleri yazar:
+Her iki dildeki sayfa da iki adresi birden bildirir:
 
 ```html
-<link rel="alternate" hreflang="tr" href="https://ecozyon.tech/services" />
-<link rel="alternate" hreflang="en" href="https://ecozyon.tech/services?lang=en" />
-<link rel="alternate" hreflang="x-default" href="https://ecozyon.tech/services" />
+<link rel="alternate" hreflang="tr" href="https://ecozyon-tech.vercel.app/services" />
+<link rel="alternate" hreflang="en" href="https://ecozyon-tech.vercel.app/en/services" />
+<link rel="alternate" hreflang="x-default" href="https://ecozyon-tech.vercel.app/services" />
 ```
 
 Aynı yapı `sitemap.xml`'de de tekrarlanır.
+
 
 ---
 

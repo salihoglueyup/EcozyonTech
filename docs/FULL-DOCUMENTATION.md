@@ -3,7 +3,7 @@
 > Bu dosya, projenin tüm teknik dokümantasyonunu tek bir yerde birleştirir.
 > Her bölüm ayrı bir doküman olarak da `docs/` klasöründe mevcuttur.
 
-**Toplam:** 15 bölüm · ~4400 satır · ~133 KB
+**Toplam:** 15 bölüm · ~4400 satır · ~135 KB
 
 ---
 
@@ -57,7 +57,7 @@
 | UI Framework | React | 19.2.6 | Automatic JSX runtime, `prerenderToNodeStream` |
 | Build Tool | Vite | 8.0.13 | Dev server + HMR + SSR build |
 | CSS | Tailwind CSS | 3.4.19 | `darkMode: 'class'`, token-driven |
-| Routing | React Router | 7.15.1 | `BrowserRouter` (client) / `StaticRouter` (SSR) |
+| Routing | React Router | 7.15.1 | `LocalizedRouter` (client) / `StaticRouter` (SSR) |
 | 3D | Three.js | r184 | İki globe: EcoGlobe (dekoratif) + WorldGlobe (veri) |
 | Backend | Vercel Serverless | — | `/api/*` fonksiyonları, dev middleware ile lokal çalışır |
 | Database | Neon Postgres | — | `@neondatabase/serverless`, DB-optional mimari |
@@ -142,7 +142,7 @@ ecozyon-tech/
 │
 ├── src/
 │   ├── app/                      # Composition root
-│   │   ├── App.jsx               # BrowserRouter > AppShell
+│   │   ├── App.jsx               # LocalizedRouter > AppShell
 │   │   ├── AppShell.jsx          # AppProvider > ToastProvider > CustomCursor > AppRoutes
 │   │   ├── router.jsx            # Route elements (lazy + Suspense)
 │   │   ├── routes.js             # path → lazy import thunk tablosu
@@ -244,7 +244,7 @@ ecozyon-tech/
 ```mermaid
 flowchart LR
     subgraph Client["Tarayıcı"]
-        A[main.jsx] --> B[App.jsx<br/>BrowserRouter]
+        A[main.jsx] --> B[App.jsx<br/>LocalizedRouter]
         B --> C[AppShell.jsx]
         C --> D[AppProvider<br/>State + i18n + Theme]
         C --> E[ToastProvider]
@@ -342,7 +342,6 @@ Vite'ın `manualChunks` yapılandırması:
 - [05 — Design Tokens](./05-design-tokens.md)
 - [10 — SEO & Prerender](./10-seo-prerender.md)
 - [12 — CI/CD & Deployment](./12-ci-cd-deployment.md)
-
 
 ---
 
@@ -607,7 +606,6 @@ aktifse prefetch devre dışı kalır — kullanıcının bant genişliğine say
 - [10 — SEO & Prerender](./10-seo-prerender.md)
 - [14 — Accessibility](./14-accessibility.md)
 
-
 ---
 
 # 03 — State Yönetimi (State Management)
@@ -671,7 +669,7 @@ export function AppProvider({ children }) {
 
 ```
 App.jsx
-└── BrowserRouter
+└── LocalizedRouter
     └── AppShell.jsx
         └── AppProvider          ← TÜM state burada
             └── ToastProvider
@@ -924,7 +922,6 @@ Ek olarak `<html>` elementine:
 - [05 — Design Tokens](./05-design-tokens.md)
 - [06 — UI Components](./06-ui-components.md)
 
-
 ---
 
 # 04 — Uluslararasılaştırma (Internationalization — i18n)
@@ -1146,27 +1143,29 @@ CI pipeline'da çalışır — eksik key varsa build kırılır.
 
 ## Hreflang ve Dil Değiştirme
 
-### URL-based Dil Override
+### Dili adres belirler
 
-`?lang=en` query parametresi, kaydedilmiş dili geçersiz kılar:
+Türkçe sayfalar kök adreste, İngilizce ikizleri `/en` altındadır
+(`src/core/lib/langPath.js`: `langOf`, `toLang`). `src/app/LocalizedRouter.jsx`
+yönlendiricinin `basename` değerini adresten türetir; bu yüzden `Link` ve
+`navigate` çağrıları önek gerektirmez. Kayıtlı tercih bir Türkçe adresi
+İngilizceye çevirmez. TR/EN düğmesi sayfayı yeniden yüklemeden ikiz adrese
+geçer. Eski `?lang=en` adresleri `/en`'e kalıcı yönlenir (`vercel.json`).
 
-```javascript
-// AppProvider useEffect (hidrasyon sonrası)
-const q = new URLSearchParams(window.location.search).get('lang');
-if (q === 'tr' || q === 'en') next = { ...next, lang: q };
-```
+Mutlak paylaşım bağlantıları `SITE.url + toLang(yol, lang)` ile kurulur.
 
 ### Hreflang Etiketleri
 
-Prerender, her route için TR/EN/x-default hreflang etiketleri yazar:
+Her iki dildeki sayfa da iki adresi birden bildirir:
 
 ```html
-<link rel="alternate" hreflang="tr" href="https://ecozyon.tech/services" />
-<link rel="alternate" hreflang="en" href="https://ecozyon.tech/services?lang=en" />
-<link rel="alternate" hreflang="x-default" href="https://ecozyon.tech/services" />
+<link rel="alternate" hreflang="tr" href="https://ecozyon-tech.vercel.app/services" />
+<link rel="alternate" hreflang="en" href="https://ecozyon-tech.vercel.app/en/services" />
+<link rel="alternate" hreflang="x-default" href="https://ecozyon-tech.vercel.app/services" />
 ```
 
 Aynı yapı `sitemap.xml`'de de tekrarlanır.
+
 
 ---
 
@@ -1175,7 +1174,6 @@ Aynı yapı `sitemap.xml`'de de tekrarlanır.
 - [03 — State Management](./03-state-management.md)
 - [10 — SEO & Prerender](./10-seo-prerender.md)
 - [11 — Testing Strategy](./11-testing-strategy.md)
-
 
 ---
 
@@ -1412,7 +1410,6 @@ flowchart TD
 - [03 — State Management](./03-state-management.md)
 - [06 — UI Components](./06-ui-components.md)
 - [07 — 3D Globe Engine](./07-3d-globe-engine.md)
-
 
 ---
 
@@ -1779,7 +1776,6 @@ CommandPalette komut tanımları ve navigasyon aksiyonları.
 - [14 — Accessibility](./14-accessibility.md)
 - [15 — Search & Command Palette](./15-search-and-command-palette.md)
 
-
 ---
 
 # 07 — 3D Globe Engine
@@ -2131,7 +2127,6 @@ Gelecekteki 3D çalışmaları için korunması gereken kurallar:
 - [05 — Design Tokens](./05-design-tokens.md)
 - [14 — Accessibility](./14-accessibility.md)
 
-
 ---
 
 # 08 — Backend API ve Serverless Fonksiyonlar
@@ -2190,9 +2185,14 @@ dev middleware tarafından çağrılır. Bu sayede:
 | GET | `/api/admin/me` | `handleMe(...)` | Oturum kontrolü |
 | POST | `/api/admin/logout` | `handleLogout()` | Çıkış |
 | GET/POST | `/api/admin/posts` | `handleAdminPosts(...)` | Post listele / oluştur |
-| GET/PUT/DELETE | `/api/admin/posts/:slug` | `handleAdminPost(...)` | Post oku / güncelle / sil |
+| GET/PUT/DELETE | `/api/admin/posts/:id` | `handleAdminPost(...)` | Post oku / güncelle / sil |
 | GET | `/api/admin/contacts` | `handleAdminContacts(...)` | İletişim kayıtları listesi |
 | DELETE | `/api/admin/contacts/:id` | `handleAdminContacts(...)` | İletişim kaydı sil |
+| PUT | `/api/admin/contacts/:id` | `handleAdminContacts(...)` | Durum güncelle |
+| POST | `/api/admin/contacts/:id/reply` | `handleAdminContacts(...)` | Mesaja yanıt gönder |
+| PUT | `/api/admin/careers/:id` | `handleAdminCareers(...)` | Başvuru durumu |
+| POST | `/api/admin/newsletter/broadcast` | `handleAdminNewsletter(...)` | Bülten gönder |
+| GET/POST/PUT/DELETE | `/api/admin/jobs[/:id]` | `handleAdminJobs(...)` | İş ilanları |
 | GET | `/api/admin/careers` | `handleAdminCareers(...)` | Başvuru listesi |
 | DELETE | `/api/admin/careers/:id` | `handleAdminCareers(...)` | Başvuru sil |
 | GET | `/api/admin/newsletter` | `handleAdminNewsletter(...)` | Abone listesi |
@@ -2341,6 +2341,19 @@ const WINDOWS = {
 - Vercel'de birden fazla instance döndüğü için %100 garanti değildir
   (best-effort, trafi flood'u engeller)
 
+### Admin giriş sınırı
+
+15 dakikada IP başına en fazla 5 deneme. `DATABASE_URL` tanımlıysa denemeler
+`login_attempts` tablosunda tutulur (IP hash'lenir) ve sınır tüm instance'lar
+için geçerlidir; veritabanı yoksa veya hata verirse bellek içi sınır devreye
+girer.
+
+## Başvuru Durumu E-postası
+
+`PUT /api/admin/careers/:id` yalnızca `notify: true` gönderildiğinde adaya
+e-posta atar (`interview`, `hired`, `rejected`). Alıcı, istekten değil
+veritabanındaki başvurudan alınır; yanıttaki `mailed` sonucu bildirir.
+
 ## Honeypot Spam Koruması
 
 Görünmez `company_website` alanı — CSS ile gizlidir, gerçek kullanıcılar
@@ -2436,6 +2449,8 @@ Tüm değişkenler **opsiyoneldir** — hiçbiri olmadan site açılır, ama for
 | `SESSION_SECRET` | HMAC session key (≥32 karakter) | Admin girişi kapalı |
 | `ADMIN_EMAIL` | Admin e-postası | Admin girişi kapalı |
 | `ADMIN_PASSWORD` | Admin şifresi (≥12 karakter) | Admin girişi kapalı |
+| `ADMIN_TOTP_SECRET` | İki adımlı giriş anahtarı | Yalnız şifre |
+| `DATA_RETENTION_DAYS` | Eski mesaj ve başvuruları kalıcı siler | Saklanır |
 | `DEPLOY_HOOK_URL` | Vercel deploy hook | Yeniden build tetiklenmez |
 | `LINKEDIN_ACCESS_TOKEN` | LinkedIn UGC Posts API | Demo ack |
 | `LINKEDIN_AUTHOR_URN` | LinkedIn author URN | Demo ack |
@@ -2448,6 +2463,19 @@ Tüm değişkenler **opsiyoneldir** — hiçbiri olmadan site açılır, ama for
 - [12 — CI/CD & Deployment](./12-ci-cd-deployment.md)
 - [11 — Testing Strategy](./11-testing-strategy.md)
 
+## Bülten onayı
+
+`DATABASE_URL`, `RESEND_API_KEY`, `CONTACT_FROM` ve `SESSION_SECRET` birlikte
+tanımlıysa kayıt çift onaylıdır: adres, e-postadaki bağlantıdaki düğmeye
+basılana kadar (`/api/newsletter?confirm=<token>`) gönderim almaz.
+
+## Newsletter unsubscribe
+
+`GET /api/newsletter?unsubscribe=<token>` shows a confirmation page; `POST` to the
+same URL removes the address. The token is the address plus an HMAC keyed by
+`SESSION_SECRET`, and each broadcast email carries its own link. `SITE_URL`
+overrides the origin used in that link. A broadcast counts only the batches the
+mail service accepted, and answers 502 when none were.
 
 ---
 
@@ -2615,7 +2643,7 @@ DB verileri mount-sonrası `useAllPosts()` hook'u ile gelir — hidrasyon uyumsu
 
 ### Deploy Hook
 
-Bir post yayınlandığında `DEPLOY_HOOK_URL`'ye POST yapılır → Vercel rebuild
+Bir post yayınlandığında, silindiğinde ya da yayından kaldırıldığında `DEPLOY_HOOK_URL`'ye POST yapılır → Vercel rebuild
 tetiklenir → yeni post statik HTML'e bake edilir.
 
 ## Oturum Yönetimi (Session)
@@ -2642,6 +2670,11 @@ okunur, repoda tutulmaz:
 | `ADMIN_EMAIL` | Zorunlu |
 | `ADMIN_PASSWORD` | En az 12 karakter |
 | `SESSION_SECRET` | En az 32 karakter, rastgele |
+| `ADMIN_TOTP_SECRET` | İsteğe bağlı; tanımlıysa girişte 6 haneli kod da istenir |
+
+Oturum, şifreye ve TOTP anahtarına bağlıdır: biri değişince eski çerezler
+geçersiz olur. Veritabanı varsa çıkış yapmak oturumun tüm kopyalarını bitirir.
+Yönetici uçları başka kaynaktan gelen yazma isteklerini reddeder.
 
 Biri eksik veya zayıfsa giriş kapalıdır (503). IP başına 15 dakikada 5 deneme
 sınırı vardır (429).
@@ -2728,7 +2761,6 @@ flowchart TD
 - [08 — Backend API](./08-backend-api.md)
 - [10 — SEO & Prerender](./10-seo-prerender.md)
 - [12 — CI/CD & Deployment](./12-ci-cd-deployment.md)
-
 
 ---
 
@@ -2845,24 +2877,24 @@ Her route için `headFor()` fonksiyonu şu etiketleri üretir:
 
 ```html
 <!-- Canonical URL -->
-<link rel="canonical" href="https://ecozyon.tech/services" />
+<link rel="canonical" href="https://ecozyon-tech.vercel.app/services" />
 
 <!-- Open Graph -->
 <meta property="og:title" content="Çözümler — Ecozyon Tech" />
 <meta property="og:description" content="Ecozyon Tech çözümleri..." />
-<meta property="og:url" content="https://ecozyon.tech/services" />
-<meta property="og:image" content="https://ecozyon.tech/og/route-services.png" />
+<meta property="og:url" content="https://ecozyon-tech.vercel.app/services" />
+<meta property="og:image" content="https://ecozyon-tech.vercel.app/og/route-services.png" />
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Çözümler — Ecozyon Tech" />
 <meta name="twitter:description" content="Ecozyon Tech çözümleri..." />
-<meta name="twitter:image" content="https://ecozyon.tech/og/route-services.png" />
+<meta name="twitter:image" content="https://ecozyon-tech.vercel.app/og/route-services.png" />
 
 <!-- Hreflang -->
-<link rel="alternate" hreflang="tr" href="https://ecozyon.tech/services" />
-<link rel="alternate" hreflang="en" href="https://ecozyon.tech/services?lang=en" />
-<link rel="alternate" hreflang="x-default" href="https://ecozyon.tech/services" />
+<link rel="alternate" hreflang="tr" href="https://ecozyon-tech.vercel.app/services" />
+<link rel="alternate" hreflang="en" href="https://ecozyon-tech.vercel.app/en/services" />
+<link rel="alternate" hreflang="x-default" href="https://ecozyon-tech.vercel.app/services" />
 
 <!-- JSON-LD -->
 <script type="application/ld+json">[...]</script>
@@ -2937,20 +2969,20 @@ ldScript(nodes);  // Birden fazla node'u tek <script> tag'ine saralar
 
 ## Hreflang Alternates
 
-Her route TR canonical + EN `?lang=en` alternatif olarak sunulur:
+Her sayfa iki kez üretilir: Türkçe kök adreste, İngilizce `/en` altında; her
+biri kendi başlık, açıklama, canonical, JSON-LD ve OG kartına (`og/`, `og/en/`)
+sahiptir. `alternates(path)` TR, EN ve x-default (TR) adreslerini yazar; aynı
+liste `<head>` ve `sitemap.xml` içinde kullanılır. Blog yazısı başlığı 70
+karakteri aşacaksa sondaki marka eki yazılmaz (`pageTitle`, `core/config/site.js`).
+`e2e/seo.spec.js` sitemap'teki her sayfanın başlığını denetler.
 
-```javascript
-function hreflangFor(url) {
-  const en = `${url}${url.includes('?') ? '&' : '?'}lang=en`;
-  return [
-    `<link rel="alternate" hreflang="tr" href="${url}" />`,
-    `<link rel="alternate" hreflang="en" href="${en}" />`,
-    `<link rel="alternate" hreflang="x-default" href="${url}" />`,
-  ];
-}
-```
+## 404 ve istemci rotaları
 
-Aynı yapı hem `<head>` etiketlerinde hem `sitemap.xml`'de tekrarlanır.
+Derleme `dist/404.html` üretir; barındırıcı bilinmeyen adresleri ve eksik
+dosyaları bununla ve 404 durumuyla yanıtlar. Yalnız `/admin`, `/blog/:slug` ve
+`/blog/tag/:tag` (ve `/en` ikizleri) boş kabuk `spa.html`'e yazılır. `npm run
+preview` da aynı kuralları uygular (`scripts/static-routes.mjs`).
+
 
 ## Sitemap ve Robots
 
@@ -2961,11 +2993,11 @@ Aynı yapı hem `<head>` etiketlerinde hem `sitemap.xml`'de tekrarlanır.
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://ecozyon.tech/</loc>
+    <loc>https://ecozyon-tech.vercel.app/</loc>
     <lastmod>2026-07-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://ecozyon.tech/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ecozyon.tech/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecozyon.tech/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ecozyon-tech.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecozyon-tech.vercel.app/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecozyon-tech.vercel.app/"/>
   </url>
   <!-- ... tüm route'lar + blog slugları + vaka çalışmaları -->
 </urlset>
@@ -2978,24 +3010,24 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://ecozyon.tech/sitemap.xml
+Sitemap: https://ecozyon-tech.vercel.app/sitemap.xml
 ```
 
 ## RSS Feed
 
 **Builder:** `src/core/lib/feed.js`
 
-RSS 2.0 formatında blog feed'i:
+RSS 2.0 formatında blog feed'i (`/feed.xml` ve `/en/feed.xml`):
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
     <title>Ecozyon Tech — Blog</title>
-    <link>https://ecozyon.tech/blog</link>
+    <link>https://ecozyon-tech.vercel.app/blog</link>
     <item>
       <title>...</title>
-      <link>https://ecozyon.tech/blog/slug</link>
+      <link>https://ecozyon-tech.vercel.app/blog/slug</link>
       <pubDate>...</pubDate>
       <description>...</description>
     </item>
@@ -3037,7 +3069,6 @@ RSS 2.0 formatında blog feed'i:
 - [02 — Routing and Pages](./02-routing-and-pages.md)
 - [04 — Internationalization](./04-internationalization.md)
 - [12 — CI/CD & Deployment](./12-ci-cd-deployment.md)
-
 
 ---
 
@@ -3148,7 +3179,7 @@ coverage: {
 |----------|-------|
 | `src/main.jsx` | Entry point, yan etki |
 | `src/entry-server.jsx` | SSR entry, build-time only |
-| `src/app/App.jsx` | Sadece BrowserRouter wrapper |
+| `src/app/App.jsx` | Sadece LocalizedRouter sarmalayıcısı |
 | `src/shared/3d/**` | Three.js imperatif, jsdom'da render edilemez |
 | `src/features/impact-map/**` | Three.js bağımlı |
 | `src/features/dashboard/**` | Three.js bağımlı |
@@ -3325,7 +3356,6 @@ npm run e2e:visual:update   # Baseline'ları güncelle
 - [14 — Accessibility](./14-accessibility.md)
 - [08 — Backend API](./08-backend-api.md)
 
-
 ---
 
 # 12 — CI/CD ve Deployment
@@ -3360,7 +3390,7 @@ graph LR
     B --> C{"Tüm kontroller<br/>geçti mi?"}
     C -->|Evet| D["Vercel Auto Deploy"]
     C -->|Hayır| E["❌ Build kırıldı"]
-    D --> F["Production<br/>ecozyon.tech"]
+    D --> F["Production<br/>ecozyon-tech.vercel.app"]
 ```
 
 ## CI Pipeline (GitHub Actions)
@@ -3468,7 +3498,7 @@ ve OnboardingTour'un lazy-load ile entry dışında tutulmasıyla sağlanır.
 
 | Header | Değer | Açıklama |
 |--------|-------|----------|
-| `Content-Security-Policy` | `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests` | XSS koruması |
+| `Content-Security-Policy` | `default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests` | XSS koruması |
 | `Strict-Transport-Security` | `max-age=63072000; includeSubDomains; preload` | HTTPS zorunluluğu |
 | `X-Content-Type-Options` | `nosniff` | MIME sniffing engeli |
 | `X-Frame-Options` | `DENY` | Clickjacking koruması |
@@ -3489,24 +3519,16 @@ ve OnboardingTour'un lazy-load ile entry dışında tutulmasıyla sağlanır.
 - `/assets/*` → **1 yıl** immutable cache (Vite hash'li dosya adları)
 - HTML dosyaları → cache yok (her zaman güncel)
 
-## SPA Fallback
+## Yönlendirme Kuralları
 
-```json
-{
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
-}
-```
+- `redirects`: `?lang=en` adresleri `/en` altına kalıcı yönlenir.
+- `rewrites`: `/api/admin/*` tek fonksiyona; `/admin`, `/blog/:slug`,
+  `/blog/tag/:tag` (ve `/en` ikizleri) `spa.html`'e.
+- Genel bir SPA fallback yoktur: üretilmiş dosyası olmayan her adres `404.html`
+  ile 404 döner. Yayımlanıp henüz derlenmemiş yazılar için `/blog/*` 200 kalır.
 
-Vercel, önce dosya sisteminide arar (prerendered HTML), bulamazsa `index.html`'e
-yönlendirir (SPA fallback). Bu sayede:
+`npm run preview` aynı `vercel.json` kurallarını uygular.
 
-- Bilinen route'lar → prerendered HTML (SEO + hız)
-- Bilinmeyen route'lar → client-side routing (404 sayfası)
-
-> **Caveat:** `npm run preview` (Vite) sadece SPA fallback yapar — prerendered
-> dosyaları sunmaz. Prerender çıktısını doğrulamak için `npx serve dist` kullanın.
 
 ## Ortam Değişkenleri
 
@@ -3521,6 +3543,9 @@ Tümü opsiyoneldir. Formların çalışması için `DATABASE_URL` ya da `RESEND
 | `SESSION_SECRET` | HMAC oturum imzası (≥32 karakter) | Admin girişi kapalı |
 | `ADMIN_EMAIL` | Admin e-postası | Admin girişi kapalı |
 | `ADMIN_PASSWORD` | Admin şifresi (≥12 karakter) | Admin girişi kapalı |
+| `ADMIN_TOTP_SECRET` | İki adımlı giriş (`node scripts/totp-setup.mjs`) | Yalnız şifre |
+| `DATA_RETENTION_DAYS` | Eski mesaj ve başvuruları kalıcı siler | Saklanır |
+| `SITE_URL` | Bülten bağlantılarındaki adres | Vercel adresi |
 | `VITALS_WEBHOOK_URL` | Web Vitals forwarding | Demo ack |
 | `DEPLOY_HOOK_URL` | Post publish → rebuild | Rebuild tetiklenmez |
 | `LINKEDIN_ACCESS_TOKEN` | LinkedIn paylaşımı | Demo ack |
@@ -3534,7 +3559,6 @@ Tümü opsiyoneldir. Formların çalışması için `DATABASE_URL` ya da `RESEND
 - [08 — Backend API](./08-backend-api.md)
 - [10 — SEO & Prerender](./10-seo-prerender.md)
 - [11 — Testing Strategy](./11-testing-strategy.md)
-
 
 ---
 
@@ -3615,15 +3639,16 @@ graph TD
 
 - **Workbox kullanılmıyor** — basitlik ve kontrol
 - **El yazması** — navigasyon ve asset stratejileri açıkça tanımlı
-- **Cache versioning** — `CACHE` sabitini artırarak tüm cache invalidate edilir
+- **Cache versioning** — sürüm derlemede üretilir
 
 ## Precache Listesi
 
 ```javascript
-const CACHE = 'ecozyon-v2';
+const CACHE = `ecozyon-${VERSION}`;
 const PRECACHE = [
   '/',                              // Ana sayfa
   '/offline.html',                  // Offline fallback
+  '/offline.css',
   '/manifest.webmanifest',          // PWA manifest
   '/icon.svg',                      // Uygulama ikonu
   '/favicon.svg',                   // Favicon
@@ -3665,27 +3690,13 @@ sequenceDiagram
     end
 ```
 
-### Asset'ler: Cache-First
+### Diğer dosyalar
 
-```mermaid
-sequenceDiagram
-    participant B as Tarayıcı
-    participant SW as Service Worker
-    participant C as Cache
-    participant N as Ağ
+- Adında içerik özeti olan `/assets/*` dosyaları **cache-first**.
+- Diğer her şey (yazı tipleri, `feed.xml`, `sitemap.xml`, logolar):
+  önbellekteki kopya hemen verilir, arkada tazelenir (stale-while-revalidate).
+- Yalnız başarılı yanıtlar saklanır; `/api/*` hiç önbelleğe alınmaz.
 
-    B->>SW: GET /assets/chunk-abc.js
-    SW->>C: cache.match
-    alt Cache'te var
-        C-->>SW: Cached asset
-        SW-->>B: Cached asset (anında)
-    else Cache'te yok
-        SW->>N: fetch
-        N-->>SW: 200 Asset
-        SW->>C: cache.put (ilk kez)
-        SW-->>B: 200 Asset
-    end
-```
 
 ### Kapsam Dışı
 
@@ -3694,23 +3705,10 @@ sequenceDiagram
 
 ## Cache Versioning
 
-```javascript
-const CACHE = 'ecozyon-v2';
+`public/sw.js` içindeki `VERSION` yer tutucusunu derleme doldurur
+(`scripts/stamp-sw.mjs`); her yayın kendiliğinden yeni bir önbellek açar ve
+`activate` eskileri siler. Elle artırılacak bir sabit yoktur.
 
-// activate event: eski cache'leri temizle
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))
-      )
-    ).then(() => self.clients.claim()),
-  );
-});
-```
-
-Cache invalidation: `CACHE` sabitini `'ecozyon-v3'` olarak değiştirmek,
-bir sonraki activate'te tüm eski cache'leri siler.
 
 ## Registration
 
@@ -3753,7 +3751,6 @@ Minimal, bağımsız bir HTML sayfası:
 - [01 — Architecture Overview](./01-architecture-overview.md)
 - [12 — CI/CD & Deployment](./12-ci-cd-deployment.md)
 - [11 — Testing Strategy](./11-testing-strategy.md)
-
 
 ---
 
@@ -4069,7 +4066,6 @@ expect(results).toHaveNoViolations();
 - [06 — UI Components](./06-ui-components.md)
 - [07 — 3D Globe Engine](./07-3d-globe-engine.md)
 - [11 — Testing Strategy](./11-testing-strategy.md)
-
 
 ---
 
@@ -4402,7 +4398,3 @@ graph LR
 - [06 — UI Components](./06-ui-components.md)
 - [02 — Routing and Pages](./02-routing-and-pages.md)
 - [04 — Internationalization](./04-internationalization.md)
-
-
----
-

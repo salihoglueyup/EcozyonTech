@@ -54,9 +54,14 @@ dev middleware tarafından çağrılır. Bu sayede:
 | GET | `/api/admin/me` | `handleMe(...)` | Oturum kontrolü |
 | POST | `/api/admin/logout` | `handleLogout()` | Çıkış |
 | GET/POST | `/api/admin/posts` | `handleAdminPosts(...)` | Post listele / oluştur |
-| GET/PUT/DELETE | `/api/admin/posts/:slug` | `handleAdminPost(...)` | Post oku / güncelle / sil |
+| GET/PUT/DELETE | `/api/admin/posts/:id` | `handleAdminPost(...)` | Post oku / güncelle / sil |
 | GET | `/api/admin/contacts` | `handleAdminContacts(...)` | İletişim kayıtları listesi |
 | DELETE | `/api/admin/contacts/:id` | `handleAdminContacts(...)` | İletişim kaydı sil |
+| PUT | `/api/admin/contacts/:id` | `handleAdminContacts(...)` | Durum güncelle |
+| POST | `/api/admin/contacts/:id/reply` | `handleAdminContacts(...)` | Mesaja yanıt gönder |
+| PUT | `/api/admin/careers/:id` | `handleAdminCareers(...)` | Başvuru durumu |
+| POST | `/api/admin/newsletter/broadcast` | `handleAdminNewsletter(...)` | Bülten gönder |
+| GET/POST/PUT/DELETE | `/api/admin/jobs[/:id]` | `handleAdminJobs(...)` | İş ilanları |
 | GET | `/api/admin/careers` | `handleAdminCareers(...)` | Başvuru listesi |
 | DELETE | `/api/admin/careers/:id` | `handleAdminCareers(...)` | Başvuru sil |
 | GET | `/api/admin/newsletter` | `handleAdminNewsletter(...)` | Abone listesi |
@@ -313,6 +318,8 @@ Tüm değişkenler **opsiyoneldir** — hiçbiri olmadan site açılır, ama for
 | `SESSION_SECRET` | HMAC session key (≥32 karakter) | Admin girişi kapalı |
 | `ADMIN_EMAIL` | Admin e-postası | Admin girişi kapalı |
 | `ADMIN_PASSWORD` | Admin şifresi (≥12 karakter) | Admin girişi kapalı |
+| `ADMIN_TOTP_SECRET` | İki adımlı giriş anahtarı | Yalnız şifre |
+| `DATA_RETENTION_DAYS` | Eski mesaj ve başvuruları kalıcı siler | Saklanır |
 | `DEPLOY_HOOK_URL` | Vercel deploy hook | Yeniden build tetiklenmez |
 | `LINKEDIN_ACCESS_TOKEN` | LinkedIn UGC Posts API | Demo ack |
 | `LINKEDIN_AUTHOR_URN` | LinkedIn author URN | Demo ack |
@@ -324,6 +331,12 @@ Tüm değişkenler **opsiyoneldir** — hiçbiri olmadan site açılır, ama for
 - [09 — Database & CMS](./09-database-cms.md)
 - [12 — CI/CD & Deployment](./12-ci-cd-deployment.md)
 - [11 — Testing Strategy](./11-testing-strategy.md)
+
+## Bülten onayı
+
+`DATABASE_URL`, `RESEND_API_KEY`, `CONTACT_FROM` ve `SESSION_SECRET` birlikte
+tanımlıysa kayıt çift onaylıdır: adres, e-postadaki bağlantıdaki düğmeye
+basılana kadar (`/api/newsletter?confirm=<token>`) gönderim almaz.
 
 ## Newsletter unsubscribe
 

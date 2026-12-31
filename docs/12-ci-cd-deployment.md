@@ -30,7 +30,7 @@ graph LR
     B --> C{"Tüm kontroller<br/>geçti mi?"}
     C -->|Evet| D["Vercel Auto Deploy"]
     C -->|Hayır| E["❌ Build kırıldı"]
-    D --> F["Production<br/>ecozyon.tech"]
+    D --> F["Production<br/>ecozyon-tech.vercel.app"]
 ```
 
 ## CI Pipeline (GitHub Actions)
@@ -138,7 +138,7 @@ ve OnboardingTour'un lazy-load ile entry dışında tutulmasıyla sağlanır.
 
 | Header | Değer | Açıklama |
 |--------|-------|----------|
-| `Content-Security-Policy` | `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests` | XSS koruması |
+| `Content-Security-Policy` | `default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests` | XSS koruması |
 | `Strict-Transport-Security` | `max-age=63072000; includeSubDomains; preload` | HTTPS zorunluluğu |
 | `X-Content-Type-Options` | `nosniff` | MIME sniffing engeli |
 | `X-Frame-Options` | `DENY` | Clickjacking koruması |
@@ -159,24 +159,16 @@ ve OnboardingTour'un lazy-load ile entry dışında tutulmasıyla sağlanır.
 - `/assets/*` → **1 yıl** immutable cache (Vite hash'li dosya adları)
 - HTML dosyaları → cache yok (her zaman güncel)
 
-## SPA Fallback
+## Yönlendirme Kuralları
 
-```json
-{
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
-}
-```
+- `redirects`: `?lang=en` adresleri `/en` altına kalıcı yönlenir.
+- `rewrites`: `/api/admin/*` tek fonksiyona; `/admin`, `/blog/:slug`,
+  `/blog/tag/:tag` (ve `/en` ikizleri) `spa.html`'e.
+- Genel bir SPA fallback yoktur: üretilmiş dosyası olmayan her adres `404.html`
+  ile 404 döner. Yayımlanıp henüz derlenmemiş yazılar için `/blog/*` 200 kalır.
 
-Vercel, önce dosya sisteminide arar (prerendered HTML), bulamazsa `index.html`'e
-yönlendirir (SPA fallback). Bu sayede:
+`npm run preview` aynı `vercel.json` kurallarını uygular.
 
-- Bilinen route'lar → prerendered HTML (SEO + hız)
-- Bilinmeyen route'lar → client-side routing (404 sayfası)
-
-> **Caveat:** `npm run preview` (Vite) sadece SPA fallback yapar — prerendered
-> dosyaları sunmaz. Prerender çıktısını doğrulamak için `npx serve dist` kullanın.
 
 ## Ortam Değişkenleri
 
@@ -191,6 +183,9 @@ Tümü opsiyoneldir. Formların çalışması için `DATABASE_URL` ya da `RESEND
 | `SESSION_SECRET` | HMAC oturum imzası (≥32 karakter) | Admin girişi kapalı |
 | `ADMIN_EMAIL` | Admin e-postası | Admin girişi kapalı |
 | `ADMIN_PASSWORD` | Admin şifresi (≥12 karakter) | Admin girişi kapalı |
+| `ADMIN_TOTP_SECRET` | İki adımlı giriş (`node scripts/totp-setup.mjs`) | Yalnız şifre |
+| `DATA_RETENTION_DAYS` | Eski mesaj ve başvuruları kalıcı siler | Saklanır |
+| `SITE_URL` | Bülten bağlantılarındaki adres | Vercel adresi |
 | `VITALS_WEBHOOK_URL` | Web Vitals forwarding | Demo ack |
 | `DEPLOY_HOOK_URL` | Post publish → rebuild | Rebuild tetiklenmez |
 | `LINKEDIN_ACCESS_TOKEN` | LinkedIn paylaşımı | Demo ack |
