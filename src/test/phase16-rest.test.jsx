@@ -141,3 +141,12 @@ describe('F16.20 team card dialog', () => {
     expect(within(dialog).getByRole('button', { name: t.a11y.close })).toBeInTheDocument();
   });
 });
+
+describe('F16.24 partner country figure', () => {
+  it('matches the countries with a partner on the map', () => {
+    const n = new Set(CITIES.filter((c) => c.partner).map((c) => c.country)).size;
+    for (const lang of ['tr', 'en']) {
+      expect(JSON.stringify(ECO_I18N[lang].metrics)).toContain(lang === 'tr' ? `${n} ülkede aktif` : `Active in ${n} countries`);
+    }
+  });
+});

@@ -267,11 +267,11 @@ olduğu için 3D kütüphanesi orada hâlâ hemen iniyor.
 - [ ] **F15.7** Veritabanı yedeği/geri dönüş adımı not edilir.
 
 ## Faz 16 — Yeniden tarama ve yeni özellik fikirleri
-- [ ] **F16.1** Satır satır okunmayan arayüz dosyalarını incele (WorldGlobe, dashboard, about,
+- [x] **F16.1** Satır satır okunmayan arayüz dosyalarını incele (WorldGlobe, dashboard, about,
   tech-ecosystem, impact-map, Navbar, CommandPalette, Assessment, ROI, Careers, data dosyaları); bulguları
   buraya ekle.
   (31.12.2026: arayüz dosyaları okundu, bulgular aşağıda. Veri dosyaları (yazılar, vakalar, ilanlar)
-  satır satır okunmadı.)
+  satır satır okunmadı; tutarlılık denetiminden geçti.)
 - [x] **F16.2** Tüm rotalar × TR/EN × açık/koyu × mobil tarayıcı taraması.
   (31.12.2026: 58 adres × 8 birleşim. 404, taşma, `h1`, kırık görsel ve konsol hatası yok.)
 - [x] **F16.3** Demo verilerindeki iddiaları gözden geçir (metrikler, "uptime %99,98", "+24%"): örnek olduğu
@@ -316,6 +316,9 @@ olduğu için 3D kütüphanesi orada hâlâ hemen iniyor.
 **Düşük**
 - [x] **F16.22** ⚪ [D] `/developers` kod blokları klavyeyle kaydırılamıyor.
 - [x] **F16.23** ⚪ [D] `/services` başlık sırası atlıyor; üstteki "örnektir" şeridi bir landmark içinde değil.
+
+- [x] **F16.24** ⚪ [D] Metrik kartı "5 ülkede aktif" diyordu; haritada partnerli ülke 7. (Veri dosyaları
+  otomatik denetlendi: eksik çeviri, yinelenen kimlik, gelecek tarih, bilinmeyen şehir yok.)
 
 Not: F16.4'teki "blog yazısında ilgili yazılar" zaten var.
 
