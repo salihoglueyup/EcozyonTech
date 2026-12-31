@@ -14,7 +14,8 @@ const tree = (
 // Test for an *element* child, not any node: in dev Vite serves index.html
 // verbatim, so the `<!--ssr-outlet-->` comment is itself a child node and
 // `hasChildNodes()` would wrongly trigger hydration against an empty root.
-if (root.firstElementChild) {
+// The 404 page was built for another address: draw it afresh.
+if (root.firstElementChild && !root.dataset.static) {
   hydrateRoot(root, tree)
 } else {
   createRoot(root).render(tree)
