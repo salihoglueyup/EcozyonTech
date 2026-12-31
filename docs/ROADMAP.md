@@ -296,26 +296,26 @@ olduğu için 3D kütüphanesi orada hâlâ hemen iniyor.
   kaydırılamıyor (özellikle `/services` içindeki küçük küre).
 
 **Orta**
-- [ ] **F16.11** 🟡 [D] Küre: gizlenen şehirler (katman kapalı, partner filtresi, yıl) ve kürenin arka
+- [x] **F16.11** 🟡 [D] Küre: gizlenen şehirler (katman kapalı, partner filtresi, yıl) ve kürenin arka
   yüzündekiler fareyle hâlâ seçilebiliyor; `Raycaster` görünürlüğe ve iç küreye bakmıyor.
-- [ ] **F16.12** 🟡 [K] Azaltılmış harekette şehir seçimi halkası hiç silinmiyor, her seçimde birikiyor.
-- [ ] **F16.13** 🟡 [K] Yıl kaydırıcısı veri akışı yaylarını süzmüyor.
-- [ ] **F16.14** 🟡 [D] Panel maketinde "Karbon bütçesi", "Takım", "ESG raporu" düğmeleri boş; "Yenile"
+- [x] **F16.12** 🟡 [K] Azaltılmış harekette şehir seçimi halkası hiç silinmiyor, her seçimde birikiyor.
+- [x] **F16.13** 🟡 [K] Yıl kaydırıcısı veri akışı yaylarını süzmüyor.
+- [x] **F16.14** 🟡 [D] Panel maketinde "Karbon bütçesi", "Takım", "ESG raporu" düğmeleri boş; "Yenile"
   "son güncel" süresini artırıyor.
-- [ ] **F16.15** 🟡 [D] Panel maketi: durumlar TR'de İngilizce (`online`/`idle`/`low`), koyu temada küre
+- [x] **F16.15** 🟡 [D] Panel maketi: durumlar TR'de İngilizce (`online`/`idle`/`low`), koyu temada küre
   açık tema, küre altyazısı "43 şehir" (veride 59).
-- [ ] **F16.16** 🟡 [D] Etki haritasında "Renewable mix", "Solar/Wind/Grid", "PARTNER" çevrilmemiş.
-- [ ] **F16.17** 🟡 [K] Panel açıklaması "canlı veri ile çalışıyor" diyor; veri örnek. Üstteki "örnektir"
+- [x] **F16.16** 🟡 [D] Etki haritasında "Renewable mix", "Solar/Wind/Grid", "PARTNER" çevrilmemiş.
+- [x] **F16.17** 🟡 [K] Panel açıklaması "canlı veri ile çalışıyor" diyor; veri örnek. Üstteki "örnektir"
   şeridiyle çelişiyor (`i18n/ns/dash.js`).
-- [ ] **F16.18** 🟡 [D] Hesaplayıcıdan "iletişime geç" değerleri taşıyor ama form bunları yok sayıyor.
-- [ ] **F16.19** 🟡 [D] İletişim formu boş gönderilince yalnız sallanıyor: hata metni yok, alan işaretlenmiyor.
-- [ ] **F16.20** 🟡 [D] Ekip kartı penceresinin adı ve kapatma düğmesinin etiketi yok (axe).
-- [ ] **F16.21** 🟡 [D] Kontrast: blog "İlgili yazılar" başlığı (koyu), palet ve `/search` sonuç türü
+- [x] **F16.18** 🟡 [D] Hesaplayıcıdan "iletişime geç" değerleri taşıyor ama form bunları yok sayıyor.
+- [x] **F16.19** 🟡 [D] İletişim formu boş gönderilince yalnız sallanıyor: hata metni yok, alan işaretlenmiyor.
+- [x] **F16.20** 🟡 [D] Ekip kartı penceresinin adı ve kapatma düğmesinin etiketi yok (axe).
+- [x] **F16.21** 🟡 [D] Kontrast: blog "İlgili yazılar" başlığı (koyu), palet ve `/search` sonuç türü
   etiketi, palette 10 öğe, `/sitemap` sayaç rozeti.
 
 **Düşük**
-- [ ] **F16.22** ⚪ [D] `/developers` kod blokları klavyeyle kaydırılamıyor.
-- [ ] **F16.23** ⚪ [D] `/services` başlık sırası atlıyor; üstteki "örnektir" şeridi bir landmark içinde değil.
+- [x] **F16.22** ⚪ [D] `/developers` kod blokları klavyeyle kaydırılamıyor.
+- [x] **F16.23** ⚪ [D] `/services` başlık sırası atlıyor; üstteki "örnektir" şeridi bir landmark içinde değil.
 
 Not: F16.4'teki "blog yazısında ilgili yazılar" zaten var.
 

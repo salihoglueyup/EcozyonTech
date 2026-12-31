@@ -149,9 +149,9 @@ export default function MainLayout() {
         }}
       />
       <div className="relative z-10 flex flex-col min-h-screen pt-7">
-        <p role="note" className="fixed top-0 inset-x-0 z-[55] flex h-7 items-center justify-center bg-slate-900 px-3 text-center text-[11px] sm:text-[12px] leading-none text-white">
+        <aside className="fixed top-0 inset-x-0 z-[55] flex h-7 items-center justify-center bg-slate-900 px-3 text-center text-[11px] sm:text-[12px] leading-none text-white">
           {t.sample.bar}
-        </p>
+        </aside>
         <Navbar />
         <main id="main" ref={mainRef} className="flex-grow">
           <ErrorBoundary>

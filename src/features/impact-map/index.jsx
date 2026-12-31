@@ -276,7 +276,7 @@ function HoverCard({ city, pos, m }) {
           <span className={`h-1.5 w-1.5 rounded-full ${city.capital ? "bg-slate-400" : city.partner ? "bg-cyan-500" : "bg-emerald-500"}`} />
           <span className="text-[10.5px] uppercase tracking-[.12em] text-slate-500 dark:text-slate-400 font-semibold">{city.country}</span>
           {city.capital && <span className="text-[9.5px] font-mono text-slate-500 dark:text-slate-400 ml-auto">{m.details.capital || "CAPITAL"}</span>}
-          {!city.capital && city.partner && <span className="text-[9.5px] font-mono text-cyan-700 ml-auto">PARTNER</span>}
+          {!city.capital && city.partner && <span className="text-[9.5px] font-mono text-cyan-700 ml-auto">{m.details.partnerBadge}</span>}
         </div>
         <div className="font-display text-[16px] tracking-tight text-slate-900 dark:text-slate-100 leading-tight">{city.name}</div>
         {!city.capital && (
@@ -369,12 +369,12 @@ function CityDetail({ city, m, onClose }) {
 
       {/* Mini progress chart of solar share */}
       <div className="mt-5">
-        <div className="text-[10.5px] uppercase tracking-[.12em] text-slate-500 dark:text-slate-400 font-semibold mb-2">Renewable mix</div>
+        <div className="text-[10.5px] uppercase tracking-[.12em] text-slate-500 dark:text-slate-400 font-semibold mb-2">{m.details.mix}</div>
         <div className="space-y-2 text-[11.5px]">
           {[
-            { label: "Solar", v: city.solar, color: "#F59E0B" },
-            { label: "Wind", v: Math.max(0, 100 - city.solar - 40), color: "#0EA5E9" },
-            { label: "Grid", v: 40, color: "#94A3B8" },
+            { label: m.details.solarShare, v: city.solar, color: "#F59E0B" },
+            { label: m.details.wind, v: Math.max(0, 100 - city.solar - 40), color: "#0EA5E9" },
+            { label: m.details.grid, v: 40, color: "#94A3B8" },
           ].map((b, i) => (
             <div key={i}>
               <div className="flex justify-between text-slate-600 dark:text-slate-400 mb-1">

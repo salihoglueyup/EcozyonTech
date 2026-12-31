@@ -58,7 +58,12 @@ export default {
       "country": "Ülke",
       "capital": "BAŞKENT",
       "openProfile": "Şehir profilini aç",
-      "readCase": "Vaka çalışmasını oku"
+      "readCase": "Vaka çalışmasını oku",
+      "mix": "Yenilenebilir dağılımı",
+      "solarShare": "Güneş",
+      "wind": "Rüzgâr",
+      "grid": "Şebeke",
+      "partnerBadge": "PARTNER"
     },
     "helpDrag": "Sürükle ile döndür",
     "helpClick": "Bir nokta seç",
@@ -125,7 +130,12 @@ export default {
       "country": "Country",
       "capital": "CAPITAL",
       "openProfile": "Open city profile",
-      "readCase": "Read the case study"
+      "readCase": "Read the case study",
+      "mix": "Renewable mix",
+      "solarShare": "Solar",
+      "wind": "Wind",
+      "grid": "Grid",
+      "partnerBadge": "PARTNER"
     },
     "helpDrag": "Drag to rotate",
     "helpClick": "Select a point",

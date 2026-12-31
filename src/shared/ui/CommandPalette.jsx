@@ -236,7 +236,7 @@ export default function CommandPalette({ initialOpen = false }) {
               {item.hint && (
                 <span className={`text-[11px] ${i === active ? 'text-white/60' : 'text-slate-500 dark:text-slate-400'}`}>{item.hint}</span>
               )}
-              <span className={`text-[10.5px] uppercase tracking-wide ${i === active ? 'text-white/50' : 'text-slate-300'}`}>
+              <span className={`text-[10.5px] uppercase tracking-wide ${i === active ? 'text-white/60' : 'text-slate-500 dark:text-slate-400'}`}>
                 {kindLabel[item.type]}
               </span>
             </li>

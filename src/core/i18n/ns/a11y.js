@@ -4,6 +4,7 @@ export default {
   "tr": {
     "openMenu": "Menüyü aç",
     "menu": "Menü",
+    "close": "Kapat",
     "closeMenu": "Menüyü kapat",
     "toggleTheme": "Temayı değiştir",
     "lightMode": "Aydınlık mod",
@@ -18,6 +19,7 @@ export default {
   "en": {
     "openMenu": "Open menu",
     "menu": "Menu",
+    "close": "Close",
     "closeMenu": "Close menu",
     "toggleTheme": "Toggle theme",
     "lightMode": "Light mode",

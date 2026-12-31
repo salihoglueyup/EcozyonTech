@@ -8,6 +8,8 @@ import { AnimatedNumber } from '@/shared/ui/AnimatedNumber';
 import { STATS } from '@/pages/Contact';
 import { formError } from '@/core/lib/formError';
 import { LIMITS } from '@/core/config/formLimits';
+import { decodeCalc } from '@/core/lib/calcShare';
+import { estimateAnnualCO2, formatCO2 } from '@/core/lib/co2';
 
 export function BentoForm({ t, lang }) {
   const [status, setStatus] = useState('idle');
@@ -18,10 +20,13 @@ export function BentoForm({ t, lang }) {
   const [failure, setFailure] = useState(null); // { code, data } of the last failed try
   const badEmail = Boolean(failure?.data?.errors?.email); // the server rejected the address
   const msgId = useId();
+  const [missing, setMissing] = useState(false); // sent with an empty field
+  const empty = (field) => missing && !formData[field].trim();
 
   const edit = (field) => (e) => {
     setFormData((d) => ({ ...d, [field]: e.target.value }));
     setFailure(null);
+    setMissing(false);
   };
   const [searchParams] = useSearchParams();
 
@@ -37,6 +42,15 @@ export function BentoForm({ t, lang }) {
       .replace('{billing}', t.contact.planMonthly);
     setFormData((d) => (d.message ? d : { ...d, message })); // eslint-disable-line react-hooks/set-state-in-effect
   }, [searchParams, t]);
+
+  // Arriving from the calculator: its inputs become the message.
+  useEffect(() => {
+    if (searchParams.get('from') !== 'calculator') return;
+    const vals = decodeCalc(searchParams.toString());
+    if (!vals) return;
+    const message = t.contact.fromCalc.replace('{co2}', formatCO2(estimateAnnualCO2(vals).total, lang));
+    setFormData((d) => (d.message ? d : { ...d, message })); // eslint-disable-line react-hooks/set-state-in-effect
+  }, [searchParams, t, lang]);
 
   const getSpotlightColor = () => {
     switch(topic) {
@@ -58,6 +72,7 @@ export function BentoForm({ t, lang }) {
   const onSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name || !formData.company || !formData.email || !formData.message) {
+      setMissing(true);
       setShake(true);
       setTimeout(() => setShake(false), 500);
       return;
@@ -118,6 +133,7 @@ export function BentoForm({ t, lang }) {
             <input
               type="text"
               aria-label={isTr ? 'Şirket' : 'Company'}
+              aria-invalid={empty('company')}
               maxLength={LIMITS.company}
               placeholder={isTr ? 'Şirket' : 'Company'}
               value={formData.company}
@@ -127,6 +143,7 @@ export function BentoForm({ t, lang }) {
             <input
               type="text"
               aria-label={isTr ? 'İsim' : 'Name'}
+              aria-invalid={empty('name')}
               maxLength={LIMITS.name}
               placeholder={isTr ? 'İsim' : 'Name'}
               value={formData.name}
@@ -140,7 +157,7 @@ export function BentoForm({ t, lang }) {
               placeholder={isTr ? 'E-posta' : 'Email'}
               value={formData.email}
               onChange={edit('email')}
-              aria-invalid={badEmail}
+              aria-invalid={badEmail || empty('email')}
               aria-describedby={badEmail ? msgId : undefined}
               className="w-full bg-white/50 dark:bg-slate-900/50 backdrop-blur-md border border-slate-200 dark:border-white/10 rounded-xl px-4 py-3 text-[14px] text-slate-900 dark:text-white focus:border-emerald-500 outline-none transition-colors"
             />
@@ -150,6 +167,7 @@ export function BentoForm({ t, lang }) {
               rows={4}
               maxLength={500}
               aria-label={isTr ? 'Mesaj' : 'Message'}
+              aria-invalid={empty('message')}
               placeholder={isTr ? 'Nasıl yardımcı olabiliriz?' : 'How can we help?'}
               value={formData.message}
               onChange={edit('message')}
@@ -164,6 +182,7 @@ export function BentoForm({ t, lang }) {
               </span>
             </div>
           </div>
+          {missing && <p role="alert" className="text-[12.5px] text-rose-700 dark:text-rose-300">{t.contact.missing}</p>}
           <button
             type="submit"
             disabled={status === 'loading' || status === 'success'}

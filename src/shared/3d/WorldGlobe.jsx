@@ -16,6 +16,7 @@ import { CITIES } from '@/core/data/cities';
 import { isLand, latLonToXYZ, cityFacingRotation, shortestYawDelta } from '@/core/data/geo';
 import { BORDER_RINGS } from '@/core/data/borders';
 import CAPITALS from '@/core/data/capitals.json';
+import { firstVisibleHit } from './pick';
 import React, { useEffect, useRef } from 'react';
 
   function makeWorldGlobe(container, opts) {
@@ -193,7 +194,8 @@ import React, { useEffect, useRef } from 'react';
     root.add(rippleGroup);
     const activeRipples = [];
     function spawnRipple(x, y, z, color) {
-      if (state.compact) return;
+      // A ring that cannot animate would never age out.
+      if (state.compact || reduceMotion) return;
       const rGeo = new THREE.RingGeometry(0.01, 0.02, 32);
       const rMat = new THREE.MeshBasicMaterial({ 
         color: color, transparent: true, opacity: 0.8, 
@@ -382,7 +384,7 @@ import React, { useEffect, useRef } from 'react';
         const packet = new THREE.Mesh(new THREE.SphereGeometry(0.024, 8, 8), packetMat);
         arcGroup.add(packet);
 
-        arcCurves.push({ line, curve, packet, phase: line.userData.phase });
+        arcCurves.push({ line, curve, packet, phase: line.userData.phase, since: c.since });
       });
     }
     buildArcs();
@@ -513,11 +515,8 @@ import React, { useEffect, useRef } from 'react';
     function pickCity(e) {
       const ndc = getMouseNDC(e);
       raycaster.setFromCamera(ndc, camera);
-      const hits = raycaster.intersectObjects(cityGroup.children, false);
-      for (const hit of hits) {
-        if (hit.object.userData && hit.object.userData.kind === "city") return hit.object.userData.city;
-      }
-      return null;
+      const hit = firstVisibleHit(raycaster, inner, cityGroup.children);
+      return hit?.userData.kind === "city" ? hit.userData.city : null;
     }
 
     let hoverKey = null;
@@ -532,15 +531,13 @@ import React, { useEffect, useRef } from 'react';
 
       // Product cities take priority; capitals only when visible.
       let obj = null, payload = null;
-      const cHits = raycaster.intersectObjects(cityGroup.children, false);
-      for (const hit of cHits) {
-        if (hit.object.userData?.kind === "city") { obj = hit.object; payload = hit.object.userData.city; break; }
-      }
+      const cityHit = firstVisibleHit(raycaster, inner, cityGroup.children);
+      if (cityHit?.userData.kind === "city") { obj = cityHit; payload = cityHit.userData.city; }
       if (!payload && state.capitals && capitalGroup.visible) {
-        const kHits = raycaster.intersectObjects(capitalGroup.children, false);
-        if (kHits.length && kHits[0].object.userData?.kind === "capital") {
-          obj = kHits[0].object;
-          const cap = obj.userData.capital;
+        const capHit = firstVisibleHit(raycaster, inner, capitalGroup.children);
+        if (capHit) {
+          obj = capHit;
+          const cap = capHit.userData.capital;
           payload = { name: cap.n, country: cap.c, capital: true };
         }
       }
@@ -652,6 +649,7 @@ import React, { useEffect, useRef } from 'react';
       arcGroup.visible = !!state.layers.arcs;
       if (arcGroup.visible) {
         arcCurves.forEach((a) => {
+          a.line.visible = a.packet.visible = state.timeYear >= a.since;
           a.phase = (a.phase + 0.005 * motion) % 1;
           a.line.material.opacity = Math.sin(a.phase * Math.PI) * 0.55;
           // Travel packet along the curve

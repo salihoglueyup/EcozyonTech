@@ -19,8 +19,8 @@ export default function ServicesPage() {
   useDocumentMeta(
     meta.title[lang],
     lang === 'tr'
-      ? 'Ecozyon Tech çözümleri: nasıl çalışır, teknoloji ekosistemi, kullanım senaryoları ve canlı dashboard.'
-      : 'Ecozyon Tech solutions: how it works, the technology ecosystem, use cases and a live dashboard.',
+      ? 'Ecozyon Tech çözümleri: nasıl çalışır, teknoloji ekosistemi, kullanım senaryoları ve örnek panel.'
+      : 'Ecozyon Tech solutions: how it works, the technology ecosystem, use cases and a sample dashboard.',
   );
   const tr = lang === 'tr';
   const sections = [
