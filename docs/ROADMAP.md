@@ -8,7 +8,7 @@ büyük bir `.md`; adım adım takip edilebilsin. Tarama `main` = `a83033c` üze
 tarafı hedefli taramayla bakıldı (her dosya satır satır okunmadı). Gerçek veritabanı, gerçek e-posta ve
 ekran okuyucu denenmedi. Bu yüzden "tüm hatalar" garantisi yoktur; Faz 16 yeniden tarama fazıdır.
 
-**Son güncelleme:** 30.12.2026. Bir madde bitince kutusunu aynı PR'da işaretle.
+**Son güncelleme:** 31.12.2026. Bir madde bitince kutusunu aynı PR'da işaretle.
 
 ## Nasıl kullanılır
 - Her madde: `[ ]` kutusu, kimlik, önem, kanıt, yapılacak, test/bitti ölçütü.
@@ -270,12 +270,54 @@ olduğu için 3D kütüphanesi orada hâlâ hemen iniyor.
 - [ ] **F16.1** Satır satır okunmayan arayüz dosyalarını incele (WorldGlobe, dashboard, about,
   tech-ecosystem, impact-map, Navbar, CommandPalette, Assessment, ROI, Careers, data dosyaları); bulguları
   buraya ekle.
-- [ ] **F16.2** Tüm rotalar × TR/EN × açık/koyu × mobil tarayıcı taraması.
-- [ ] **F16.3** Demo verilerindeki iddiaları gözden geçir (metrikler, "uptime %99,98", "+24%"): örnek olduğu
+  (31.12.2026: arayüz dosyaları okundu, bulgular aşağıda. Veri dosyaları (yazılar, vakalar, ilanlar)
+  satır satır okunmadı.)
+- [x] **F16.2** Tüm rotalar × TR/EN × açık/koyu × mobil tarayıcı taraması.
+  (31.12.2026: 58 adres × 8 birleşim. 404, taşma, `h1`, kırık görsel ve konsol hatası yok.)
+- [x] **F16.3** Demo verilerindeki iddiaları gözden geçir (metrikler, "uptime %99,98", "+24%"): örnek olduğu
   her yerde anlaşılsın.
 - [ ] **F16.4** Fikirler (her biri ayrı planla): admin'de görsel yükleme · yazı önizleme bağlantısı ·
   başvuruda CV yükleme (özel depolama, virüs/tür denetimi) · mesajlarda arama ve etiket · passkey ile
   giriş · blog yazısında ilgili yazılar · veri dışa aktarma.
+
+### Faz 16 bulguları (31.12.2026)
+
+**Yüksek**
+- [ ] **F16.5** 🟠 [D] Testte soru atlanıyor ve takılıyor: aynı soruda iki hızlı tuş/tıklama iki kez
+  ilerletiyor; atlanan soru cevapsız kalınca son soruda hiçbir şey olmuyor. `pages/Assessment`.
+- [ ] **F16.6** 🟠 [D] A-D kısayolları `Ctrl+A` ile ve ⌘K paletine yazı yazarken de cevap veriyor.
+- [ ] **F16.7** 🟠 [D] Arama Türkçe büyük `İ` ile eşleşmiyor: "istanbul" `/impact` aramasında 0 sonuç,
+  `/careers`'da 0 ilan. Aynı `toLowerCase` kalıbı yardım, sözlük, blog, vaka ve komut filtresinde de var
+  → `core/lib/search.js` içindeki `fold` kullanılsın.
+- [ ] **F16.8** 🟠 [D] Mobil menü: odak içeri girmiyor, Tab arkadaki sayfaya gidiyor, sayfa kayıyor,
+  `dialog` rolü yok.
+- [ ] **F16.9** 🟠 [D] ⌘K paleti: ok tuşlarıyla inince seçili satır görünür alandan çıkıyor.
+- [ ] **F16.10** 🟠 [K] Küre `touch-action: none` veriyor: telefonda parmak kürenin üstündeyken sayfa
+  kaydırılamıyor (özellikle `/services` içindeki küçük küre).
+
+**Orta**
+- [ ] **F16.11** 🟡 [D] Küre: gizlenen şehirler (katman kapalı, partner filtresi, yıl) ve kürenin arka
+  yüzündekiler fareyle hâlâ seçilebiliyor; `Raycaster` görünürlüğe ve iç küreye bakmıyor.
+- [ ] **F16.12** 🟡 [K] Azaltılmış harekette şehir seçimi halkası hiç silinmiyor, her seçimde birikiyor.
+- [ ] **F16.13** 🟡 [K] Yıl kaydırıcısı veri akışı yaylarını süzmüyor.
+- [ ] **F16.14** 🟡 [D] Panel maketinde "Karbon bütçesi", "Takım", "ESG raporu" düğmeleri boş; "Yenile"
+  "son güncel" süresini artırıyor.
+- [ ] **F16.15** 🟡 [D] Panel maketi: durumlar TR'de İngilizce (`online`/`idle`/`low`), koyu temada küre
+  açık tema, küre altyazısı "43 şehir" (veride 59).
+- [ ] **F16.16** 🟡 [D] Etki haritasında "Renewable mix", "Solar/Wind/Grid", "PARTNER" çevrilmemiş.
+- [ ] **F16.17** 🟡 [K] Panel açıklaması "canlı veri ile çalışıyor" diyor; veri örnek. Üstteki "örnektir"
+  şeridiyle çelişiyor (`i18n/ns/dash.js`).
+- [ ] **F16.18** 🟡 [D] Hesaplayıcıdan "iletişime geç" değerleri taşıyor ama form bunları yok sayıyor.
+- [ ] **F16.19** 🟡 [D] İletişim formu boş gönderilince yalnız sallanıyor: hata metni yok, alan işaretlenmiyor.
+- [ ] **F16.20** 🟡 [D] Ekip kartı penceresinin adı ve kapatma düğmesinin etiketi yok (axe).
+- [ ] **F16.21** 🟡 [D] Kontrast: blog "İlgili yazılar" başlığı (koyu), palet ve `/search` sonuç türü
+  etiketi, palette 10 öğe, `/sitemap` sayaç rozeti.
+
+**Düşük**
+- [ ] **F16.22** ⚪ [D] `/developers` kod blokları klavyeyle kaydırılamıyor.
+- [ ] **F16.23** ⚪ [D] `/services` başlık sırası atlıyor; üstteki "örnektir" şeridi bir landmark içinde değil.
+
+Not: F16.4'teki "blog yazısında ilgili yazılar" zaten var.
 
 ## Doğrulama (her faz)
 1. Kapıların tümü yeşil. 2. Derlenen site üretim başlıklarıyla tarayıcıda gezilir (konsol, CSP, TR/EN,
