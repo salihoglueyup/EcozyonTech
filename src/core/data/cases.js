@@ -1,3 +1,5 @@
+import { fold } from '../lib/fold.js';
+
 // Case studies — one per partner city (CITIES where partner: true), so the
 // impact map and the /cases section bridge cleanly both ways. Fictional but
 // internally consistent with the city dataset (users/co2 figures echo it).
@@ -373,13 +375,12 @@ export const filterBySector = (all, sectorId) =>
 // the active language. Empty query returns the list unchanged so it composes
 // with filterBySector (AND semantics) — mirrors searchIntegrations/searchHelp.
 export function searchCases(all, query, lang = 'tr') {
-  const q = String(query ?? '').trim().toLowerCase();
+  const q = fold(String(query ?? '').trim());
   if (!q) return all;
   return all.filter((c) => {
     const hay = [c.client?.[lang], c.summary?.[lang], c.sector?.[lang], c.city]
       .filter(Boolean)
-      .join(' ')
-      .toLowerCase();
-    return hay.includes(q);
+      .join(' ');
+    return fold(hay).includes(q);
   });
 }

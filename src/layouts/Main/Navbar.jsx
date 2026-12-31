@@ -2,6 +2,7 @@ import { GRADIENTS } from '@/core/tokens';
 import { useState, useEffect, useRef, useId } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { EcoLogo } from '@/shared/ui/primitives';
+import { Modal } from '@/shared/ui/Modal';
 import { NAV_GROUPS, routesInGroup } from '@/core/config/site';
 import { useApp } from '@/app/providers/AppProvider';
 import { track } from '@/core/lib/telemetry';
@@ -29,6 +30,15 @@ export default function Navbar() {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, []);
+
+  // The sheet is hidden on wide screens: close it there so scroll is not locked.
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e) => { if (e.matches) setMobileOpen(false); };
+    wide.addEventListener('change', onChange);
+    return () => wide.removeEventListener('change', onChange);
+  }, [mobileOpen]);
 
   // Navigating closes any open menu/sheet (intentional reset on route change).
   useEffect(() => {
@@ -100,9 +110,14 @@ export default function Navbar() {
       </header>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-[60] lg:hidden">
-          <div className="absolute inset-0 bg-slate-900/30 dark:bg-black/50 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
-          <div className="absolute right-3 top-3 left-3 rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border border-white/70 dark:border-slate-700/50 shadow-2xl p-5 animate-enter">
+        <Modal
+          onClose={() => setMobileOpen(false)}
+          label={t.a11y.menu}
+          z="z-[60]"
+          overlayClassName="lg:hidden"
+          backdropClassName="bg-slate-900/30 dark:bg-black/50 backdrop-blur-sm"
+          className="absolute right-3 top-3 left-3 rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border border-white/70 dark:border-slate-700/50 shadow-2xl p-5 animate-enter"
+        >
             <div className="flex items-center justify-between mb-4">
               <EcoLogo />
               <button onClick={() => setMobileOpen(false)} aria-label={t.a11y.closeMenu} className="h-8 w-8 rounded-full grid place-items-center text-slate-600 dark:text-slate-400 hover:bg-slate-900/[.04] dark:hover:bg-white/[.08]">
@@ -139,8 +154,7 @@ export default function Navbar() {
             >
               {cta}
             </NavLink>
-          </div>
-        </div>
+        </Modal>
       )}
     </>
   );

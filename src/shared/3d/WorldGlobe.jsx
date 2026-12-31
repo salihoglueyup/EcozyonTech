@@ -478,7 +478,8 @@ import React, { useEffect, useRef } from 'react';
     }
 
     container.style.cursor = "grab";
-    container.style.touchAction = "none";
+    // Vertical swipes scroll the page; sideways drags and pinches reach the globe.
+    container.style.touchAction = "pan-y";
     // Keyboard a11y: focusable, labelled, arrow-rotate / +- zoom.
     container.tabIndex = 0;
     container.setAttribute("role", "application");

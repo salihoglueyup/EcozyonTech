@@ -1,3 +1,5 @@
+import { fold } from '@/core/lib/fold';
+
 // Pure data + matching logic for the ⌘K command palette. The React shell
 // (CommandPalette.jsx) owns focus/keyboard/navigation; everything here is
 // side-effect-free and unit-tested.
@@ -63,12 +65,12 @@ export function orderByRecents(items, recentSlugs) {
 // Substring filter over label + hint + keywords, ranked so that label
 // prefix matches surface first. An empty query returns the list unchanged.
 export function filterCommands(items, query) {
-  const q = String(query ?? '').trim().toLowerCase();
+  const q = fold(String(query ?? '').trim());
   if (!q) return items;
   const scored = [];
   for (const it of items) {
-    const label = String(it.label).toLowerCase();
-    const hay = `${label} ${it.hint || ''} ${(it.keywords || []).join(' ')}`.toLowerCase();
+    const label = fold(it.label);
+    const hay = fold(`${label} ${it.hint || ''} ${(it.keywords || []).join(' ')}`);
     const idx = hay.indexOf(q);
     if (idx === -1) continue;
     const score = label.startsWith(q) ? 0 : label.includes(q) ? 1 : 2;

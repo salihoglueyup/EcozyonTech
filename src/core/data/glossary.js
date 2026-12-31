@@ -1,3 +1,5 @@
+import { fold } from '../lib/fold.js';
+
 // Glossary / knowledge base — bilingual sustainability + wearable-tech terms.
 // Shaped like the help data (id + category + bilingual fields) so it can be
 // searched, filtered, deep-linked and indexed by the global search engine.
@@ -51,9 +53,9 @@ export const filterByCategory = (terms, categoryId) =>
 // Substring search across the term + definition for a language. Empty query
 // returns the list unchanged (AND-composes with the category filter).
 export function searchGlossary(terms, query, lang = 'tr') {
-  const q = String(query ?? '').trim().toLowerCase();
+  const q = fold(String(query ?? '').trim());
   if (!q) return terms;
-  return terms.filter((t) => `${t.term[lang]} ${t.definition[lang]}`.toLowerCase().includes(q));
+  return terms.filter((t) => fold(`${t.term[lang]} ${t.definition[lang]}`).includes(q));
 }
 
 // A term by id, or undefined.

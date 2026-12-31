@@ -6,14 +6,9 @@
 // then searchDocs(docs, query) ranks them for a query (multi-term AND, with
 // title matches weighted above body matches). Diacritic/case-insensitive.
 import { COLLECTIONS } from '@/core/content/registry';
+import { fold } from './fold';
 
-// Fold a string for matching: lowercase + strip combining diacritics so
-// "İstanbul" / "istanbul" / "Istanbul" all compare equal. Deterministic.
-export const fold = (s) =>
-  String(s ?? '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '');
+export { fold };
 
 // Field weights — a hit in the title counts far more than one in the body.
 const W_TITLE = 6;

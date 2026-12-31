@@ -283,16 +283,16 @@ olduğu için 3D kütüphanesi orada hâlâ hemen iniyor.
 ### Faz 16 bulguları (31.12.2026)
 
 **Yüksek**
-- [ ] **F16.5** 🟠 [D] Testte soru atlanıyor ve takılıyor: aynı soruda iki hızlı tuş/tıklama iki kez
+- [x] **F16.5** 🟠 [D] Testte soru atlanıyor ve takılıyor: aynı soruda iki hızlı tuş/tıklama iki kez
   ilerletiyor; atlanan soru cevapsız kalınca son soruda hiçbir şey olmuyor. `pages/Assessment`.
-- [ ] **F16.6** 🟠 [D] A-D kısayolları `Ctrl+A` ile ve ⌘K paletine yazı yazarken de cevap veriyor.
-- [ ] **F16.7** 🟠 [D] Arama Türkçe büyük `İ` ile eşleşmiyor: "istanbul" `/impact` aramasında 0 sonuç,
+- [x] **F16.6** 🟠 [D] A-D kısayolları `Ctrl+A` ile ve ⌘K paletine yazı yazarken de cevap veriyor.
+- [x] **F16.7** 🟠 [D] Arama Türkçe büyük `İ` ile eşleşmiyor: "istanbul" `/impact` aramasında 0 sonuç,
   `/careers`'da 0 ilan. Aynı `toLowerCase` kalıbı yardım, sözlük, blog, vaka ve komut filtresinde de var
   → `core/lib/search.js` içindeki `fold` kullanılsın.
-- [ ] **F16.8** 🟠 [D] Mobil menü: odak içeri girmiyor, Tab arkadaki sayfaya gidiyor, sayfa kayıyor,
+- [x] **F16.8** 🟠 [D] Mobil menü: odak içeri girmiyor, Tab arkadaki sayfaya gidiyor, sayfa kayıyor,
   `dialog` rolü yok.
-- [ ] **F16.9** 🟠 [D] ⌘K paleti: ok tuşlarıyla inince seçili satır görünür alandan çıkıyor.
-- [ ] **F16.10** 🟠 [K] Küre `touch-action: none` veriyor: telefonda parmak kürenin üstündeyken sayfa
+- [x] **F16.9** 🟠 [D] ⌘K paleti: ok tuşlarıyla inince seçili satır görünür alandan çıkıyor.
+- [x] **F16.10** 🟠 [K] Küre `touch-action: none` veriyor: telefonda parmak kürenin üstündeyken sayfa
   kaydırılamıyor (özellikle `/services` içindeki küçük küre).
 
 **Orta**

@@ -1,3 +1,5 @@
+import { fold } from '../lib/fold.js';
+
 export const POSTS = [
   {
     slug: 'reality-lies-within-data',
@@ -707,14 +709,13 @@ export const blockText = (b) => (typeof b === 'string' ? b : b?.h || '');
 // body in the active language. An empty/whitespace query returns the list
 // unchanged so it composes cleanly with filterByTag (AND semantics).
 export function searchPosts(posts, query, lang = 'tr') {
-  const q = String(query ?? '').trim().toLowerCase();
+  const q = fold(String(query ?? '').trim());
   if (!q) return posts;
   return posts.filter((p) => {
     const hay = [p.title?.[lang], p.excerpt?.[lang], p.tag?.[lang], ...(p.body?.[lang] || []).map(blockText)]
       .filter(Boolean)
-      .join(' ')
-      .toLowerCase();
-    return hay.includes(q);
+      .join(' ');
+    return fold(hay).includes(q);
   });
 }
 

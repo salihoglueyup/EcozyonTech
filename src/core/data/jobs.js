@@ -1,3 +1,5 @@
+import { fold } from '../lib/fold.js';
+
 // Bilingual open positions for the Careers page. Each job carries enough
 // structured content (location, level, responsibilities, requirements) to
 // render a real role detail. `id` doubles as the deep-link slug (?job=<id>).
@@ -208,14 +210,13 @@ export function filterByTeam(jobs, teamId) {
 // location and type in the active language. An empty query returns the list
 // unchanged so it composes with filterByTeam (AND semantics).
 export function searchJobs(jobs, query, lang = 'tr') {
-  const q = String(query ?? '').trim().toLowerCase();
+  const q = fold(String(query ?? '').trim());
   if (!q) return jobs;
   return jobs.filter((j) => {
     const hay = [j.title?.[lang], j.desc?.[lang], j.team?.[lang], j.level?.[lang], j.location?.[lang], j.type?.[lang]]
       .filter(Boolean)
-      .join(' ')
-      .toLowerCase();
-    return hay.includes(q);
+      .join(' ');
+    return fold(hay).includes(q);
   });
 }
 
