@@ -50,7 +50,7 @@ ekran okuyucu denenmedi. Bu yüzden "tüm hatalar" garantisi yoktur; Faz 16 yeni
 - [x] **F0.2** ⚪ [K] `AGENTS.md`, `.agents/`, `.codex/` izlenmiyor. Kime ait olduklarını sor; ya commit
   edilir ya `.gitignore`'a girer. Sormadan dokunma.
 - [ ] **F0.3** ⚪ [K] Birleşmiş yerel/uzak dalları listele; silme için onay al.
-- [ ] **F0.4** ⚪ [?] (diğer fazlardan sonra yapılacak) `docs/01…15` ve `FULL-DOCUMENTATION.md` güvenlik değişikliklerinden (oturum, 2FA,
+- [x] **F0.4** ⚪ [?] (diğer fazlardan sonra yapılacak) `docs/01…15` ve `FULL-DOCUMENTATION.md` güvenlik değişikliklerinden (oturum, 2FA,
   bülten onayı, CSP, logolar) önce yazılmış olabilir; kodla karşılaştır, eskiyen yerleri güncelle.
 - **Bitti:** belge `main`'de, `git status` temiz.
 
@@ -136,6 +136,7 @@ ekran okuyucu denenmedi. Bu yüzden "tüm hatalar" garantisi yoktur; Faz 16 yeni
 - [x] **F6.7** ⚪ 837 satırlık dosyayı sekme başına bileşene böl (davranış aynı; önce test).
 - [ ] **F6.8** ⚪ Uzun listeler için sayfalama (API `limit/offset`).
   Not: liste sayfa sayfa (20'şer) gösteriliyor; API `limit/offset` henüz yok, kutu bu yüzden açık.
+  Karar: bu boyuttaki bir demo için eklenmiyor (özet sayıları ve bülten gönderimi tam listeyi kullanıyor).
 
 ## Faz 7 — Güvenlik sıkılaştırma
 - [x] **F7.1** 🟡 [D] CodeQL yok → `.github/workflows/codeql.yml` (PR, main, haftalık).
@@ -183,7 +184,7 @@ Hepsi [K]: tıklanınca hiçbir şey yapmıyor. Her biri için karar: **bağla**
   `TechMarquee.jsx:18`; `DashboardPreview`, `FeatureBento` taranacak) → `core/i18n/ns/`.
 - [x] **F10.2** 🟡 [K] Dashboard, hero, how-it-works maketlerindeki sabit metinler ("LIVE", "AI tip",
   "Apply suggestion", "Bisikletle git") iki dile alınır.
-- [ ] **F10.3** ⚪ [K] Satır içi `isTr ? …` üçlüleri (dashboard 32, contact 21, use-cases 15, press 9,
+- [ ] **F10.3** _(beklemede: sözlük giriş paketinde, 47,8/48 kB; metinleri oraya taşımak sınırı aşar)_ ⚪ [K] Satır içi `isTr ? …` üçlüleri (dashboard 32, contact 21, use-cases 15, press 9,
   about 7 …) sözlüğe taşınır; dosya dosya, görünüm değişmeden.
   Not: bu satırlar zaten iki dilli; sözlüğe taşımak giriş paketini (46.6/48 kB) aşırır. Saf düzenleme olduğu için açık bırakıldı.
 - [x] **F10.4** 🟡 Sabit metni yakalayan test: her rota EN'de Türkçe, TR'de İngilizce cümle içermesin

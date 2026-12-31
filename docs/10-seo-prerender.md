@@ -111,24 +111,24 @@ Her route için `headFor()` fonksiyonu şu etiketleri üretir:
 
 ```html
 <!-- Canonical URL -->
-<link rel="canonical" href="https://ecozyon.tech/services" />
+<link rel="canonical" href="https://ecozyon-tech.vercel.app/services" />
 
 <!-- Open Graph -->
 <meta property="og:title" content="Çözümler — Ecozyon Tech" />
 <meta property="og:description" content="Ecozyon Tech çözümleri..." />
-<meta property="og:url" content="https://ecozyon.tech/services" />
-<meta property="og:image" content="https://ecozyon.tech/og/route-services.png" />
+<meta property="og:url" content="https://ecozyon-tech.vercel.app/services" />
+<meta property="og:image" content="https://ecozyon-tech.vercel.app/og/route-services.png" />
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Çözümler — Ecozyon Tech" />
 <meta name="twitter:description" content="Ecozyon Tech çözümleri..." />
-<meta name="twitter:image" content="https://ecozyon.tech/og/route-services.png" />
+<meta name="twitter:image" content="https://ecozyon-tech.vercel.app/og/route-services.png" />
 
 <!-- Hreflang -->
-<link rel="alternate" hreflang="tr" href="https://ecozyon.tech/services" />
-<link rel="alternate" hreflang="en" href="https://ecozyon.tech/services?lang=en" />
-<link rel="alternate" hreflang="x-default" href="https://ecozyon.tech/services" />
+<link rel="alternate" hreflang="tr" href="https://ecozyon-tech.vercel.app/services" />
+<link rel="alternate" hreflang="en" href="https://ecozyon-tech.vercel.app/en/services" />
+<link rel="alternate" hreflang="x-default" href="https://ecozyon-tech.vercel.app/services" />
 
 <!-- JSON-LD -->
 <script type="application/ld+json">[...]</script>
@@ -203,20 +203,20 @@ ldScript(nodes);  // Birden fazla node'u tek <script> tag'ine saralar
 
 ## Hreflang Alternates
 
-Her route TR canonical + EN `?lang=en` alternatif olarak sunulur:
+Her sayfa iki kez üretilir: Türkçe kök adreste, İngilizce `/en` altında; her
+biri kendi başlık, açıklama, canonical, JSON-LD ve OG kartına (`og/`, `og/en/`)
+sahiptir. `alternates(path)` TR, EN ve x-default (TR) adreslerini yazar; aynı
+liste `<head>` ve `sitemap.xml` içinde kullanılır. Blog yazısı başlığı 70
+karakteri aşacaksa sondaki marka eki yazılmaz (`pageTitle`, `core/config/site.js`).
+`e2e/seo.spec.js` sitemap'teki her sayfanın başlığını denetler.
 
-```javascript
-function hreflangFor(url) {
-  const en = `${url}${url.includes('?') ? '&' : '?'}lang=en`;
-  return [
-    `<link rel="alternate" hreflang="tr" href="${url}" />`,
-    `<link rel="alternate" hreflang="en" href="${en}" />`,
-    `<link rel="alternate" hreflang="x-default" href="${url}" />`,
-  ];
-}
-```
+## 404 ve istemci rotaları
 
-Aynı yapı hem `<head>` etiketlerinde hem `sitemap.xml`'de tekrarlanır.
+Derleme `dist/404.html` üretir; barındırıcı bilinmeyen adresleri ve eksik
+dosyaları bununla ve 404 durumuyla yanıtlar. Yalnız `/admin`, `/blog/:slug` ve
+`/blog/tag/:tag` (ve `/en` ikizleri) boş kabuk `spa.html`'e yazılır. `npm run
+preview` da aynı kuralları uygular (`scripts/static-routes.mjs`).
+
 
 ## Sitemap ve Robots
 
@@ -227,11 +227,11 @@ Aynı yapı hem `<head>` etiketlerinde hem `sitemap.xml`'de tekrarlanır.
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://ecozyon.tech/</loc>
+    <loc>https://ecozyon-tech.vercel.app/</loc>
     <lastmod>2026-07-14</lastmod>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://ecozyon.tech/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://ecozyon.tech/?lang=en"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecozyon.tech/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://ecozyon-tech.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ecozyon-tech.vercel.app/en"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ecozyon-tech.vercel.app/"/>
   </url>
   <!-- ... tüm route'lar + blog slugları + vaka çalışmaları -->
 </urlset>
@@ -244,24 +244,24 @@ User-agent: *
 Allow: /
 Disallow: /admin
 
-Sitemap: https://ecozyon.tech/sitemap.xml
+Sitemap: https://ecozyon-tech.vercel.app/sitemap.xml
 ```
 
 ## RSS Feed
 
 **Builder:** `src/core/lib/feed.js`
 
-RSS 2.0 formatında blog feed'i:
+RSS 2.0 formatında blog feed'i (`/feed.xml` ve `/en/feed.xml`):
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
     <title>Ecozyon Tech — Blog</title>
-    <link>https://ecozyon.tech/blog</link>
+    <link>https://ecozyon-tech.vercel.app/blog</link>
     <item>
       <title>...</title>
-      <link>https://ecozyon.tech/blog/slug</link>
+      <link>https://ecozyon-tech.vercel.app/blog/slug</link>
       <pubDate>...</pubDate>
       <description>...</description>
     </item>

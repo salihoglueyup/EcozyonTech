@@ -75,15 +75,16 @@ graph TD
 
 - **Workbox kullanılmıyor** — basitlik ve kontrol
 - **El yazması** — navigasyon ve asset stratejileri açıkça tanımlı
-- **Cache versioning** — `CACHE` sabitini artırarak tüm cache invalidate edilir
+- **Cache versioning** — sürüm derlemede üretilir
 
 ## Precache Listesi
 
 ```javascript
-const CACHE = 'ecozyon-v2';
+const CACHE = `ecozyon-${VERSION}`;
 const PRECACHE = [
   '/',                              // Ana sayfa
   '/offline.html',                  // Offline fallback
+  '/offline.css',
   '/manifest.webmanifest',          // PWA manifest
   '/icon.svg',                      // Uygulama ikonu
   '/favicon.svg',                   // Favicon
@@ -125,27 +126,13 @@ sequenceDiagram
     end
 ```
 
-### Asset'ler: Cache-First
+### Diğer dosyalar
 
-```mermaid
-sequenceDiagram
-    participant B as Tarayıcı
-    participant SW as Service Worker
-    participant C as Cache
-    participant N as Ağ
+- Adında içerik özeti olan `/assets/*` dosyaları **cache-first**.
+- Diğer her şey (yazı tipleri, `feed.xml`, `sitemap.xml`, logolar):
+  önbellekteki kopya hemen verilir, arkada tazelenir (stale-while-revalidate).
+- Yalnız başarılı yanıtlar saklanır; `/api/*` hiç önbelleğe alınmaz.
 
-    B->>SW: GET /assets/chunk-abc.js
-    SW->>C: cache.match
-    alt Cache'te var
-        C-->>SW: Cached asset
-        SW-->>B: Cached asset (anında)
-    else Cache'te yok
-        SW->>N: fetch
-        N-->>SW: 200 Asset
-        SW->>C: cache.put (ilk kez)
-        SW-->>B: 200 Asset
-    end
-```
 
 ### Kapsam Dışı
 
@@ -154,23 +141,10 @@ sequenceDiagram
 
 ## Cache Versioning
 
-```javascript
-const CACHE = 'ecozyon-v2';
+`public/sw.js` içindeki `VERSION` yer tutucusunu derleme doldurur
+(`scripts/stamp-sw.mjs`); her yayın kendiliğinden yeni bir önbellek açar ve
+`activate` eskileri siler. Elle artırılacak bir sabit yoktur.
 
-// activate event: eski cache'leri temizle
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))
-      )
-    ).then(() => self.clients.claim()),
-  );
-});
-```
-
-Cache invalidation: `CACHE` sabitini `'ecozyon-v3'` olarak değiştirmek,
-bir sonraki activate'te tüm eski cache'leri siler.
 
 ## Registration
 

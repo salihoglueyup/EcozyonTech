@@ -59,7 +59,7 @@ export function AppProvider({ children }) {
 
 ```
 App.jsx
-└── BrowserRouter
+└── LocalizedRouter
     └── AppShell.jsx
         └── AppProvider          ← TÜM state burada
             └── ToastProvider

@@ -105,7 +105,7 @@ coverage: {
 |----------|-------|
 | `src/main.jsx` | Entry point, yan etki |
 | `src/entry-server.jsx` | SSR entry, build-time only |
-| `src/app/App.jsx` | Sadece BrowserRouter wrapper |
+| `src/app/App.jsx` | Sadece LocalizedRouter sarmalayıcısı |
 | `src/shared/3d/**` | Three.js imperatif, jsdom'da render edilemez |
 | `src/features/impact-map/**` | Three.js bağımlı |
 | `src/features/dashboard/**` | Three.js bağımlı |
