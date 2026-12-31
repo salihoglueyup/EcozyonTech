@@ -11,6 +11,7 @@ import { ErrorBoundary } from '@/shared/ui/ErrorBoundary';
 // neither competes with first paint.
 const CommandPalette = lazy(() => import('@/shared/ui/CommandPalette'));
 const OnboardingTour = lazy(() => import('@/shared/ui/OnboardingTour'));
+const CustomCursor = lazy(() => import('@/shared/ui/CustomCursor').then((m) => ({ default: m.CustomCursor })));
 import BackToTop from '@/shared/ui/BackToTop';
 import { DevTweaks } from '@/features/dev-tweaks/DevTweaks';
 import VitalsHud from '@/shared/ui/VitalsHud';
@@ -167,6 +168,7 @@ export default function MainLayout() {
         <Suspense fallback={null}>
           <CommandPalette initialOpen={searchAsked} />
           <OnboardingTour />
+          <CustomCursor />
         </Suspense>
       )}
       <BackToTop label={t.a11y.backToTop} />

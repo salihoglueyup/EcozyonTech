@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { ROUTE_LOADERS } from './routes';
+import { toLang } from '@/core/lib/langPath';
 
 // Hover/focus route prefetch: warm a lazy route's JS chunk before the user
 // navigates, so the transition resolves instantly. Built from the single
@@ -17,7 +18,8 @@ const HOME = ROUTE_LOADERS.find((r) => r.index);
 
 // Resolve a pathname to its lazy import thunk (or null). Static and `:param`
 // routes both match; '*'/NotFound is intentionally never prefetched.
-export function findLoader(pathname) {
+export function findLoader(path) {
+  const pathname = toLang(path, 'tr');
   if (pathname === '/') return HOME?.load || null;
   for (const m of MATCHERS) if (m.re.test(pathname)) return m.load;
   return null;

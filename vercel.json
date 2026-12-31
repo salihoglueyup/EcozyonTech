@@ -31,6 +31,10 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/", "has": [{ "type": "query", "key": "lang", "value": "en" }], "destination": "/en", "permanent": true },
+    { "source": "/:path((?!en$|en/|api/).+)", "has": [{ "type": "query", "key": "lang", "value": "en" }], "destination": "/en/:path", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/api/admin/:path*",

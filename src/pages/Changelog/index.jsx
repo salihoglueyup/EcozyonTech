@@ -1,3 +1,4 @@
+import { toLang } from '@/core/lib/langPath';
 import { Link } from 'react-router-dom';
 import { PageHeader, RelatedRoutes } from '@/shared/ui/primitives';
 import { Reveal } from '@/shared/ui/useReveal';
@@ -79,7 +80,7 @@ export default function ChangelogPage() {
             releases without checking back manually. */}
         <div className="mt-2 text-[13px] text-slate-600 dark:text-slate-400">
           {c.subscribe}{' '}
-          <a href="/feed.xml" className="font-medium text-slate-900 dark:text-slate-100 underline underline-offset-4 decoration-emerald-500 decoration-2">RSS</a>
+          <a href={toLang('/feed.xml', lang)} className="font-medium text-slate-900 dark:text-slate-100 underline underline-offset-4 decoration-emerald-500 decoration-2">RSS</a>
           <span className="text-slate-300 dark:text-slate-600"> · </span>
           <Link to="/blog" className="font-medium text-slate-900 dark:text-slate-100 underline underline-offset-4 decoration-emerald-500 decoration-2">Blog</Link>
         </div>

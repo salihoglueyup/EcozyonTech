@@ -8,6 +8,7 @@ import { useToast } from '@/shared/ui/Toast';
 import { Reveal } from '@/shared/ui/useReveal';
 import { useDocumentMeta } from '@/core/hooks/useDocumentMeta';
 import { routeByKey, SITE } from '@/core/config/site';
+import { toLang } from '@/core/lib/langPath';
 import { track } from '@/core/lib/telemetry';
 import {
   QUESTIONS,
@@ -108,7 +109,7 @@ export default function AssessmentPage() {
   const breakdown = categoryBreakdown(answers);
 
   const share = async () => {
-    const url = `${SITE.url}/assessment`;
+    const url = SITE.url + toLang('/assessment', lang);
     const text = lang === 'tr'
       ? `Sürdürülebilirlik skorum ${score}/100 — sen de ölç: ${url}`
       : `My sustainability score is ${score}/100 — measure yours: ${url}`;

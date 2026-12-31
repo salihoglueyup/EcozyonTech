@@ -11,10 +11,9 @@ test.describe('preferences', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 
-  test('?lang=en renders English (the prerendered hreflang alternate)', async ({ page }) => {
-    // The prerendered <link hreflang="en"> points at …?lang=en; visiting it
-    // must actually switch the app to English for the alternate to be honest.
+  test('the old ?lang=en address moves to the English page', async ({ page }) => {
     await page.goto('/about?lang=en');
+    await expect(page).toHaveURL(/\/en\/about/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 

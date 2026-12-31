@@ -12,6 +12,7 @@ import { CASES } from '../src/core/data/cases.js';
 import { HELP } from '../src/core/data/help.js';
 import { TIERS, PRICING_FAQ } from '../src/core/data/pricing.js';
 import { buildFeed } from '../src/core/lib/feed.js';
+import { toLang } from '../src/core/lib/langPath.js';
 import { ogCardSvg } from '../src/core/lib/og.js';
 import { GLOSSARY, glossaryByIds } from '../src/core/data/glossary.js';
 import { blogPosting, article, website, faqPage, product, breadcrumbList, collectionPage, definedTermSet, ldScript } from '../src/core/lib/jsonld.js';
@@ -56,11 +57,16 @@ const svgToPng = (svg) =>
     .asPng();
 
 // Branded OG cards via the shared (unit-tested) builder.
-const postOgSvg = (post) =>
+const LANGS = ['tr', 'en'];
+const CASE_LABEL = { tr: 'Örnek vaka', en: 'Case study' };
+const absolute = (path, lang) => SITE.url + toLang(path, lang);
+const ogDir = (lang) => (lang === 'en' ? 'og/en' : 'og');
+
+const postOgSvg = (post, lang) =>
   ogCardSvg({
     eyebrow: 'Ecozyon Tech · Blog',
-    title: post.title.tr,
-    subtitle: post.excerpt.tr,
+    title: post.title[lang],
+    subtitle: post.excerpt[lang],
     footerLeft: `${SITE.domain.toUpperCase()}/BLOG`,
     footerRight: post.date || today,
     variant: 'post',
@@ -78,60 +84,63 @@ const routeOgSvg = (route) =>
     variant: ROUTE_VARIANT[route.key] || 'default',
   });
 
-const caseOgSvg = (cs) =>
+const caseOgSvg = (cs, lang) =>
   ogCardSvg({
-    eyebrow: `Ecozyon Tech · Örnek vaka · ${cs.city}`,
-    title: cs.client.tr,
-    subtitle: cs.summary.tr,
+    eyebrow: `Ecozyon Tech · ${CASE_LABEL[lang]} · ${cs.city}`,
+    title: cs.client[lang],
+    subtitle: cs.summary[lang],
     footerLeft: `${SITE.domain.toUpperCase()}/CASES`,
     footerRight: String(cs.year),
     variant: 'case',
   });
 
-// Build the list of concrete URLs to prerender.
-const routes = ROUTES.filter((r) => r.path !== '*' && !r.path.includes(':')).map((r) => ({
-  path: r.path,
-  key: r.key,
-  title: r.title.tr,
-  navTitle: r.nav.tr,
-  desc: r.description?.tr || SITE.description,
-  lastmod: today,
-}));
-for (const p of BLOG_POSTS) {
-  routes.push({
-    path: `/blog/${p.slug}`,
-    title: `${p.title.tr} — Ecozyon Tech`,
-    desc: p.excerpt.tr,
-    lastmod: p.date || today,
-    post: p, // carry the post so we can emit BlogPosting JSON-LD
-  });
-}
-for (const tg of postTags(BLOG_POSTS)) {
-  routes.push({
-    path: `/blog/tag/${tagSlug(tg.id)}`,
-    title: `${tg.label.tr} — Blog — Ecozyon Tech`,
-    desc: `${tg.label.tr} etiketli yazılar — Ecozyon Tech`,
+// The list of concrete pages to prerender in one language. `path` is the bare
+// (Turkish) address; the English page lives at the same path under /en.
+function routesFor(lang) {
+  const routes = ROUTES.filter((r) => r.path !== '*' && !r.path.includes(':')).map((r) => ({
+    path: r.path,
+    key: r.key,
+    title: r.title[lang],
+    navTitle: r.nav[lang],
+    desc: r.description?.[lang] || SITE.description,
     lastmod: today,
-    tag: tg, // carry the tag so we can emit a BreadcrumbList
-  });
-}
-for (const cs of CASES) {
-  routes.push({
-    path: `/cases/${cs.slug}`,
-    title: `${cs.client.tr} (Örnek vaka) — Ecozyon Tech`,
-    desc: `Örnek vaka: ${cs.summary.tr}`,
-    lastmod: today,
-    caseStudy: cs, // carry the case so we can emit Article JSON-LD + OG card
-  });
+  }));
+  for (const p of BLOG_POSTS) {
+    routes.push({
+      path: `/blog/${p.slug}`,
+      title: `${p.title[lang]} — Ecozyon Tech`,
+      desc: p.excerpt[lang],
+      lastmod: p.date || today,
+      post: p, // carry the post so we can emit BlogPosting JSON-LD
+    });
+  }
+  for (const tg of postTags(BLOG_POSTS)) {
+    routes.push({
+      path: `/blog/tag/${tagSlug(tg.id)}`,
+      title: `${tg.label[lang]} — Blog — Ecozyon Tech`,
+      desc: lang === 'tr' ? `${tg.label.tr} etiketli yazılar — Ecozyon Tech` : `Posts tagged ${tg.label.en} — Ecozyon Tech`,
+      lastmod: today,
+      tag: tg, // carry the tag so we can emit a BreadcrumbList
+    });
+  }
+  for (const cs of CASES) {
+    routes.push({
+      path: `/cases/${cs.slug}`,
+      title: `${cs.client[lang]} (${CASE_LABEL[lang]}) — Ecozyon Tech`,
+      desc: `${CASE_LABEL[lang]}: ${cs.summary[lang]}`,
+      lastmod: today,
+      caseStudy: cs, // carry the case so we can emit Article JSON-LD + OG card
+    });
+  }
+  return routes;
 }
 
-// Bilingual nav label for a parent section (used in breadcrumb trails).
-const sectionName = (key) => routeByKey(key)?.nav.tr || key;
-const HOME_CRUMB = { name: routeByKey('home')?.nav.tr || 'Ana Sayfa', path: '/' };
+// Nav label for a parent section (used in breadcrumb trails).
+const crumb = (key, lang) => ({ name: routeByKey(key)?.nav[lang] || key, path: toLang(routeByKey(key)?.path || '/', lang) });
 
 // One Offer per pricing tier; Free/Enterprise (no numeric amount) → price 0.
-const pricingOffers = TIERS.map((tier) => ({
-  name: tier.name.tr,
+const pricingOffers = (lang) => TIERS.map((tier) => ({
+  name: tier.name[lang],
   price: tier.amounts?.USD ?? 0,
   currency: 'USD',
 }));
@@ -139,60 +148,68 @@ const pricingOffers = TIERS.map((tier) => ({
 // schema.org JSON-LD node(s) appropriate for a route, built from the shared
 // (unit-tested) builders. Every non-home page gets a BreadcrumbList; content
 // types add their own (BlogPosting/Article), and pricing/help add commerce/FAQ.
-function structuredData(route, url) {
+function structuredData(route, url, lang) {
   const nodes = [];
+  const home = crumb('home', lang);
+  const image = (name) => `${SITE.url}/${ogDir(lang)}/${name}.png`;
+  const caseName = (c) => `${c.client[lang]} (${CASE_LABEL[lang]})`;
   if (route.key === 'home') {
-    nodes.push(website(SITE, 'tr'));
+    const node = website(SITE, lang);
+    if (lang === 'en') {
+      node.url = absolute('/', lang);
+      node.potentialAction.target.urlTemplate = `${absolute('/search', lang)}?q={search_term_string}`;
+    }
+    nodes.push(node);
   } else if (route.post) {
     const p = route.post;
-    nodes.push(blogPosting({ post: p, url, site: SITE, image: `${SITE.url}/og/${p.slug}.png`, lang: 'tr', terms: glossaryByIds(p.terms || []) }));
-    nodes.push(breadcrumbList([HOME_CRUMB, { name: sectionName('blog'), path: '/blog' }, { name: p.title.tr }], SITE));
+    const node = blogPosting({ post: p, url, site: SITE, image: image(p.slug), lang, terms: glossaryByIds(p.terms || []) });
+    for (const term of node.mentions || []) term['@id'] = term['@id'].replace(`${SITE.url}/glossary`, absolute('/glossary', lang));
+    nodes.push(node);
+    nodes.push(breadcrumbList([home, crumb('blog', lang), { name: p.title[lang] }], SITE));
   } else if (route.caseStudy) {
     const c = route.caseStudy;
-    nodes.push(article({ headline: `${c.client.tr} (Örnek vaka)`, description: `Örnek vaka: ${c.summary.tr}`, url, site: SITE, image: `${SITE.url}/og/case-${c.slug}.png`, lang: 'tr' }));
-    nodes.push(breadcrumbList([HOME_CRUMB, { name: sectionName('cases'), path: '/cases' }, { name: `${c.client.tr} (Örnek vaka)` }], SITE));
+    nodes.push(article({ headline: caseName(c), description: `${CASE_LABEL[lang]}: ${c.summary[lang]}`, url, site: SITE, image: image(`case-${c.slug}`), lang }));
+    nodes.push(breadcrumbList([home, crumb('cases', lang), { name: caseName(c) }], SITE));
   } else if (route.tag) {
-    nodes.push(breadcrumbList([HOME_CRUMB, { name: sectionName('blog'), path: '/blog' }, { name: route.tag.label.tr }], SITE));
+    nodes.push(breadcrumbList([home, crumb('blog', lang), { name: route.tag.label[lang] }], SITE));
   } else if (route.key) {
+    const page = { name: route.navTitle, description: route.desc, url };
     if (route.key === 'pricing') {
-      nodes.push(product({ name: `${SITE.name} — ${route.navTitle}`, description: route.desc, url, site: SITE, offers: pricingOffers, currency: 'USD', lang: 'tr' }));
-      nodes.push(faqPage(PRICING_FAQ, 'tr'));
+      nodes.push(product({ ...page, name: `${SITE.name} — ${route.navTitle}`, site: SITE, offers: pricingOffers(lang), currency: 'USD', lang }));
+      nodes.push(faqPage(PRICING_FAQ, lang));
     } else if (route.key === 'help') {
-      nodes.push(faqPage(HELP, 'tr'));
+      nodes.push(faqPage(HELP, lang));
     } else if (route.key === 'glossary') {
-      nodes.push(definedTermSet({ name: route.navTitle, description: route.desc, url, terms: GLOSSARY, site: SITE, lang: 'tr' }));
+      nodes.push(definedTermSet({ ...page, terms: GLOSSARY, site: SITE, lang }));
     } else if (route.key === 'blog') {
-      nodes.push(collectionPage({ name: route.navTitle, description: route.desc, url, items: BLOG_POSTS.map((p) => ({ name: p.title.tr, path: `/blog/${p.slug}` })), site: SITE, lang: 'tr' }));
+      nodes.push(collectionPage({ ...page, items: BLOG_POSTS.map((p) => ({ name: p.title[lang], path: toLang(`/blog/${p.slug}`, lang) })), site: SITE, lang }));
     } else if (route.key === 'cases') {
-      nodes.push(collectionPage({ name: route.navTitle, description: route.desc, url, items: CASES.map((c) => ({ name: `${c.client.tr} (Örnek vaka)`, path: `/cases/${c.slug}` })), site: SITE, lang: 'tr' }));
+      nodes.push(collectionPage({ ...page, items: CASES.map((c) => ({ name: caseName(c), path: toLang(`/cases/${c.slug}`, lang) })), site: SITE, lang }));
     }
-    nodes.push(breadcrumbList([HOME_CRUMB, { name: route.navTitle }], SITE));
+    nodes.push(breadcrumbList([home, { name: route.navTitle }], SITE));
   }
   return nodes;
 }
 
-// hreflang alternates. The site is one URL per route serving TR by default;
-// `?lang=en` makes the client render English, so it is the EN alternate.
-function hreflangFor(url) {
-  const en = `${url}${url.includes('?') ? '&' : '?'}lang=en`;
-  return [
-    `<link rel="alternate" hreflang="tr" href="${esc(url)}" />`,
-    `<link rel="alternate" hreflang="en" href="${esc(en)}" />`,
-    `<link rel="alternate" hreflang="x-default" href="${esc(url)}" />`,
-  ].join('\n    ');
-}
+// Each page exists twice, so each names both addresses; Turkish is the default.
+const alternates = (path) => [
+  ['tr', absolute(path, 'tr')],
+  ['en', absolute(path, 'en')],
+  ['x-default', absolute(path, 'tr')],
+];
 
-function headFor(route) {
-  const url = SITE.url + (route.path === '/' ? '/' : route.path);
+function headFor(route, lang) {
+  const url = absolute(route.path, lang);
   // Every route gets its own branded OG card: posts by slug, cases by slug,
   // pages by key.
-  const ogImage = route.post
-    ? `${SITE.url}/og/${route.post.slug}.png`
+  const ogName = route.post
+    ? route.post.slug
     : route.caseStudy
-      ? `${SITE.url}/og/case-${route.caseStudy.slug}.png`
+      ? `case-${route.caseStudy.slug}`
       : route.key
-        ? `${SITE.url}/og/route-${route.key}.png`
+        ? `route-${route.key}`
         : null;
+  const ogImage = ogName && `${SITE.url}/${ogDir(lang)}/${ogName}.png`;
   const tags = [
     `<link rel="canonical" href="${esc(url)}" />`,
     `<meta property="og:title" content="${esc(route.title)}" />`,
@@ -210,8 +227,8 @@ function headFor(route) {
       `<meta name="twitter:image" content="${esc(ogImage)}" />`,
     );
   }
-  tags.push(hreflangFor(url));
-  const ld = structuredData(route, url);
+  tags.push(...alternates(route.path).map(([hreflang, href]) => `<link rel="alternate" hreflang="${hreflang}" href="${esc(href)}" />`));
+  const ld = structuredData(route, url, lang);
   if (ld.length) tags.push(ldScript(ld));
   return tags.join('\n    ');
 }
@@ -219,20 +236,19 @@ function headFor(route) {
 // Emit branded OG SVGs to dist/og/ before HTML generation so the injected
 // og:image / canonical references point at live files. Posts by slug, pages
 // by route-<key>.
-await mkdir(join(distDir, 'og'), { recursive: true });
+await mkdir(join(distDir, 'og', 'en'), { recursive: true });
 let ogCount = 0;
-for (const p of BLOG_POSTS) {
-  await writeFile(join(distDir, 'og', `${p.slug}.png`), svgToPng(postOgSvg(p)));
+const writeOg = async (lang, name, svg) => {
+  await writeFile(join(distDir, ogDir(lang), `${name}.png`), svgToPng(svg));
   ogCount++;
-}
-for (const cs of CASES) {
-  await writeFile(join(distDir, 'og', `case-${cs.slug}.png`), svgToPng(caseOgSvg(cs)));
-  ogCount++;
-}
-for (const route of routes) {
-  if (route.post || route.caseStudy || !route.key) continue;
-  await writeFile(join(distDir, 'og', `route-${route.key}.png`), svgToPng(routeOgSvg(route)));
-  ogCount++;
+};
+for (const lang of LANGS) {
+  for (const p of BLOG_POSTS) await writeOg(lang, p.slug, postOgSvg(p, lang));
+  for (const cs of CASES) await writeOg(lang, `case-${cs.slug}`, caseOgSvg(cs, lang));
+  for (const route of routesFor(lang)) {
+    if (route.post || route.caseStudy || !route.key) continue;
+    await writeOg(lang, `route-${route.key}`, routeOgSvg(route));
+  }
 }
 // Default brand card referenced by index.html (og:image fallback).
 await writeFile(
@@ -262,40 +278,42 @@ const notFound = template
 await writeFile(join(distDir, '404.html'), notFound);
 
 let count = 0;
-for (const route of routes) {
-  const appHtml = await render(route.path);
-  const html = template
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(route.title)}</title>`)
-    .replace(
-      /<meta\s+name="description"[\s\S]*?\/>/,
-      `<meta name="description" content="${esc(route.desc)}" />`,
-    )
-    .replace('<!--ssr-head-->', headFor(route))
-    .replace('<!--ssr-outlet-->', appHtml);
+for (const lang of LANGS) {
+  const base = lang === 'en'
+    ? template.replace('<html lang="tr">', '<html lang="en">').replace('href="/feed.xml"', 'href="/en/feed.xml"')
+    : template;
+  for (const route of routesFor(lang)) {
+    const address = toLang(route.path, lang);
+    const appHtml = await render(address);
+    const html = base
+      .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(route.title)}</title>`)
+      .replace(
+        /<meta\s+name="description"[\s\S]*?\/>/,
+        `<meta name="description" content="${esc(route.desc)}" />`,
+      )
+      .replace('<!--ssr-head-->', headFor(route, lang))
+      .replace('<!--ssr-outlet-->', appHtml);
 
-  const outPath =
-    route.path === '/'
-      ? join(distDir, 'index.html')
-      : join(distDir, route.path, 'index.html');
-  await mkdir(dirname(outPath), { recursive: true });
-  await writeFile(outPath, html);
-  count++;
+    const outPath =
+      address === '/'
+        ? join(distDir, 'index.html')
+        : join(distDir, address, 'index.html');
+    await mkdir(dirname(outPath), { recursive: true });
+    await writeFile(outPath, html);
+    count++;
+  }
 }
 
-// sitemap.xml — <lastmod> from the post/build date + hreflang alternates that
-// mirror the per-route <head> annotations (TR canonical, ?lang=en for EN).
-const urls = routes
-  .map((r) => {
-    const loc = `${SITE.url}${r.path === '/' ? '/' : r.path}`;
-    const en = `${loc}?lang=en`;
-    const alts = [
-      `    <xhtml:link rel="alternate" hreflang="tr" href="${esc(loc)}"/>`,
-      `    <xhtml:link rel="alternate" hreflang="en" href="${esc(en)}"/>`,
-      `    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(loc)}"/>`,
-    ].join('\n');
-    return `  <url>\n    <loc>${esc(loc)}</loc>\n    <lastmod>${r.lastmod}</lastmod>\n${alts}\n  </url>`;
-  })
-  .join('\n');
+// sitemap.xml — <lastmod> from the post/build date + the same alternates as the
+// per-page <head>.
+const urls = LANGS.flatMap((lang) =>
+  routesFor(lang).map((r) => {
+    const alts = alternates(r.path)
+      .map(([hreflang, href]) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${esc(href)}"/>`)
+      .join('\n');
+    return `  <url>\n    <loc>${esc(absolute(r.path, lang))}</loc>\n    <lastmod>${r.lastmod}</lastmod>\n${alts}\n  </url>`;
+  }),
+).join('\n');
 await writeFile(
   join(distDir, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`,
@@ -308,7 +326,9 @@ await writeFile(
 );
 
 // feed.xml — RSS 2.0 of every blog post (newest-first, as authored).
-await writeFile(join(distDir, 'feed.xml'), buildFeed({ posts: BLOG_POSTS, site: SITE, lang: 'tr' }));
+for (const lang of LANGS) {
+  await writeFile(join(distDir, toLang('/feed.xml', lang)), buildFeed({ posts: BLOG_POSTS, site: SITE, lang }));
+}
 
 // Last: the cache name covers every file written above.
 await stampServiceWorker(distDir);

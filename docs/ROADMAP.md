@@ -203,15 +203,15 @@ Hepsi [K]: tıklanınca hiçbir şey yapmıyor. Her biri için karar: **bağla**
   Not: ekran okuyucuyla elle deneme yapılmadı; bu adım sende.
 
 ## Faz 12 — İngilizce için gerçek sayfalar ve SEO
-- [ ] **F12.1** 🟡 [D] `?lang=en` adresinde sunulan HTML Türkçe (`<html lang="tr">`): hreflang "en" alternatifi
+- [x] **F12.1** 🟡 [D] `?lang=en` adresinde sunulan HTML Türkçe (`<html lang="tr">`): hreflang "en" alternatifi
   JavaScript çalıştırmayan tarayıcıya Türkçe görünür. `/en/...` rotalarını önceden üret.
-- [ ] **F12.2** Router, `AppProvider` (dil adresten), `prerender.mjs`, sitemap, hreflang, dil düğmesi,
+- [x] **F12.2** Router, `AppProvider` (dil adresten), `prerender.mjs`, sitemap, hreflang, dil düğmesi,
   `?lang=en` → `/en/` yönlendirmesi.
 - [x] **F12.3** 🟡 [D] Bilinmeyen adresler **200** dönüyor (soft 404: `/boyle-bir-sayfa-yok`, `/blog/yok`) →
   gerçek `404.html` + Vercel rewrite'ı yalnız bilinen istemci rotalarına (`/admin`, DB'den gelen
   `/blog/:slug`).
 - [x] **F12.4** ⚪ [D] Olmayan dosya istekleri de (ör. eksik görsel) 200 HTML dönüyor — F12.3 ile çözülür.
-- [ ] **F12.5** ⚪ [?] `feed.xml` İngilizce sürümü; DB yazıları feed ve sitemap'te mi.
+- [x] **F12.5** ⚪ [?] `feed.xml` İngilizce sürümü; DB yazıları feed ve sitemap'te mi.
 - [ ] **F12.6** ⚪ Zengin sonuç testi (JSON-LD), başlık/açıklama uzunlukları.
 - **Not:** büyük iş; kendi planı yazılsın (router ve hydration riski).
 

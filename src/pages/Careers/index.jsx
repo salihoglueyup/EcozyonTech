@@ -9,6 +9,7 @@ import { useDocumentMeta } from '@/core/hooks/useDocumentMeta';
 import { Modal } from '@/shared/ui/Modal';
 import { useToast } from '@/shared/ui/Toast';
 import { routeByKey, SITE } from '@/core/config/site';
+import { toLang } from '@/core/lib/langPath';
 import { JOBS, jobTeams, filterByTeam, searchJobs, jobById } from '@/core/data/jobs';
 import { useAllJobs } from '@/core/hooks/useAllJobs';
 import { CultureGrid } from '@/features/culture-grid';
@@ -62,13 +63,13 @@ export default function CareersPage() {
     async (job) => {
       if (typeof window === 'undefined') return;
       try {
-        await navigator.clipboard.writeText(`${SITE.url}/careers?job=${job.id}`);
+        await navigator.clipboard.writeText(SITE.url + toLang(`/careers?job=${job.id}`, lang));
         toast({ message: t.careers.linkCopied, type: 'success' });
       } catch {
         toast({ message: t.careers.shareError, type: 'error' });
       }
     },
-    [toast, t],
+    [toast, t, lang],
   );
   useDocumentMeta(
     meta.title[lang],

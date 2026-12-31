@@ -16,10 +16,11 @@ function rfc822(date, now) {
 }
 
 export function buildFeed({ posts = [], site, lang = 'tr', now = new Date() }) {
-  const self = `${site.url}/feed.xml`;
+  const base = lang === 'en' ? `${site.url}/en` : site.url;
+  const self = `${base}/feed.xml`;
   const items = posts
     .map((p) => {
-      const url = `${site.url}/blog/${p.slug}`;
+      const url = `${base}/blog/${p.slug}`;
       return [
         '    <item>',
         `      <title>${esc(p.title?.[lang])}</title>`,
@@ -36,7 +37,7 @@ export function buildFeed({ posts = [], site, lang = 'tr', now = new Date() }) {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${esc(site.name)} — Blog</title>
-    <link>${site.url}/blog</link>
+    <link>${base}/blog</link>
     <atom:link href="${esc(self)}" rel="self" type="application/rss+xml" />
     <description>${esc(site.description)}</description>
     <language>${esc(lang)}</language>
