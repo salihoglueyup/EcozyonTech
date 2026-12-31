@@ -128,7 +128,7 @@ export default function BlogPostPage() {
 
         {related.length > 0 && (
           <aside className="mt-16 pt-8 border-t border-slate-900/[.08] dark:border-white/[.1]">
-            <h2 className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-emerald-700 mb-4">
+            <h2 className="text-[10.5px] uppercase tracking-[.14em] font-semibold text-emerald-700 dark:text-emerald-400 mb-4">
               {t.blog.related}
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -226,7 +226,7 @@ function ShareBar({ post, lang, t }) {
     'inline-flex items-center justify-center h-8 w-8 rounded-full bg-white/70 dark:bg-white/[.04] ring-1 ring-slate-900/[.08] dark:ring-white/[.1] text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:ring-cyan-500/30 transition';
 
   return (
-    <div className="mt-5 flex items-center gap-2">
+    <div className="mt-5 flex flex-wrap items-center gap-2">
       <span className="text-[11px] uppercase tracking-[.12em] font-semibold text-slate-500 dark:text-slate-400 mr-1">{t.blog.share}</span>
       <Tooltip label="X">
         <a href={links.x} target="_blank" rel="noreferrer" aria-label="X" className={iconBtn}>

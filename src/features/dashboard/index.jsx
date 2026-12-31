@@ -4,6 +4,10 @@ import { SectionHeader, EcoLogo } from '@/shared/ui/primitives';
 import { Tabs } from '@/shared/ui/Tabs';
 import { WorldGlobe } from '@/shared/3d/LazyGlobes';
 import { Reveal } from '@/shared/ui/useReveal';
+import { useApp } from '@/app/providers/AppProvider';
+import { CITIES } from '@/core/data/cities';
+
+const COUNTRIES = new Set(CITIES.map((c) => c.country)).size;
 
 const COPY = {
   tr: {
@@ -34,7 +38,7 @@ function DashboardPreview({ t, lang }) {
   // Live mode pulse — increments every 3s
   useEffect(() => {
     if (!live) return;
-    const id = setInterval(() => setTick((t) => t + 1), 3000);
+    const id = setInterval(() => setTick((t) => t + 1), 1000);
     return () => clearInterval(id);
   }, [live]);
 
@@ -108,7 +112,7 @@ function DashboardPreview({ t, lang }) {
               <span aria-hidden="true" className="h-6 w-6 rounded-md grid place-items-center text-slate-500 dark:text-slate-400">
                 <svg viewBox="0 0 14 14" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M5 4l4 3-4 3" strokeLinecap="round" strokeLinejoin="round"/></svg>
               </span>
-              <button onClick={() => setTick((t) => t + 1)} aria-label={lang === 'tr' ? 'Yenile' : 'Refresh'} className="h-6 w-6 rounded-md grid place-items-center text-slate-500 dark:text-slate-400 hover:bg-slate-900/[.05] hover:text-slate-700 dark:hover:text-slate-300">
+              <button onClick={() => setTick(0)} aria-label={lang === 'tr' ? 'Yenile' : 'Refresh'} className="h-6 w-6 rounded-md grid place-items-center text-slate-500 dark:text-slate-400 hover:bg-slate-900/[.05] hover:text-slate-700 dark:hover:text-slate-300">
                 <svg viewBox="0 0 14 14" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M3 7a4 4 0 0 1 7-2.5M11 7a4 4 0 0 1-7 2.5M3 4v2.5h2.5M11 9.5V7H8.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </button>
             </div>
@@ -128,7 +132,7 @@ function DashboardPreview({ t, lang }) {
                 <span className={`h-1.5 w-1.5 rounded-full ${live ? "bg-emerald-500 animate-pulse" : "bg-slate-400"}`} />
                 {live ? c.live : c.paused}
               </button>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono hidden sm:inline">{lang === "tr" ? `Son güncel: ${tick}s·` : `Last update: ${tick}s·`}</span>
+              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono hidden sm:inline">{lang === "tr" ? `Son güncel: ${tick % 3}s·` : `Last update: ${tick % 3}s·`}</span>
             </div>
           </div>
 
@@ -147,21 +151,23 @@ function DashboardPreview({ t, lang }) {
                   { i: "spark", label: c.nav.budget },
                   { i: "people", label: c.nav.team },
                   { i: "report", label: c.nav.report },
-                ].map((it, i) => (
-                  <button
+                ].map((it, i) => {
+                  const Item = it.v ? "button" : "div";
+                  return (
+                  <Item
                     key={i}
-                    type="button"
-                    onClick={() => it.v && setView(it.v)}
+                    {...(it.v ? { type: "button", onClick: () => setView(it.v) } : {})}
                     className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-[12.5px] text-left ${
                       it.v && it.v === view
                         ? "bg-slate-900 text-white"
-                        : "text-slate-600 dark:text-slate-400 hover:bg-slate-900/[.04] dark:hover:bg-white/[.06]"
+                        : it.v ? "text-slate-600 dark:text-slate-400 hover:bg-slate-900/[.04] dark:hover:bg-white/[.06]" : "text-slate-500 dark:text-slate-400 cursor-default"
                     }`}
                   >
                     <SidebarIcon name={it.i} />
                     {it.label}
-                  </button>
-                ))}
+                  </Item>
+                );
+                })}
               </div>
               <div className="mt-6 pt-5 border-t border-slate-900/[.06]">
                 <div className="text-[10px] uppercase tracking-[.14em] text-slate-500 dark:text-slate-400 font-semibold px-2 mb-2">{c.workspace}</div>
@@ -227,7 +233,7 @@ function ApplyButton({ label, done }) {
 function DashOverview({ t, d, dayLabels, weekHover, setWeekHover, donutHover, setDonutHover, tab, live, tick, onShowSimilar, lang }) {
   const c = COPY[lang];
   // Subtle live-mode mutations
-  const liveUsed = live ? Math.min(d.budget.total, d.budget.used + (tick % 4)) : d.budget.used;
+  const liveUsed = live ? Math.min(d.budget.total, d.budget.used + (Math.floor(tick / 3) % 4)) : d.budget.used;
   const livePct = Math.round((liveUsed / d.budget.total) * 100);
   return (
     <div className="grid grid-cols-12 gap-3">
@@ -347,6 +353,8 @@ function DashOverview({ t, d, dayLabels, weekHover, setWeekHover, donutHover, se
 
 // ── Devices view ───────────────────────────────────────────────────────────
 function DashDevices({ t, lang, tab }) {
+  const { isDark } = useApp();
+  const statusLabel = lang === "tr" ? { online: "çevrimiçi", idle: "boşta", low: "düşük pil" } : { online: "online", idle: "idle", low: "low" };
   const devices = [
     { name: "Ecozyon Band v2", id: "ECZ-08431", battery: 78, sync: lang === "tr" ? "2 dk önce" : "2 min ago", co2: "-1.4 kg", status: "online", user: "Emre Y." },
     { name: "Ecozyon Ring",    id: "ECZ-08432", battery: 92, sync: lang === "tr" ? "şimdi"     : "now",       co2: "-0.8 kg", status: "online", user: "Zeynep D." },
@@ -408,12 +416,12 @@ function DashDevices({ t, lang, tab }) {
               <div className="col-span-1 hidden md:block text-emerald-700 font-medium text-right">{dv.co2}</div>
               <div className="col-span-7 sm:col-span-4 md:col-span-1 text-right">
                 <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10.5px] font-semibold ${
-                  dv.status === "online" ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-500/15"
-                  : dv.status === "low"  ? "bg-amber-50 text-amber-700 ring-1 ring-amber-500/20"
+                  dv.status === "online" ? "bg-emerald-50 dark:bg-emerald-500/[.12] text-emerald-700 dark:text-emerald-300 ring-1 ring-emerald-500/15"
+                  : dv.status === "low"  ? "bg-amber-50 dark:bg-amber-500/[.12] text-amber-700 dark:text-amber-300 ring-1 ring-amber-500/20"
                   : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 ring-1 ring-slate-900/10"
                 }`}>
                   <span className="h-1 w-1 rounded-full bg-current" />
-                  {dv.status}
+                  {statusLabel[dv.status]}
                 </span>
               </div>
             </div>
@@ -439,7 +447,7 @@ function DashDevices({ t, lang, tab }) {
               timeYear={2026}
               showTerminator={false}
               compact={true}
-              theme="light"
+              theme={isDark ? "dark" : "light"}
               borders
               capitals
               ariaLabel={t.a11y.globeCompact}
@@ -449,7 +457,7 @@ function DashDevices({ t, lang, tab }) {
           )}
           {/* Caption */}
           <div className="absolute bottom-2 right-3 text-[10px] text-slate-500 dark:text-slate-400 font-mono bg-white/70 dark:bg-white/[.04] backdrop-blur px-2 py-0.5 rounded ring-1 ring-slate-900/[.05] dark:ring-white/[.06]">
-            {lang === "tr" ? "43 şehir · 3 kıta" : "43 cities · 3 continents"}
+            {lang === "tr" ? `${CITIES.length} şehir · ${COUNTRIES} ülke` : `${CITIES.length} cities · ${COUNTRIES} countries`}
           </div>
         </div>
       </div>

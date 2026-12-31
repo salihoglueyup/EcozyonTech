@@ -177,7 +177,7 @@ export default function SearchPage() {
                         )}
                       </span>
                       {r.hint && <span className="shrink-0 text-[11.5px] text-slate-500 dark:text-slate-400">{r.hint}</span>}
-                      <span className="shrink-0 text-[10.5px] uppercase tracking-wide text-slate-300 dark:text-slate-400">{t.cmd[tm.key]}</span>
+                      <span className="shrink-0 text-[10.5px] uppercase tracking-wide text-slate-500 dark:text-slate-400">{t.cmd[tm.key]}</span>
                     </Link>
                   </Reveal>
                 </li>

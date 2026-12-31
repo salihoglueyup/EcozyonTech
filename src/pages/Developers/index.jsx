@@ -14,7 +14,7 @@ const STATUS_COLOR = (s) => (s < 300 ? '#10B981' : s < 400 ? '#0EA5E9' : s < 500
 function CodeBlock({ code, label, onCopy }) {
   return (
     <div className="relative">
-      <pre className="overflow-x-auto rounded-xl bg-slate-900 dark:bg-black/60 text-slate-100 text-[12.5px] leading-relaxed p-4 ring-1 ring-white/10">
+      <pre tabIndex={0} aria-label={label} className="overflow-x-auto rounded-xl bg-slate-900 dark:bg-black/60 text-slate-100 text-[12.5px] leading-relaxed p-4 ring-1 ring-white/10">
         <code className="font-mono whitespace-pre">{code}</code>
       </pre>
       <button

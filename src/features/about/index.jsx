@@ -277,23 +277,23 @@ function TeamGrid({ t, lang }) {
         ))}
         </RevealGroup>
       </div>
-      <TeamMemberModal member={activeMember} onClose={() => setActiveMember(null)} lang={lang} />
+      <TeamMemberModal member={activeMember} onClose={() => setActiveMember(null)} lang={lang} closeLabel={t.a11y.close} />
     </div>
   );
 }
 
-function TeamMemberModal({ member, onClose, lang }) {
+function TeamMemberModal({ member, onClose, lang, closeLabel }) {
   if (!member) return null;
   const isTr = lang === 'tr';
   return (
-    <Modal onClose={onClose} className="bg-white dark:bg-[#0b1120] w-full max-w-4xl rounded-[2rem] shadow-2xl overflow-hidden relative" lockScroll={true}>
+    <Modal onClose={onClose} label={member.name} className="bg-white dark:bg-[#0b1120] w-full max-w-4xl rounded-[2rem] shadow-2xl overflow-hidden relative" lockScroll={true}>
       {/* Digital Background Glow */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-cyan-500/10 dark:bg-cyan-500/5 blur-[100px] rounded-full translate-x-1/2 -translate-y-1/2"></div>
         <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-emerald-500/10 dark:bg-emerald-500/5 blur-[80px] rounded-full -translate-x-1/2 translate-y-1/2"></div>
       </div>
 
-      <button onClick={onClose} className="absolute top-5 right-5 z-20 p-2.5 rounded-full bg-slate-100/80 dark:bg-slate-800/80 backdrop-blur-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+      <button type="button" onClick={onClose} aria-label={closeLabel} className="absolute top-5 right-5 z-20 p-2.5 rounded-full bg-slate-100/80 dark:bg-slate-800/80 backdrop-blur-sm text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
 

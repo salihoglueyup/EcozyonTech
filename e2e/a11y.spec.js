@@ -4,7 +4,7 @@ import { test, expect } from '@playwright/test';
 import { createRequire } from 'node:module';
 
 const AXE = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
-const ROUTES = ['/', '/services', '/impact', '/about', '/contact', '/pricing', '/blog', '/careers', '/press', '/developers', '/help', '/glossary', '/assessment', '/roi', '/legal', '/status', '/integrations', '/cases', '/changelog', '/accessibility'];
+const ROUTES = ['/', '/services', '/impact', '/about', '/contact', '/pricing', '/blog', '/careers', '/press', '/developers', '/help', '/glossary', '/assessment', '/roi', '/legal', '/status', '/integrations', '/cases', '/changelog', '/accessibility', '/sitemap', '/search?q=karbon', '/blog/reality-lies-within-data'];
 
 // Measure the settled page, not a fade on its way in.
 const SETTLED = '*{transition:none!important}[data-reveal],[data-reveal] *{animation:none!important}[data-reveal]{opacity:1!important;transform:none!important}';

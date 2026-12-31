@@ -101,7 +101,7 @@ function StepCard({ step, idx }) {
       </div>
 
       <div className="ink text-[10.5px] uppercase tracking-[.14em] font-semibold mb-1" style={{ '--ink': accent }}>{step.tag}</div>
-      <h3 className="font-display text-[22px] lg:text-[24px] tracking-tight text-slate-900 dark:text-slate-100 leading-tight">{step.title}</h3>
+      <h2 className="font-display text-[22px] lg:text-[24px] tracking-tight text-slate-900 dark:text-slate-100 leading-tight">{step.title}</h2>
       <p className="mt-2.5 text-[13.5px] text-slate-600 dark:text-slate-400 leading-relaxed">{step.desc}</p>
 
       <ul className="mt-5 space-y-2">
