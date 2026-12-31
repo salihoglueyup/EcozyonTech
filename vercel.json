@@ -36,9 +36,10 @@
       "source": "/api/admin/:path*",
       "destination": "/api/admin?path=:path*"
     },
-    {
-      "source": "/(.*)",
-      "destination": "/spa.html"
-    }
+    { "source": "/admin", "destination": "/spa.html" },
+    { "source": "/blog/:slug", "destination": "/spa.html" },
+    { "source": "/blog/tag/:tag", "destination": "/spa.html" },
+    { "source": "/en/blog/:slug", "destination": "/spa.html" },
+    { "source": "/en/blog/tag/:tag", "destination": "/spa.html" }
   ]
 }

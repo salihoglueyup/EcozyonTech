@@ -253,6 +253,14 @@ ogCount++;
 // them the prerendered home page would flash it and break hydration.
 await writeFile(join(distDir, 'spa.html'), template.replace('<!--ssr-head-->', '').replace('<!--ssr-outlet-->', ''));
 
+// The host answers unknown addresses with this page and status 404. It is marked
+// so the client draws it afresh: the address will differ from the one built here.
+const notFound = template
+  .replace(/<title>[\s\S]*?<\/title>/, '<title>Sayfa bulunamadı — Ecozyon Tech</title>')
+  .replace('<!--ssr-head-->', '<meta name="robots" content="noindex" />')
+  .replace('<div id="root"><!--ssr-outlet--></div>', `<div id="root" data-static="404">${await render('/404')}</div>`);
+await writeFile(join(distDir, '404.html'), notFound);
+
 let count = 0;
 for (const route of routes) {
   const appHtml = await render(route.path);

@@ -15,6 +15,10 @@ export const test = base.extend({
         /* ignore */
       }
     });
+    // Pages arrive as finished HTML, before React has taken them over: typing
+    // that early is lost. Wait for the page to settle, as a person would.
+    const goto = page.goto.bind(page);
+    page.goto = (url, options) => goto(url, { waitUntil: 'networkidle', ...options });
     await runTest(page);
   },
 });

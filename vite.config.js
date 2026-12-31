@@ -1,4 +1,6 @@
 import { fileURLToPath, URL } from 'node:url'
+import { existsSync, readFileSync, statSync } from 'node:fs'
+import { resolveStatic } from './scripts/static-routes.mjs'
 import { defineConfig } from 'vite'
 import { SITE } from './src/core/config/site.js'
 import react from '@vitejs/plugin-react'
@@ -83,11 +85,34 @@ function apiMiddleware(req, res, next) {
   })
 }
 
+// `vite preview` would answer every address with the home page. Answer like the
+// host instead (see scripts/static-routes.mjs).
+function hostRoutes({ root, build }) {
+  const dist = `${root}/${build.outDir}`
+  const { rewrites } = JSON.parse(readFileSync(`${root}/vercel.json`, 'utf8'))
+  const exists = (file) => existsSync(dist + file) && statSync(dist + file).isFile()
+  return (req, res, next) => {
+    const url = new URL(req.url, 'http://localhost')
+    if (url.pathname.startsWith('/api/')) return next()
+    const { file, status } = resolveStatic(decodeURIComponent(url.pathname), { exists, rewrites })
+    if (status === 200) {
+      req.url = file + url.search
+      return next()
+    }
+    res.statusCode = status
+    res.setHeader('Content-Type', 'text/html; charset=utf-8')
+    res.end(readFileSync(dist + file))
+  }
+}
+
 function devApi() {
   return {
     name: 'dev-api',
     configureServer(server) { server.middlewares.use(apiMiddleware) },
-    configurePreviewServer(server) { server.middlewares.use(apiMiddleware) },
+    configurePreviewServer(server) {
+      server.middlewares.use(apiMiddleware)
+      server.middlewares.use(hostRoutes(server.config))
+    },
   }
 }
 

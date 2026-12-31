@@ -73,7 +73,8 @@ describe('vercel.json security headers', () => {
 
 describe('vercel.json fallback rewrite', () => {
   it('serves unknown and client-only routes an empty shell, not the prerendered home page', () => {
-    expect(cfg.rewrites.at(-1)).toEqual({ source: '/(.*)', destination: '/spa.html' });
+    // No catch-all: an unknown address must reach 404.html.
+    expect(cfg.rewrites.some((r) => r.source === '/(.*)')).toBe(false);
     expect(readFileSync(join(root, 'scripts', 'prerender.mjs'), 'utf8')).toContain("'spa.html'");
   });
 });
