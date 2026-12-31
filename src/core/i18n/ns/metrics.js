@@ -71,7 +71,7 @@ export default {
           27
         ],
         "delta": "+6 / son 2 ay",
-        "compare": "5 ülkede aktif"
+        "compare": "7 ülkede aktif"
       }
     ]
   },
@@ -145,7 +145,7 @@ export default {
           27
         ],
         "delta": "+6 / last 2 mo",
-        "compare": "Active in 5 countries"
+        "compare": "Active in 7 countries"
       }
     ]
   }
